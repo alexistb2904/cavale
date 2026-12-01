@@ -1,374 +1,366 @@
 ---
 name: Cavale
-description: Premium car rental set as a car magazine. Every vehicle is the cover of an issue.
+description: Premium car rental set as a night-issue car magazine. Every vehicle is the cover of an issue.
 colors:
-  ground: "#0e0f12"
-  cell: "#191b21"
-  cell-raised: "#23262e"
-  ink: "#f4f5f7"
-  muted: "#a3a9b8"
-  line: "#2e313a"
-  blue: "#3360ff"
-  on-blue: "#ffffff"
-  yellow: "#ffd100"
-  on-yellow: "#0e0f12"
-  danger: "#ff6b5e"
-  ok: "#4fd08a"
-  ground-day: "#f4f5f7"
-  cell-day: "#ffffff"
-  cell-raised-day: "#e9ebf0"
-  ink-day: "#0e0f12"
-  muted-day: "#555b6b"
-  line-day: "#d5d8df"
-  blue-day: "#1f4bff"
+  masthead-blue: "#3360ff"
+  masthead-blue-day: "#1f4bff"
+  blue-tint: "#a8bbff"
+  headlamp-gold: "#f6c544"
+  headlamp-gold-day: "#f3bf35"
+  on-gold: "#0b0d12"
+  midnight-top: "#17224c"
+  midnight-deep: "#0c1330"
+  midnight-flat: "#111a3c"
+  on-midnight-muted: "#a9b4cf"
+  ivory-chosen: "#ece7dc"
+  night-ground: "#090b10"
+  night-cell: "#12151d"
+  night-cell-raised: "#1a1f2b"
+  night-ink: "#f2f3f6"
+  night-muted: "#98a1b3"
+  night-hairline: "rgb(255 255 255 / 0.09)"
+  night-hairline-strong: "rgb(255 255 255 / 0.2)"
+  day-ground: "#f3f3f1"
+  day-cell: "#ffffff"
+  day-cell-raised: "#ecebe8"
+  day-ink: "#0b0d12"
+  day-muted: "#565d6d"
+  day-hairline: "rgb(11 13 18 / 0.1)"
+  day-hairline-strong: "rgb(11 13 18 / 0.26)"
+  night-glass: "rgb(16 23 48 / 0.58)"
+  night-glass-strong: "rgb(15 21 44 / 0.9)"
+  day-glass: "rgb(255 255 255 / 0.8)"
+  photo-glass: "rgb(9 11 16 / 0.5)"
+  danger: "#ff7366"
   danger-day: "#c4281c"
+  ok: "#4fd08a"
   ok-day: "#0f7a43"
 typography:
   masthead:
-    fontFamily: "'Archivo Variable', 'Archivo', system-ui, sans-serif"
+    fontFamily: "Archivo Variable, Archivo, system-ui, sans-serif"
     fontSize: "18.3cqi"
     fontWeight: 900
     lineHeight: 0.8
     letterSpacing: "-0.04em"
     fontVariation: "'wdth' 125"
-  coverline:
-    fontFamily: "'Archivo Variable', 'Archivo', system-ui, sans-serif"
-    fontSize: "clamp(2.9rem, 1.6rem + 6vw, 6rem)"
-    fontWeight: 800
-    lineHeight: 0.98
-    letterSpacing: "-0.005em"
-    fontVariation: "'wdth' 62"
+  headline:
+    fontFamily: "Archivo Variable, Archivo, system-ui, sans-serif"
+    fontSize: "clamp(2.4rem, 1.5rem + 4.2vw, 4.8rem)"
+    fontWeight: 700
+    lineHeight: 1.02
+    letterSpacing: "-0.018em"
+    fontVariation: "'wdth' 84"
   title:
-    fontFamily: "'Archivo Variable', 'Archivo', system-ui, sans-serif"
-    fontSize: "clamp(1.6rem, 1.3rem + 1.4vw, 2.5rem)"
-    fontWeight: 800
-    lineHeight: 0.98
-    letterSpacing: "-0.005em"
-    fontVariation: "'wdth' 62"
+    fontFamily: "Archivo Variable, Archivo, system-ui, sans-serif"
+    fontSize: "clamp(1.45rem, 1.25rem + 0.9vw, 2rem)"
+    fontWeight: 700
+    lineHeight: 1.02
+    letterSpacing: "-0.018em"
+    fontVariation: "'wdth' 84"
   figure:
-    fontFamily: "'Archivo Variable', 'Archivo', system-ui, sans-serif"
-    fontSize: "clamp(2.2rem, 1.5rem + 3.2vw, 4.25rem)"
-    fontWeight: 800
-    lineHeight: 0.95
-    fontFeature: "'tnum'"
-    fontVariation: "'wdth' 62"
-  printed:
-    fontFamily: "'Archivo Variable', 'Archivo', system-ui, sans-serif"
-    fontSize: "clamp(1.6rem, 1.3rem + 1.4vw, 2.5rem)"
-    fontWeight: 800
+    fontFamily: "Archivo Variable, Archivo, system-ui, sans-serif"
+    fontSize: "clamp(1.9rem, 1.4rem + 2.2vw, 3.2rem)"
+    fontWeight: 700
     lineHeight: 1
-    fontVariation: "'wdth' 62"
+    letterSpacing: "-0.02em"
+    fontFeature: "'tnum' 1"
+    fontVariation: "'wdth' 80"
   lede:
-    fontFamily: "'Archivo Variable', 'Archivo', system-ui, sans-serif"
-    fontSize: "clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem)"
+    fontFamily: "Archivo Variable, Archivo, system-ui, sans-serif"
+    fontSize: "clamp(1.15rem, 1.08rem + 0.36vw, 1.4rem)"
     fontWeight: 400
     lineHeight: 1.4
   body:
-    fontFamily: "'Archivo Variable', 'Archivo', system-ui, sans-serif"
+    fontFamily: "Archivo Variable, Archivo, system-ui, sans-serif"
     fontSize: "clamp(0.97rem, 0.94rem + 0.14vw, 1.06rem)"
     fontWeight: 400
     lineHeight: 1.55
-    fontFeature: "'tnum'"
+    fontFeature: "'tnum' 1"
   button:
-    fontFamily: "'Archivo Variable', 'Archivo', system-ui, sans-serif"
-    fontSize: "clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem)"
-    fontWeight: 800
+    fontFamily: "Archivo Variable, Archivo, system-ui, sans-serif"
+    fontSize: "clamp(0.97rem, 0.94rem + 0.14vw, 1.06rem)"
+    fontWeight: 700
     lineHeight: 1
-    fontVariation: "'wdth' 75"
+    letterSpacing: "-0.005em"
+    fontVariation: "'wdth' 94"
   label:
-    fontFamily: "'Archivo Variable', 'Archivo', system-ui, sans-serif"
+    fontFamily: "Archivo Variable, Archivo, system-ui, sans-serif"
     fontSize: "clamp(0.78rem, 0.76rem + 0.1vw, 0.84rem)"
     fontWeight: 600
-    letterSpacing: "0.12em"
-    fontVariation: "'wdth' 75"
+    letterSpacing: "0.13em"
+    fontVariation: "'wdth' 88"
 rounded:
-  radius: "22px"
-  radius-s: "12px"
-  control: "14px"
-  control-s: "10px"
-  tag: "8px"
+  check: "7px"
+  thumb: "12px"
+  field: "14px"
+  media: "16px"
+  popover: "20px"
+  cell: "24px"
+  sheet: "26px"
   pill: "999px"
 spacing:
   gap: "14px"
   gutter: "clamp(16px, 2.8vw, 40px)"
-  cell: "clamp(18px, 2vw, 28px)"
+  cell-padding: "clamp(18px, 2vw, 28px)"
   section: "clamp(72px, 10vw, 150px)"
 components:
-  cell:
-    backgroundColor: "{colors.cell}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.radius}"
-    padding: "{spacing.cell}"
-  plate:
-    backgroundColor: "{colors.yellow}"
-    textColor: "{colors.on-yellow}"
-    rounded: "{rounded.radius}"
-  blue-field:
-    backgroundColor: "{colors.blue}"
-    textColor: "{colors.on-blue}"
-    rounded: "{rounded.radius}"
-  button-ink:
-    backgroundColor: "{colors.on-yellow}"
-    textColor: "{colors.ink}"
+  button-primary:
+    backgroundColor: "{colors.headlamp-gold}"
+    textColor: "{colors.on-gold}"
     typography: "{typography.button}"
-    rounded: "{rounded.control}"
+    rounded: "{rounded.pill}"
     padding: "0 1.5em"
-    height: "52px"
-  button-yellow:
-    backgroundColor: "{colors.yellow}"
-    textColor: "{colors.on-yellow}"
+    height: "50px"
+  button-primary-small:
+    backgroundColor: "{colors.headlamp-gold}"
+    textColor: "{colors.on-gold}"
     typography: "{typography.button}"
-    rounded: "{rounded.control}"
-    padding: "0 1.5em"
-    height: "52px"
-  button-blue:
-    backgroundColor: "{colors.blue}"
-    textColor: "{colors.on-blue}"
-    typography: "{typography.button}"
-    rounded: "{rounded.control}"
-    padding: "0 1.5em"
-    height: "52px"
-  button-line:
-    textColor: "{colors.ink}"
-    typography: "{typography.button}"
-    rounded: "{rounded.control}"
-    padding: "0 1.5em"
-    height: "52px"
-  button-small:
-    rounded: "{rounded.control-s}"
-    padding: "0 1em"
+    rounded: "{rounded.pill}"
+    padding: "0 1.1em"
     height: "40px"
-  input:
-    backgroundColor: "{colors.ground}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.radius-s}"
-    padding: "12px 16px"
-    height: "52px"
+  button-line:
+    backgroundColor: "transparent"
+    textColor: "{colors.night-ink}"
+    typography: "{typography.button}"
+    rounded: "{rounded.pill}"
+    padding: "0 1.5em"
+    height: "50px"
+  button-ink:
+    backgroundColor: "{colors.night-ink}"
+    textColor: "{colors.night-ground}"
+    typography: "{typography.button}"
+    rounded: "{rounded.pill}"
+    padding: "0 1.1em"
+    height: "40px"
   chip:
-    textColor: "{colors.ink}"
+    backgroundColor: "transparent"
+    textColor: "{colors.night-ink}"
     rounded: "{rounded.pill}"
     padding: "0 14px"
     height: "40px"
-  chip-on:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.ground}"
+  chip-selected:
+    backgroundColor: "{colors.ivory-chosen}"
+    textColor: "{colors.on-gold}"
     rounded: "{rounded.pill}"
-  segmented-on:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.ground}"
+    padding: "0 14px"
+    height: "40px"
+  input:
+    backgroundColor: "transparent"
+    textColor: "{colors.night-ink}"
+    typography: "{typography.body}"
+    rounded: "{rounded.field}"
+    padding: "12px 16px"
+    height: "52px"
+  cell:
+    backgroundColor: "{colors.night-cell}"
+    textColor: "{colors.night-ink}"
+    rounded: "{rounded.cell}"
+    padding: "{spacing.cell-padding}"
+  midnight-field:
+    backgroundColor: "{colors.midnight-flat}"
+    textColor: "{colors.night-ink}"
+    rounded: "{rounded.cell}"
+    padding: "18px 18px 18px 22px"
+  nav-bar:
+    backgroundColor: "{colors.night-glass}"
+    textColor: "{colors.night-muted}"
     rounded: "{rounded.pill}"
-    height: "34px"
-  icon-button:
-    textColor: "{colors.ink}"
-    rounded: "{rounded.pill}"
-    size: "44px"
-  vehicle-card:
-    backgroundColor: "{colors.cell}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.radius}"
-    padding: "10px 10px 18px"
-  vehicle-card-hover:
-    backgroundColor: "{colors.cell-raised}"
-  issue-tag:
-    backgroundColor: "{colors.cell}"
-    textColor: "{colors.ink}"
+    padding: "8px 8px 8px 20px"
+    height: "62px"
+  popover:
+    backgroundColor: "{colors.night-glass-strong}"
+    textColor: "{colors.night-ink}"
+    rounded: "{rounded.popover}"
+    padding: "8px"
+  issue-chip:
+    backgroundColor: "{colors.photo-glass}"
+    textColor: "{colors.night-ink}"
     typography: "{typography.figure}"
-    rounded: "{rounded.tag}"
-    padding: "7px 10px 5px"
+    rounded: "{rounded.pill}"
+    padding: "7px 12px 6px"
 ---
 
 # Design System: Cavale
 
 ## Overview
 
-**Creative North Star: "Le Numéro"**
+**Creative North Star: "The Night Issue"**
 
-Cavale is laid out like a car magazine. Every vehicle is the cover of an issue: its make is the masthead, set in expanded black capitals across the full width, and the car passes in front of the letters. Around it, bento cells carry the cover lines: the issue number (N°07), the price per day, three key figures and one condensed sentence. A yellow plate at the foot of the cover holds the booking bar. The vehicle page closes on its spec sheet, set centred like the billing block of a film poster.
+Cavale is a car magazine printed for the night. Every vehicle is the cover of an issue: on the home cover the car drives in front of a flat blue masthead, and on each vehicle page the make becomes the masthead with the photos set at its feet. The rest of the system recedes so the car and its numbers lead. Surfaces are quiet blue-black, structure comes from hairlines, and colour is spent in three deliberate places: the blue masthead, the navy field that carries prices, and a small amount of headlamp gold on the action.
 
-The site ships two issues from one set of tokens. The night issue is the default: matte ink ground with slightly lighter cells. The day issue is cool paper with white cells. Both follow the system preference and can be forced with `data-theme`. Surfaces are solid colour in both. The build ships no gradient, no blur and no glass.
+Density is editorial, not dashboard. Sections breathe with large vertical gaps, figures are set large and tabular, and most content sits straight on the ground between hairlines rather than inside boxes. Floating layers (navigation, pickers, captions and controls over photos) are glass, so they read as above the page instead of part of it. A day issue on warm paper uses the same structure, the same navy field and the same gold.
 
-Motion is exponential ease-out throughout (`cubic-bezier(0.16, 1, 0.3, 1)` in CSS, `expo.out` in GSAP). On the first visit the home opens flooded in blue, the flood lifts, the masthead letters rise, the car drives in from the right, the cells land in stagger and the yellow bar wipes in from the left. On scroll the car and the masthead part at different speeds. State changes cut in 0.2s. Prices and totals roll to their new value in 0.7s. Every animation is skipped under `prefers-reduced-motion`.
-
-The admin is an Operate surface. It uses the same tokens and type voices on a fixed rem scale, denser and quieter: no hover lift, no entrance animation, 44px controls.
+The previous rendition (flat electric blue and yellow slabs, heavy condensed type in boxes everywhere) was rejected by the user as cartoonish. This system is its premium replacement and should never drift back toward large flat colour slabs.
 
 **Key Characteristics:**
 
-- The make as masthead, the car in front of it.
-- One yellow plate per screen, for the price and the primary action.
-- Blue for mastheads, page titles and large fields.
-- One family, Archivo variable, voiced by width.
-- Bento cells at 22px radius on a 12 column grid with a 14px gap.
-- Issue numbers (N°07) as ornament on every vehicle.
-- Form outcomes printed in place as set text.
+- One variable family, Archivo, used in four widths: an expanded black masthead, a semi-condensed display, condensed figures, regular text.
+- Night ground by default, day ground from the system preference or the theme toggle.
+- Content on the ground with hairlines. Boxes only where a group must hold together.
+- Midnight field under every price that leads to an action.
+- Gold used small: one action pill per view, key totals, progress lines.
+- Glass for floating layers only.
+- Pills for every control.
+- Exponential ease-out motion, rolling numbers, View Transitions between pages.
 
 ## Colors
 
-Three roles on a neutral ground: ink for reading, blue for the masthead, yellow for the money.
+A blue-black night with one flat blue voice, a navy field for money, and a spark of headlamp gold.
 
 ### Primary
-- **Bleu de France** (`blue`, `blue-day`): the masthead, the page titles (fleet, contact, spec sheet), the issue number on the vehicle page, large fields (the intro flood, the exchange rate cell, the contact mail card, the step band being read) and the blue button. It also draws the thin 2px rules of the system: the nav underline, link underlines, the caret, checkboxes and range sliders, equipment icons. The day issue uses a deeper value so it holds on paper.
+- **Bleu de France Masthead** (masthead-blue, masthead-blue-day in the day issue): the masthead word on the home cover, the make on vehicle pages, the footer sign-off and the full-screen flood that opens the site on first load. Smaller functional uses carry the same hue: selected calendar days and their range band, the duration slider on the home calculator, the logo mark and every third make in the drifting makes strip.
+- **Soft Blue Tint** (blue-tint): small accents on dark surfaces only. Link underlines, the tick beside a chosen option, the equipment icons, today's dot in the calendar, the active link in the phone menu. In the day issue it collapses to the masthead blue.
 
 ### Secondary
-- **Headlamp Yellow** (`yellow`, with `on-yellow` text): the plate. It carries the booking bar, the running total and the closing call on the home. It is the same value in both issues.
+- **Headlamp Gold** (headlamp-gold, headlamp-gold-day): the action colour. The main action pill, the key total in the booking panel and the home calculator, the steps progress line and the parade progress bar, the drawn checkbox when ticked, the arrow buttons revealed on hover, text selection and, in the night issue, the focus ring. Text on gold is always on-gold.
+- **Midnight Field** (a 140 degree gradient from midnight-top to midnight-deep, midnight-flat as its solid equivalent): the surface that carries prices and actions. The booking panel, the total plates, the current step in the home steps, the closing field and the phone booking shortcut. It is navy in both issues.
+
+### Tertiary
+- **Ivory Choice** (ivory-chosen): selected state for chips, segmented controls (language, currency) and filters in the night issue. In the day issue the selected state is solid day-ink with day-ground text.
 
 ### Neutral
-- **Matte Ink** (`ground`): page background of the night issue, and the inside of inputs.
-- **Cell** (`cell`): bento cells, vehicle cards, issue tags.
-- **Raised Cell** (`cell-raised`): hover state of a card or a cell, admin callouts, the marquee of makes.
-- **Paper Ink** (`ink`): text. Also the fill of a selected chip or segment, with `ground` text.
-- **Muted** (`muted`): labels, captions, placeholders, inactive steps.
-- **Line** (`line`): 2px outlines of inputs, chips and line buttons, 1px dividers inside cells.
-- **Constant Ink** (`on-yellow`): the one dark that never flips with the theme. It sets text on yellow, fills the ink button and tints the admin dialog backdrop.
-- **Danger** and **Ok** (`danger`, `ok`): invalid fields and error text, the saving line of the estimate, admin status. Never a surface on the public site.
-- **Day issue**: every neutral has a `-day` value. Cool paper ground, white cells, ink text.
+- **Night Ground** (night-ground): the page in the night issue, and the lightbox background in both.
+- **Night Cell** (night-cell) and **Raised Cell** (night-cell-raised): the quiet surface of a grouped block and its hover state.
+- **Night Ink** (night-ink) and **Night Muted** (night-muted): text and secondary text. On the midnight field secondary text becomes on-midnight-muted.
+- **Paper Ground** (day-ground), **White Cell** (day-cell), **Raised Paper** (day-cell-raised), **Day Ink** (day-ink), **Day Muted** (day-muted): the same roles in the day issue.
+- **Hairlines** (night-hairline, night-hairline-strong, day-hairline, day-hairline-strong): every divider, cell border and pill outline. The strong hairline outlines controls, the soft one separates content.
+- **Glass** (night-glass, night-glass-strong, day-glass, photo-glass): see Elevation & Depth.
+- **Danger** and **Ok** (danger, ok and their day values): field errors and the saving line in the price breakdown. Nothing else.
 
 ### Named Rules
-**The One Plate Rule.** One yellow plate per screen, reserved for the price and the primary action. On a plate everything is constant ink: text, dividers, the ink button, the focus ring. A screen with no plate in view may carry a single yellow button as its primary action instead (contact submit, visit request, empty fleet reset). When a plate is present, the next action down is blue or a line button.
+**The Masthead Blue Rule.** Flat bleu de France at display size belongs to the masthead and the opening flood. Everywhere else blue is a small functional mark. It never fills a card, a section, a panel or a button on the public site.
 
-**The Blue Is Display Rule.** Blue text is always display size: mastheads, page titles, the issue number, the open menu's current page. Running text is never blue. At reading sizes blue appears only as a 2px rule, as a small icon tint or as a field behind white text.
+**The Small Gold Rule.** Gold marks the one thing to press and the one number that matters. It never fills a surface larger than a pill or a total, and never colours a headline.
 
-**The Ring Flips Rule.** The focus ring is 3px, offset 3px. It is yellow in the night issue and blue in the day issue. On a yellow plate it turns to constant ink, on a blue field it turns white.
+**The Midnight Field Rule.** A price that leads to an action sits on the midnight field. The field resets the theme to light on navy in both issues, so its contents never change with the theme. A plate nested inside a field becomes a 6% white pane, never a second field.
 
 ## Typography
 
 **Display Font:** Archivo Variable (with Archivo, system-ui, sans-serif)
-**Body Font:** Archivo Variable, same family at regular width
-**Label/Mono Font:** none. Labels are Archivo at 75% width. Figures use tabular numerals site wide.
+**Body Font:** Archivo Variable, same family
+**Label/Mono Font:** Archivo Variable at 88% width, tracked capitals
 
-**Character:** One family carries the whole magazine by changing width. Expanded and black for the masthead, condensed and bold for cover lines and figures, regular for reading.
+**Character:** One family carries every voice by moving along its width axis. The expanded black masthead shouts the name, the semi-condensed bold display sets cover lines and titles with magazine firmness, the condensed figures make numbers read like a spec sheet, and the regular width keeps body text easy.
 
 ### Hierarchy
-- **Masthead** (900, 125% width, 18.3cqi, line-height 0.8, -0.04em, uppercase, blue): the word CAVALE on the home and in the footer, the make on a vehicle page. Decorative, hidden from assistive tech, the real h1 lives in a cell.
-- **Cover line** (800, 62% width, line-height 0.98): section titles at `step-4`, page titles up to 8.5rem, step titles at `step-3`. Balanced wrapping.
-- **Title** (cover line voice at `step-2`): vehicle names on cards, cell headings.
-- **Figure** (800, 62% width, line-height 0.95, tabular): prices, totals, key specs, issue numbers. From `step-1` in a list to `step-4` for the home total.
-- **Lede** (400, `step-1`, line-height 1.4, max 46ch): one sentence under a cover line.
-- **Body** (400, `step-0`, line-height 1.55, max 68ch for prose).
-- **Button** (800, 75% width, `step-1`, line-height 1): buttons and the values in the booking bar.
-- **Label** (600, 75% width, `step--1`, 0.12em, uppercase, muted): captions a figure or names a field (PAR JOUR, PUISSANCE, DÉPART).
-- **Printed** (800, 62% width, `step-2`, line-height 1): the outcome of a form, an error or an empty state, set where the content would be.
+- **Masthead** (900, width 125%, sized to the container at 18.3cqi on the home cover and footer, fitted to the make length on vehicle pages, line-height 0.8, uppercase, masthead blue): the brand word and the vehicle make. Never a sentence.
+- **Headline** (700, width 84%, step 4, line-height 1.02, balanced): section titles, capped near 18ch. The closing line on the home is fitted to one line from its character count.
+- **Title** (700, width 84%, step 2 to step 3): card names, panel titles, the vehicle h1, bento cell headings.
+- **Figure** (700, width 80%, line-height 1, tabular): prices, totals, key specs, N° issue numbers, step numbers. Sizes run from step 1 in lists to step 4 for the totals.
+- **Lede** (400, step 1, line-height 1.4, 46ch): the sentence that follows a headline.
+- **Body** (400, step 0, line-height 1.55, prose capped at 68ch, tabular numerals site-wide).
+- **Label** (600, width 88%, step -1, letter-spacing 0.13em, uppercase, muted): names a value or a field. Under a figure, above a form field, at the head of a footer or contact column.
+- **Billing** (width 72%, uppercase, 0.05em tracking, small muted terms beside bold values): the full spec sheet set like film credits at the foot of each vehicle page, and a mini version in the home proof.
 
 ### Named Rules
-**The One Family Rule.** Archivo variable only, voiced by width: 125% for the masthead and the logo word, 100% for reading, condensed for everything loud or small (62% for cover lines, figures and the billing block, 75% for labels, buttons and controls). No second family, no italic.
+**The One Family Rule.** Every voice is Archivo at a different width. No second family, no system display face.
 
-**The Fitted Masthead Rule.** The masthead is sized in container inline units from the length of the word, never in fixed pixels. The home word is 18.3cqi. A make is `min(18.3cqi, 106cqi / characters)`, so LOTUS and LAMBORGHINI both hold on one line. The closing sentence of the home is fitted the same way in the condensed voice (`205cqi / characters`), so every language holds on one line.
+**The Label Names a Value Rule.** A tracked label always names the figure or field it belongs to. It never floats above a headline as an eyebrow.
 
-**The Caption Rule.** A label captions a value or names a field. Section titles stand alone with no small line above them.
+**The Figures Roll Rule.** Numbers are tabular everywhere, and a price that changes rolls to its new value rather than swapping.
 
 ## Layout
 
-Content sits in a wrap of `min(100% - 2 × gutter, 1480px)`. Inside it, a 12 column bento grid with a 14px gap. A cell is the unit: 22px radius, padding `clamp(18px, 2vw, 28px)`. Sections are separated by `clamp(72px, 10vw, 150px)`. The header is sticky, 68px, solid ground.
+The content column is min(100% minus two gutters, 1480px), with a fluid gutter (spacing.gutter). Sections are separated by spacing.section and open with a head row: the title on the left, at most one line pill on the right. Grouped blocks use a 12 column grid with spacing.gap.
 
-The home cover is a container: masthead and car are sized in cqi so the composition scales as one piece. The issue cell sits bottom left of the stage, the price cell bottom right, then a row of key figures (5 columns) and the cover line (7 columns), then the full width yellow bar.
+Most content sits directly on the ground. Lists are rows between hairlines (latest arrivals, extras, contact details), key figures are one row split by vertical hairlines (home cover, vehicle facts), and vehicle description and equipment each open with a top hairline. The home cover stacks a masthead stage, a hairline, the cover line beside three figures, then the glass booking bar.
 
-The vehicle page is two columns (`1.55fr` and a side column of at least 340px). The fleet page is a sticky filter column (260 to 320px) beside an auto-fill grid of cards (300px minimum).
+The vehicle page sets a wide gallery column beside a 340px minimum booking column. Under 960px both columns dissolve and the order becomes photos, title, facts, booking, description, with a glass shortcut to the booking panel floating at the foot of the screen.
 
-Responsive behaviour:
-
-- Under 760px the home cover stacks. The car becomes wider than the screen (128%) and bleeds past both edges, the masthead stays readable above the roof. The cover line and the booking bar move ahead of the key figures.
-- Under 860px the nav, preferences and header button fold into a full screen menu that wipes down, with links at `step-4`. On the home the logo word hides because the masthead already says it.
-- Under 960px the vehicle and fleet pages go to one column. On the vehicle page the order becomes photos, title, key figures, booking panel, then description. A small yellow plate with the day price sticks to the bottom until the booking panel is in view, so there is still only one plate on screen.
-- Admin tables stack by container width under 720px, each value carrying its column name.
+Breakpoints observed in the build: 480px, 560px, 640px (pickers become bottom sheets), 760px (cover stacks), 860px (navigation collapses to the menu button), 900px (the parade pins above this width), 960px (two columns become one).
 
 ### Named Rules
-**The Cover Rule.** A vehicle with a transparent cut-out opens with the car in front of the make: the roof bites 42% of the masthead height into the letters. Without a cut-out, the photo gallery covers only the foot of the letters (22%) and the make stays readable. The home picks the first vehicle that has a cut-out for its cover.
+**The One Bento Rule.** A page carries at most one bento grid of cells. On the home it is the proof section (calculator, spec sheet, extras, a wide visit photo). Everything else sits on the ground with hairlines.
+
+**The Ground First Rule.** Before boxing a block, try a hairline. A cell is justified only when its contents must read as one unit.
 
 ## Elevation & Depth
 
-Depth is tonal. Ground, cell and raised cell are three steps of the same neutral, and a cell answers hover by moving to the raised step. Cells are flat and carry no shadow and no border.
-
-One ambient shadow exists for things that sit over photographs or float over the page.
+Depth comes from three layers rather than shadows on content. The ground and its cells are flat. The midnight field is a tonal step forward. Glass floats above everything, blurred and saturated (blur 24px, saturate 170%) behind a fine glass hairline. Shadows appear only under things that float or stand out: the navigation bar, the booking bar, popovers, the gallery stage and the cut-out car.
 
 ### Shadow Vocabulary
-- **Ambient** (`--shadow`, `0 24px 48px -24px rgb(0 0 0 / 0.7)` at night, `0 24px 48px -28px rgb(14 15 18 / 0.28)` by day): the gallery stage, the fallback cover photo, the sticky mobile price plate, the admin save bar and dialog.
-- **Ground contact** (`drop-shadow(0 36px 28px rgb(0 0 0 / 0.5))` on the home, `drop-shadow(0 26px 20px rgb(0 0 0 / 0.4))` on the vehicle page): under a cut-out car only, so it sits on the page instead of floating.
+- **Float** (`box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.8)` at night, `0 30px 60px -32px rgb(11 13 18 / 0.3)` by day): popovers, the gallery stage, the cover photo fallback.
+- **Float small** (`box-shadow: 0 12px 32px -14px rgb(0 0 0 / 0.65)` at night, `0 12px 32px -16px rgb(11 13 18 / 0.25)` by day): the navigation bar, the home booking bar, the phone booking shortcut.
+- **Gold glow** (`box-shadow: 0 10px 28px -10px` gold at 70%): the gold pill on hover only.
+- **Car on the road** (`filter: drop-shadow(0 36px 28px rgb(0 0 0 / 0.5))`): the home cover cut-out.
 
 ### Named Rules
-**The Flat Cell Rule.** Cells, cards, plates and buttons never cast a shadow. Outlines are drawn inside the shape (`inset 0 0 0 2px`), so nothing changes size on hover.
+**The Floating Glass Rule.** Glass is reserved for layers that float: the navigation bar, the phone menu, select and calendar popovers, the booking bar over the cover, captions over photos in the parade and proof, controls over the gallery, and the phone booking shortcut. A block that sits in the page flow is never glass.
+
+**The Photo Glass Rule.** Glass laid on a photo stays dark (photo-glass with a white 18% hairline and night ink) in both issues, because the photo, not the theme, sets its background.
 
 ## Shapes
 
-Round and solid. Cells, plates and the gallery use the large radius (22px). Inputs and small panels use 12px. Buttons use 14px, small buttons 10px, tags on a photo 8px. Chips, segmented controls and icon buttons are full pills. The logo mark is a rounded square (12 of 48) holding a C drawn as an open ring with a yellow headlamp in its opening.
-
-Dividers are either 2px (the structure of a plate, the booking bands, field outlines) or 1px (rows inside a cell). Photos are always clipped by their container, 4:3 on cards and 3:2 in the gallery.
+Generous, soft corners on surfaces and full pills on every control. Cells, the midnight field, mood tiles, parade frames and the gallery stage share a 24px radius. Inputs, selects and date fields use 14px. Popovers use 20px, card media 16px, thumbnails 12px, the drawn checkbox 7px and the phone bottom sheet 26px on its top corners. Every button, chip, segmented control, icon button, navigation bar and issue chip is a full pill (999px). Borders are always 1px hairlines, and pill outlines are drawn as inset 1px shadows so they never shift layout.
 
 ## Components
 
 ### Buttons
-Heavy condensed type in a rounded block, 52px tall (40px small).
+Confident pills that lift on hover.
 
-- **Shape:** softly squared (14px, small 10px).
-- **Ink:** constant ink fill, light text. The action that sits on a yellow plate.
-- **Yellow:** yellow fill, ink text. The primary action on a screen with no plate.
-- **Blue:** blue fill, white text. The next step inside a flow.
-- **Line:** transparent with a 2px inset line that turns to ink on hover. Secondary actions.
-- **Hover / Active:** lifts 2px over 0.5s on the system ease, presses back to 0.98 scale. Disabled is 45% opacity. In the admin the lift is replaced by a slight darkening of the fill.
+- **Shape:** full pill (999px), 50px tall, 40px in the small size.
+- **Primary:** headlamp gold with on-gold text, weight 700 at 94% width. One per view, carrying the main action (Book, See the cars, Send). Inside the midnight field the ink button also turns gold.
+- **Hover / Focus:** lifts 2px over 0.5s on the exponential ease, its trailing arrow slides 3px, gold gains its glow. Pressed it settles back and scales to 0.98. Focus is a 3px ring in the focus colour (gold at night, blue by day) with a 3px offset.
+- **Line:** transparent with a strong hairline drawn inside, turning to ink on hover. Secondary actions such as See all, Reset filters, Write again.
+- **Ink:** solid ink on ground text, used on light surfaces and in the admin dashboard.
+- **Disabled:** 45% opacity, no pointer events.
 
 ### Chips
-- **Style:** pill, 40px tall, 2px inset line, 600 weight at label size.
-- **State:** selected fills with ink and takes ground text, the line disappears. Used for fleet filters and time slots.
-
-### Segmented control
-A pill with a 2px inset line holding two or three options (language, currency, booking or visit). The current option is an ink pill with ground text. On a blue field it inverts to a white pill with blue text.
+- **Style:** 40px pills outlined by an inside strong hairline, weight 600 at label size.
+- **State:** selected fills with ivory choice (night) or ink (day) and drops the outline. Used for fleet filters, booking time slots and options. The same selected treatment applies to the language and currency segmented controls.
 
 ### Cards / Containers
-- **Cell:** cell colour, 22px radius, fluid padding, no border, no shadow.
-- **Plate:** yellow cell. See the One Plate Rule.
-- **Blue field:** blue cell with white text and lightened labels.
-- **Vehicle card:** a cell with 10px padding around a 4:3 photo (14px radius). The issue number sits top left of the photo as a tag. Name in the title voice, facts in muted small text, price per day pinned bottom right so a row of cards lines up. On hover the cell rises one tone, the photo scales to 1.05 over 1.2s and a yellow round arrow slides up from the bottom right corner. When filters change, cards move to their new place with a 0.7s Flip.
+- **Corner Style:** 24px.
+- **Background:** cell colour with a 1px hairline. The vehicle card turns raised cell with a strong hairline on hover while its photo scales to 1.05 over 1.2s.
+- **Shadow Strategy:** none at rest (see Elevation & Depth).
+- **Internal Padding:** spacing.cell-padding, 10px around a card photo.
+- **Vehicle card:** a 4:3 photo at 16px radius, the N° glass chip top left, a gold arrow button that slides up from the bottom right on hover, then the name, the facts joined by middle dots and the day price pinned to the foot so a row lines up.
 
 ### Inputs / Fields
-- **Style:** 52px tall, 12px radius, 2px line, ground fill, label above in the label voice.
-- **Focus:** the border takes the focus colour, no outer ring. Hover takes the muted colour.
-- **Error:** danger border and a short 600 weight danger line under the field.
+- **Style:** 52px tall, 14px radius, strong hairline, ink at 4% as fill, label above in tracked capitals.
+- **Focus:** border turns to the focus colour and the fill deepens to 7%. No outer ring.
+- **Error:** border in danger, a short message in danger below. Form outcomes print in place as set text at title size, never as a toast.
+- **Drawn checkbox:** a 22px hairline square with 7px corners that fills gold with an on-gold tick drawn in CSS.
+
+### Select and Calendar
+Always drawn by the site, never the browser default. The trigger matches an input and its chevron turns 180 degrees when open. The panel is a glass popover in the top layer, tethered to its trigger with CSS anchor positioning and flipping at the screen edges, with a script fallback for browsers without it. Options are 44px rows, the active one tinted, the chosen one bold with a blue tint tick. The calendar shows two months on desktop with 44px round days, today marked by a blue tint dot, the chosen range as one blue band with solid ends, and unavailable days struck through. Under 640px the calendar rises as a bottom sheet over a dimmed screen.
 
 ### Navigation
-Sticky solid header: mark and word left, text links at 600 weight, then language, currency, theme and a small line button. Links draw a 2px blue underline from the left over 0.5s on hover and keep it when current. The footer repeats the links in columns and ends on the masthead again at full width.
+A sticky glass bar 12px from the top, as wide as the content column, with the small float shadow. The logo sits left, the links sit in the exact centre as muted pills (active link on an ink 10% fill), and the language and currency switches, theme toggle and the small gold Book pill sit right. Under 860px the links collapse into a menu button that opens a full-screen strong glass menu with links at headline size. The bar holds still during page transitions.
 
 ### Booking bar
-Lives on the cover plate. Three fields (pick-up, return, body type) separated by 2px ink dividers, then the ink button. Each field shows a label and a value in the button voice. The native date input covers the field invisibly, so the picker, the keyboard and validation are the browser's own.
+Pick-up, return and body type side by side without boxes, each a 62px tall area with a small tracked label and a bold value, hover tinted, followed by the gold pill. It sits on glass over the home cover and inside the midnight field at the end of the home. On a phone it stacks to one column.
 
 ### Booking panel
-Two modes behind a segmented control: book or ask for a visit. Booking advances band by band. Each band opens with a 2px top line, a number and a title. The current band is inked, the others are muted and show a one line summary with an edit link. The total sits on a yellow plate with the ink button. Payment is drawn as a dashed 2px box because it is a placeholder.
+The signature conversion surface. A cell set on the midnight field holding the day and week prices as figures, a segmented switch between booking and visit, then numbered bands that unfold one at a time. The current band's top hairline turns to ink. The total sits in a nested pane with the sum in gold and the gold pill beneath.
 
-### Billing block
-The spec sheet, centred under a blue title. Pairs of tiny tracked name (0.6em, 500, 0.16em, muted) and heavy value (800), all uppercase at 62% width, wrapping like film credits. Pairs rise in with a 0.025s stagger when the block enters the screen. A compact left aligned variant exists for cells.
+### Issue chip
+The N° number of each vehicle, set in figure type on a dark glass pill laid over the top left of its photo (cards, latest arrivals thumbnails, parade frames). On the home cover the N° of the cover car is set large on the ground beside the car, and on the vehicle page it sits as a hairline pill at the right of the title.
 
-### Rolling numbers
-Any price or total that can change rolls to its new value over 0.7s. Under reduced motion it swaps at once.
-
-### Admin
-Same cells, fields and buttons at 44px. Navigation is a left rail (236px) that becomes a top bar under 900px. The current item is a raised cell with a blue icon. Tabs are underlined with 3px of blue. Status is a 9px dot beside a word: blue for confirmed, ok for done or sent, danger for failed, hollow for draft. Deleting asks its question in place of the button. Save feedback prints beside the save button in a floating bar. Fields the catalogue just filled are tinted blue until touched. The admin also spends yellow on three marks (new request dot, cover photo tag, featured star). These sit outside the One Plate Rule and should not be extended.
-
-### Named Rules
-**The Printed In Place Rule.** The outcome of a form is set as text where the form was: a condensed line, a sentence, a way back. Errors, empty lists and failed loads are printed the same way. There are no toasts, no banners and no modals for feedback.
-
-**The Current Band Rule.** In a sequence, only the step being read is inked. On the home the current step band floods blue as it crosses 60% of the screen. In the booking panel the current band takes the ink line and the others recede to muted.
-
-**The Issue Number Rule.** Every vehicle carries its number as N° and two digits, set in the figure voice: a tag on the card photo, a cell on the home cover, blue beside the name on its page. It is ornament and identity, never a rank.
-
-**The Billing Block Rule.** Full specifications are never a table on the public site. They are set as a billing block, with the source of the data printed under it.
+### Footer
+Plain columns on the ground under a hairline, column heads as labels, and the masthead word set across the full width as the last line.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put the price and the primary action on the yellow plate, with an ink button.
-- **Do** keep one plate in view at a time. Hide a secondary plate when the main one enters the screen, as the mobile price bar does.
-- **Do** size a masthead in cqi from the number of characters, on one line.
-- **Do** let a cut-out car overlap the masthead and give it a ground contact shadow.
-- **Do** set every number in the figure voice with tabular numerals, and roll it when it changes.
-- **Do** caption figures with a small tracked label in muted.
-- **Do** draw outlines as 2px inset lines and answer hover with a tone change or the 2px lift.
-- **Do** use `expo.out` or `--ease` for entrances and 0.2s for colour changes, and skip all of it under reduced motion.
-- **Do** check both issues. A new colour needs a night and a day value.
-- **Do** write visible text and code comments without semicolons and without em dashes.
+- **Do** keep flat bleu de France at display size for the masthead and the opening flood only.
+- **Do** put every price that leads to an action on the midnight field, with the total in gold.
+- **Do** keep gold to the main action pill, the key total and progress lines.
+- **Do** set content on the ground between hairlines first, and use one bento at most per page.
+- **Do** use glass for floating layers only, and keep glass over photos dark in both themes.
+- **Do** draw every select and calendar with the site's own glass popover.
+- **Do** print form outcomes in place as set text.
+- **Do** set every number in tabular figures and roll prices when they change.
+- **Do** use the exponential ease-out (cubic-bezier(0.16, 1, 0.3, 1)) for motion, and honour reduced motion.
+- **Do** place the N° issue number on the photo as a glass chip.
 
 ### Don't:
-- **Don't** put two yellow plates in the same screen, or a yellow button next to a plate.
-- **Don't** set running text in blue, or use yellow as a text colour.
-- **Don't** add a second typeface or an italic.
-- **Don't** add a shadow or a border to a cell.
-- **Don't** report a form outcome in a toast, a banner or a modal.
-- **Don't** set public specifications as a table.
-- **Don't** let a photo without a cut-out cover more than the foot of the masthead.
-- **Don't** invent figures, ratings or testimonials to fill a cell. Cells carry real specs and live prices.
+- **Don't** fill cards, sections or buttons with flat blue or flat yellow slabs. That rendition was rejected as cartoonish.
+- **Don't** box every block or repeat bento grids down a page.
+- **Don't** set a label or an issue number above a heading as an eyebrow.
+- **Don't** use toasts for form outcomes.
+- **Don't** let the browser draw a select or a date picker.
+- **Don't** add a second type family or a system display face.
+- **Don't** put a cut-out car above the gallery on vehicle pages. The cut-out belongs to the home cover.
+- **Don't** write anything that calls the site a demo, fictitious or fake.
+- **Don't** use semicolons or em dashes in user-facing text.

@@ -159,22 +159,19 @@ button {
 }
 
 /* The midnight field carries prices and the main action. Gold stays small on it. */
-.plate,
-.blue-field {
+.plate {
   background: var(--field);
   color: var(--on-field);
   border: 1px solid rgb(255 255 255 / 0.1);
   border-radius: var(--radius);
 }
 
-.plate .label,
-.blue-field .label {
+.plate .label {
   color: color-mix(in srgb, var(--on-field) 66%, var(--field-flat));
 }
 
 .on-field,
-.plate,
-.blue-field {
+.plate {
   color-scheme: dark;
   --ink: #f2f3f6;
   --muted: #a9b4cf;
