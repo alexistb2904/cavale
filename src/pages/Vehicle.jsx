@@ -135,7 +135,6 @@ function Billing({ vehicle }) {
           </div>
         ))}
       </dl>
-      {vehicle.specs && <p className="muted sheet__source">{t('vehicle.sheetSource')}</p>}
     </section>
   );
 }
@@ -169,7 +168,6 @@ export default function Vehicle() {
         gsap
           .timeline({ defaults: { ease: 'expo.out' } })
           .from('.vcover__mast', { y: 90, autoAlpha: 0, duration: 1.1 })
-          .from('.vcover__car', { xPercent: 35, autoAlpha: 0, duration: 1.3 }, 0.15)
           .from('.vfacts > *', { y: 28, autoAlpha: 0, duration: 0.8, stagger: 0.05 }, 0.25)
           .from('.panel', { y: 40, autoAlpha: 0, duration: 0.9 }, 0.3);
         // The credits roll in line by line.
@@ -214,8 +212,8 @@ export default function Vehicle() {
         path={`/fleet/${vehicle.slug}`}
       />
 
-      <div className={`vcover wrap ${vehicle.cutout ? 'vcover--cut' : ''}`} style={{ '--chars': vehicle.make.length }}>
-        <Link className="vcover__back link" to={`${to('/fleet')}${dated}`}>
+      <div className="vcover wrap" style={{ '--chars': vehicle.make.length }}>
+        <Link className="vcover__back" to={`${to('/fleet')}${dated}`} viewTransition>
           <ArrowLeft />
           {t('vehicle.back')}
         </Link>
@@ -225,16 +223,10 @@ export default function Vehicle() {
 
         <div className="vpage__grid">
           <div className="vpage__main">
-            {vehicle.cutout && <img className="vcover__car" src={vehicle.cutout} alt={name} style={{ viewTransitionName: `cover-${vehicle.id}` }} />}
-            {/* The cut-out comes from the lead photo, so the gallery then opens on the next angle. */}
-            <Gallery
-              images={vehicle.cutout && vehicle.images.length > 1 ? [...vehicle.images.slice(1), vehicle.images[0]] : vehicle.images}
-              name={name}
-              transitionName={vehicle.cutout ? undefined : `cover-${vehicle.id}`}
-            />
+            <Gallery images={vehicle.images} name={name} transitionName={`cover-${vehicle.id}`} />
 
             {facts.length > 0 && (
-              <dl className="cell vfacts">
+              <dl className="vfacts">
                 {facts.map(([value, label]) => (
                   <div key={label}>
                     <dd className="figure">{value}</dd>
@@ -246,7 +238,7 @@ export default function Vehicle() {
 
 
             {description && (
-              <section className="cell vabout">
+              <section className="vabout">
                 <h2 className="coverline">{t('vehicle.about')}</h2>
                 <div className="prose">
                   {description.split(/\n+/).map((paragraph, i) => (
@@ -257,7 +249,7 @@ export default function Vehicle() {
             )}
   
             {vehicle.features.length > 0 && (
-              <section className="cell vequip">
+              <section className="vequip">
                 <h2 className="coverline">{t('vehicle.equipment')}</h2>
                 <ul>
                   {vehicle.features.map((key) => {
@@ -275,7 +267,7 @@ export default function Vehicle() {
           </div>
 
           <aside className="vpage__side">
-            <div className="cell vtitle">
+            <div className="vtitle">
               <div>
                 <h1 className="coverline">{name}</h1>
                 <p className="muted">{[vehicle.year, vehicle.seats && `${vehicle.seats} ${t('vehicle.seats').toLowerCase()}`, vehicle.body_type && t(`enums.body.${vehicle.body_type}`), vehicle.gearbox && t(`enums.gearbox.${vehicle.gearbox}`), vehicle.fuel_type && t(`enums.fuel.${vehicle.fuel_type}`)].filter(Boolean).join(' · ')}</p>

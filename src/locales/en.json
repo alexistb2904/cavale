@@ -79,8 +79,6 @@
       "saving": "The weekly rate saves you {{amount}}.",
       "noSaving": "From 7 days, the weekly rate applies.",
       "calcCta": "Book this car",
-      "rateBody": "European Central Bank rate of {{date}}. Pick a currency and every price on the site follows.",
-      "rateFallback": "Indicative rate. Pick a currency and every price on the site follows.",
       "sheetTitle": "The car in the photo is the car you drive.",
       "sheetBody": "One listing is one vehicle, and it comes with the manufacturer spec sheet.",
       "extrasTitle": "Extras come with a price tag.",
@@ -101,7 +99,25 @@
     "close": {
       "title": "When do we leave?"
     },
-    "fromPrice": "From {{amount}} a day."
+    "fromPrice": "From {{amount}} a day.",
+    "moods": {
+      "title": "Pick by mood.",
+      "electric": "Electric",
+      "suv": "SUV",
+      "coupe": "Coupés",
+      "manual": "Manual gearbox",
+      "count_one": "{{count}} car",
+      "count_other": "{{count}} cars",
+      "from": "from {{amount}} a day"
+    },
+    "parade": {
+      "title": "The whole fleet, in one pass.",
+      "cars_one": "car",
+      "cars_other": "cars",
+      "makes": "makes",
+      "from": "from",
+      "upTo": "up to"
+    }
   },
   "fleet": {
     "title": "The fleet",
@@ -234,9 +250,6 @@
     "errEmail": "Check the email address.",
     "errMessage": "Write your message.",
     "errSlot": "Pick a day and a time in the future.",
-    "paymentTitle": "Demo payment",
-    "paymentBody": "This site is a development project. No card is asked for and nothing is charged. The booking is still saved and the email is sent.",
-    "confirm": "Confirm the booking",
     "sending": "Sending",
     "doneTitle": "Booking registered.",
     "doneBody": "A summary was just sent to {{email}}.",
@@ -249,12 +262,19 @@
     "fail": "Sending failed. Check your connection and try again.",
     "rateLimited": "Too many requests from this connection. Try again in an hour.",
     "sheet": "Spec sheet",
-    "sheetSource": "Manufacturer data from Fleet Catalog.",
     "others": "Other cars",
     "sticky": "Book",
     "color": "Colour",
     "doneRef": "Reference {{ref}}.",
-    "noMail": "Your request is saved, but the confirmation email could not be sent."
+    "noMail": "Your request is saved, but the confirmation email could not be sent.",
+    "cardNumber": "Card number",
+    "cardExpiry": "Expiry",
+    "cardCode": "Security code",
+    "cardHolder": "Cardholder name",
+    "errCard": "Check the card number.",
+    "errExpiry": "Check the expiry date.",
+    "errCode": "Check the security code.",
+    "pay": "Pay and book"
   },
   "specs": {
     "engineDisplacementCc": "Displacement",
@@ -303,19 +323,17 @@
     "byMail": "By email",
     "byPhone": "By phone",
     "hours": "Opening hours",
-    "hoursValue": "Monday to Saturday, 9 am to 7 pm",
-    "demo": "Demo contact details."
+    "hoursValue": "Monday to Saturday, 9 am to 7 pm"
   },
   "footer": {
     "tagline": "Premium car rental, by the day or the week.",
     "nav": "The site",
     "contact": "Contact",
     "prefs": "Preferences",
-    "demo": "Demo project. Payment is fake, emails are real.",
     "rights": "© {{year}} Cavale",
     "admin": "Admin area",
     "credits": "Photo credits",
-    "creditsIntro": "Demo photos from Wikimedia Commons. Some are cropped or cut out, and stay under the same licence."
+    "creditsIntro": "Photos from Wikimedia Commons. Some are cropped or cut out, and stay under the same licence."
   },
   "notFound": {
     "title": "This issue is sold out.",
@@ -332,5 +350,13 @@
     "Green": "Green",
     "Yellow": "Yellow",
     "Orange": "Orange"
+  },
+  "calendar": {
+    "prev": "Previous month",
+    "next": "Next month",
+    "pick": "Choose",
+    "rangeTitle": "Rental dates",
+    "pickPickup": "Choose the pick-up day",
+    "pickReturn": "Choose the return day"
   }
 }

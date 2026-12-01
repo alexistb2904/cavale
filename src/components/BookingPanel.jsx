@@ -1,21 +1,50 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Check, Minus, Plus } from 'lucide-react';
+import gsap from 'gsap';
+import { ArrowRight, Check, Lock, Minus, Plus } from 'lucide-react';
 import { usePrefs } from '../lib/prefs.jsx';
 import { EXTRAS, MAX_DAYS, overlaps, quote, rentalDays } from '../lib/pricing.js';
 import { addDays, formatDay, isDate, today } from '../lib/dates.js';
 import Roll from './Roll.jsx';
+import { DateField, DateRangeField } from './DatePicker.jsx';
 import { contactErrors, Honeypot, sendRequest, SLOTS, TextField } from './forms.jsx';
 
 const EMPTY_CONTACT = { name: '', email: '', phone: '', message: '', website: '' };
+const EMPTY_CARD = { number: '', expiry: '', code: '', holder: '' };
 
-// The booking side of a vehicle page: price calculator, then details, then the demo payment.
+// Luhn check, the checksum every real card number carries.
+function validCardNumber(value) {
+  const digits = value.replace(/\D/g, '');
+  if (digits.length < 13 || digits.length > 19) return false;
+  let sum = 0;
+  for (let i = 0; i < digits.length; i++) {
+    let n = +digits[digits.length - 1 - i];
+    if (i % 2 && (n *= 2) > 9) n -= 9;
+    sum += n;
+  }
+  return sum % 10 === 0;
+}
+
+function cardErrors(card) {
+  const errors = {};
+  if (!validCardNumber(card.number)) errors.number = 'vehicle.errCard';
+  const [month, year] = card.expiry.split('/').map(Number);
+  const now = new Date();
+  const expired = !month || month > 12 || year == null || 2000 + year < now.getFullYear() || (2000 + year === now.getFullYear() && month < now.getMonth() + 1);
+  if (!/^\d{2}\/\d{2}$/.test(card.expiry) || expired) errors.expiry = 'vehicle.errExpiry';
+  if (!/^\d{3,4}$/.test(card.code)) errors.code = 'vehicle.errCode';
+  if (card.holder.trim().length < 2) errors.holder = 'vehicle.errName';
+  return errors;
+}
+
+// The booking side of a vehicle page: price calculator, then details, then payment.
 // The steps are bands, and only the band in hand is open.
 export default function BookingPanel({ vehicle }) {
   const { t, i18n } = useTranslation();
   const { money, number } = usePrefs();
   const [params] = useSearchParams();
+  const root = useRef(null);
   const [tab, setTab] = useState('booking');
   const [step, setStep] = useState(0);
   const [dates, setDates] = useState({
@@ -25,11 +54,27 @@ export default function BookingPanel({ vehicle }) {
   const [extras, setExtras] = useState([]);
   const [people, setPeople] = useState(1);
   const [contact, setContact] = useState(EMPTY_CONTACT);
+  const [card, setCard] = useState(EMPTY_CARD);
   const [errors, setErrors] = useState({});
   const [sending, setSending] = useState(false);
   const [failure, setFailure] = useState('');
   const [done, setDone] = useState(null);
   const [visit, setVisit] = useState({ day: '', time: '' });
+
+  // Each change of step, tab or outcome unfolds instead of snapping.
+  const view = done ? 'done' : `${tab}-${step}`;
+  const firstView = useRef(true);
+  useLayoutEffect(() => {
+    if (firstView.current) {
+      firstView.current = false;
+      return;
+    }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const target = root.current.querySelector('.band.is-current .band__body, .panel__visit, .panel__done');
+    if (!target) return;
+    const tween = gsap.from(target, { height: 0, autoAlpha: 0, y: 14, duration: 0.6, ease: 'expo.out', clearProps: 'height,opacity,visibility,transform' });
+    return () => tween.progress(1).kill();
+  }, [view]);
 
   const days = rentalDays(dates.from, dates.to);
   const q = quote(vehicle, dates.from, dates.to, extras);
@@ -51,10 +96,19 @@ export default function BookingPanel({ vehicle }) {
     event.preventDefault();
     const found = contactErrors(contact);
     setErrors(found);
-    if (!Object.keys(found).length) setStep(2);
+    if (!Object.keys(found).length) {
+      setCard((c) => ({ ...c, holder: c.holder || contact.name }));
+      setStep(2);
+    }
   };
 
-  const confirm = async () => {
+  // Payment placeholder: the card is checked in the browser and never leaves it.
+  // A real payment provider plugs in here, before the booking request is sent.
+  const pay = async (event) => {
+    event.preventDefault();
+    const found = cardErrors(card);
+    setErrors(found);
+    if (Object.keys(found).length) return;
     setSending(true);
     setFailure('');
     const result = await sendRequest({
@@ -103,15 +157,17 @@ export default function BookingPanel({ vehicle }) {
 
   if (done) {
     return (
-      <div className="panel cell" id="book" aria-live="polite">
-        <span className="panel__check">
-          <Check />
-        </span>
-        <p className="printed">{t(done.kind === 'booking' ? 'vehicle.doneTitle' : 'vehicle.visitDoneTitle')}</p>
-        <p>
-          {done.kind === 'booking' && `${t('vehicle.doneRef', { ref: done.ref })} `}
-          {!done.mailed ? t('vehicle.noMail') : done.kind === 'booking' ? t('vehicle.doneBody', { email: contact.email }) : t('vehicle.visitDoneBody', { email: contact.email })}
-        </p>
+      <div className="panel cell on-field" id="book" ref={root} aria-live="polite">
+        <div className="panel__done">
+          <span className="panel__check">
+            <Check />
+          </span>
+          <p className="printed">{t(done.kind === 'booking' ? 'vehicle.doneTitle' : 'vehicle.visitDoneTitle')}</p>
+          <p>
+            {done.kind === 'booking' && `${t('vehicle.doneRef', { ref: done.ref })} `}
+            {!done.mailed ? t('vehicle.noMail') : done.kind === 'booking' ? t('vehicle.doneBody', { email: contact.email }) : t('vehicle.visitDoneBody', { email: contact.email })}
+          </p>
+        </div>
       </div>
     );
   }
@@ -130,9 +186,10 @@ export default function BookingPanel({ vehicle }) {
       )}
     </div>
   );
+  const cardField = (key) => ({ value: card[key], error: errors[key] && t(errors[key]) });
 
   return (
-    <div className="panel cell" id="book">
+    <div className="panel cell on-field" id="book" ref={root}>
       <div className="panel__prices">
         <p>
           <Roll className="figure" value={vehicle.price_day} format={money} />
@@ -158,16 +215,7 @@ export default function BookingPanel({ vehicle }) {
             {bandHead(1, t('vehicle.stepDates'), q ? `${formatDay(dates.from, i18n.language)} / ${formatDay(dates.to, i18n.language)}` : '')}
             {step === 0 && (
               <div className="band__body">
-                <div className="panel__dates">
-                  <label className="field">
-                    <span>{t('vehicle.pickup')}</span>
-                    <input className="input" type="date" min={today()} value={dates.from} onChange={(e) => setDates({ from: e.target.value, to: dates.to > e.target.value ? dates.to : e.target.value && addDays(e.target.value, 2) })} />
-                  </label>
-                  <label className="field">
-                    <span>{t('vehicle.return')}</span>
-                    <input className="input" type="date" min={dates.from ? addDays(dates.from, 1) : today()} value={dates.to} aria-invalid={dateError ? 'true' : undefined} onChange={(e) => setDates({ ...dates, to: e.target.value })} />
-                  </label>
-                </div>
+                <DateRangeField from={dates.from} to={dates.to} onChange={setDates} booked={vehicle.booked} invalid={!!dateError} />
                 <p className="field-error" aria-live="polite">
                   {dateError || failure}
                 </p>
@@ -244,7 +292,7 @@ export default function BookingPanel({ vehicle }) {
                         <Roll className="figure panel__sum" value={q.total} format={money} />
                         {people > 1 && <span className="panel__each">{t('vehicle.splitEach', { amount: money(Math.round(q.total / people)) })}</span>}
                       </div>
-                      <button type="button" className="btn btn--ink" disabled={!canContinue} onClick={() => setStep(1)}>
+                      <button type="button" className="btn btn--yellow" disabled={!canContinue} onClick={() => setStep(1)}>
                         {t('vehicle.continue')}
                         <ArrowRight />
                       </button>
@@ -265,7 +313,7 @@ export default function BookingPanel({ vehicle }) {
                 <TextField label={t('vehicle.email')} type="email" autoComplete="email" required {...field('email')} />
                 <TextField label={t('vehicle.phoneOptional')} type="tel" autoComplete="tel" {...field('phone')} />
                 <Honeypot value={contact.website} onChange={(e) => setContact({ ...contact, website: e.target.value })} />
-                <button type="submit" className="btn btn--blue">
+                <button type="submit" className="btn btn--yellow">
                   {t('vehicle.continue')}
                   <ArrowRight />
                 </button>
@@ -276,34 +324,58 @@ export default function BookingPanel({ vehicle }) {
           <li className={`band ${step === 2 ? 'is-current' : ''}`}>
             {bandHead(3, t('vehicle.stepPayment'), '')}
             {step === 2 && q && (
-              <div className="band__body">
-                <div className="demo-pay">
-                  <p className="label">{t('vehicle.paymentTitle')}</p>
-                  <p>{t('vehicle.paymentBody')}</p>
+              <form className="band__body" onSubmit={pay} noValidate autoComplete="off">
+                <TextField
+                  label={t('vehicle.cardNumber')}
+                  inputMode="numeric"
+                  autoComplete="off"
+                  placeholder="0000 0000 0000 0000"
+                  maxLength={23}
+                  {...cardField('number')}
+                  onChange={(e) => setErrors({}) || setCard({ ...card, number: e.target.value.replace(/\D/g, '').slice(0, 19).replace(/(.{4})(?=.)/g, '$1 ') })}
+                />
+                <div className="panel__dates">
+                  <TextField
+                    label={t('vehicle.cardExpiry')}
+                    inputMode="numeric"
+                    autoComplete="off"
+                    placeholder="MM/AA"
+                    maxLength={5}
+                    {...cardField('expiry')}
+                    onChange={(e) => setErrors({}) || setCard({ ...card, expiry: e.target.value.replace(/\D/g, '').slice(0, 4).replace(/^(\d{2})(?=\d)/, '$1/') })}
+                  />
+                  <TextField
+                    label={t('vehicle.cardCode')}
+                    inputMode="numeric"
+                    autoComplete="off"
+                    placeholder="123"
+                    maxLength={4}
+                    {...cardField('code')}
+                    onChange={(e) => setErrors({}) || setCard({ ...card, code: e.target.value.replace(/\D/g, '').slice(0, 4) })}
+                  />
                 </div>
+                <TextField label={t('vehicle.cardHolder')} autoComplete="off" {...cardField('holder')} onChange={(e) => setCard({ ...card, holder: e.target.value })} />
                 <div className="plate panel__total">
                   <div>
                     <span className="label">{t('vehicle.total')}</span>
                     <span className="figure panel__sum">{money(q.total)}</span>
                   </div>
-                  <button type="button" className="btn btn--ink" disabled={sending} onClick={confirm}>
-                    {sending ? t('vehicle.sending') : t('vehicle.confirm')}
+                  <button type="submit" className="btn btn--yellow" disabled={sending}>
+                    <Lock />
+                    {sending ? t('vehicle.sending') : t('vehicle.pay')}
                   </button>
                 </div>
                 <p className="field-error" aria-live="polite">
                   {failure}
                 </p>
-              </div>
+              </form>
             )}
           </li>
         </ol>
       ) : (
         <form className="panel__visit" onSubmit={requestVisit} noValidate>
           <p className="muted">{t('vehicle.visitIntro')}</p>
-          <label className="field">
-            <span>{t('vehicle.visitDay')}</span>
-            <input className="input" type="date" min={addDays(today(), 1)} value={visit.day} onChange={(e) => setVisit({ ...visit, day: e.target.value })} />
-          </label>
+          <DateField label={t('vehicle.visitDay')} value={visit.day} min={addDays(today(), 1)} onChange={(day) => setVisit({ ...visit, day })} invalid={!!errors.slot} />
           <fieldset className="panel__slots">
             <legend className="label">{t('vehicle.visitTime')}</legend>
             <div className="chips">

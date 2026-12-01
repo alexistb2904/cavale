@@ -1,18 +1,19 @@
 .contact {
-  padding-top: clamp(20px, 4vw, 56px);
+  padding-top: clamp(28px, 5vw, 64px);
 }
 
 .contact__title {
-  max-width: 14ch;
-  margin-bottom: clamp(20px, 3vw, 36px);
-  font-size: clamp(3rem, 8.5vw, 7.5rem);
-  line-height: 0.88;
-  color: var(--blue);
+  max-width: 16ch;
+  margin-bottom: clamp(24px, 3.4vw, 44px);
+  font-size: clamp(2.4rem, 6vw, 5rem);
+}
+
+.contact__grid {
+  align-items: start;
 }
 
 .contact__form {
   grid-column: span 8;
-  grid-row: span 3;
   display: grid;
   align-content: start;
   gap: 18px;
@@ -39,7 +40,7 @@
 
 .contact__visit {
   display: grid;
-  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
   gap: 14px;
   min-width: 0;
   margin: 0;
@@ -57,40 +58,46 @@
   min-height: 420px;
 }
 
-.contact__card {
+/* Contact details: a plain list beside the form, split by hairlines. */
+.contact__aside {
   grid-column: span 4;
   display: grid;
-  align-content: space-between;
-  gap: 18px;
-  min-height: 150px;
+  padding-left: clamp(8px, 2vw, 28px);
 }
 
-.contact__card .coverline {
+.contact__item {
+  display: grid;
+  gap: 10px;
+  padding-block: clamp(18px, 2.4vw, 28px);
+  border-top: 1px solid var(--line);
+}
+
+.contact__item:first-child {
+  padding-top: 6px;
+  border-top: 0;
+}
+
+.contact__item .coverline {
   font-size: var(--step-2);
   overflow-wrap: anywhere;
 }
 
-.contact__card a.coverline {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.18em;
-  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
-  transition: text-decoration-color 0.2s;
+.contact__item a.coverline {
+  transition: color 0.25s;
 }
 
-.contact__card a.coverline:hover {
-  text-decoration-color: currentColor;
-}
-
-.contact__card.blue-field :focus-visible {
-  outline-color: var(--on-blue);
+.contact__item a.coverline:hover {
+  color: var(--blue-soft);
 }
 
 @media (max-width: 960px) {
   .contact__form,
-  .contact__card {
+  .contact__aside {
     grid-column: 1 / -1;
-    grid-row: auto;
+  }
+
+  .contact__aside {
+    padding-left: 0;
   }
 }
 

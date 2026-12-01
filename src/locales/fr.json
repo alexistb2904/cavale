@@ -79,8 +79,6 @@
       "saving": "Le tarif semaine vous fait gagner {{amount}}.",
       "noSaving": "Dès 7 jours, le tarif semaine s'applique.",
       "calcCta": "Réserver cette voiture",
-      "rateBody": "Taux de la Banque centrale européenne du {{date}}. Choisissez la devise, tous les prix du site suivent.",
-      "rateFallback": "Taux indicatif. Choisissez la devise, tous les prix du site suivent.",
       "sheetTitle": "La voiture de la photo est celle que vous conduirez.",
       "sheetBody": "Une annonce correspond à un seul véhicule, livré avec la fiche technique du constructeur.",
       "extrasTitle": "Les options ont un prix affiché.",
@@ -101,7 +99,25 @@
     "close": {
       "title": "On part quand ?"
     },
-    "fromPrice": "Dès {{amount}} par jour."
+    "fromPrice": "Dès {{amount}} par jour.",
+    "moods": {
+      "title": "Choisir selon l’envie.",
+      "electric": "Électrique",
+      "suv": "SUV",
+      "coupe": "Coupés",
+      "manual": "Boîte manuelle",
+      "count_one": "{{count}} voiture",
+      "count_other": "{{count}} voitures",
+      "from": "dès {{amount}} par jour"
+    },
+    "parade": {
+      "title": "Toute la flotte, d’un seul passage.",
+      "cars_one": "voiture",
+      "cars_other": "voitures",
+      "makes": "marques",
+      "from": "dès",
+      "upTo": "jusqu’à"
+    }
   },
   "fleet": {
     "title": "La flotte",
@@ -234,9 +250,6 @@
     "errEmail": "Vérifiez l'adresse email.",
     "errMessage": "Écrivez votre message.",
     "errSlot": "Choisissez un jour et une heure à venir.",
-    "paymentTitle": "Paiement de démonstration",
-    "paymentBody": "Ce site est un projet de développement. Aucune carte n'est demandée et rien n'est débité. La réservation est quand même enregistrée et le mail part.",
-    "confirm": "Confirmer la réservation",
     "sending": "Envoi en cours",
     "doneTitle": "Réservation enregistrée.",
     "doneBody": "Un récapitulatif vient de partir vers {{email}}.",
@@ -249,12 +262,19 @@
     "fail": "L'envoi a échoué. Vérifiez votre connexion et réessayez.",
     "rateLimited": "Trop de demandes envoyées depuis cette connexion. Réessayez dans une heure.",
     "sheet": "Fiche technique",
-    "sheetSource": "Données constructeur fournies par Fleet Catalog.",
     "others": "D'autres voitures",
     "sticky": "Réserver",
     "color": "Couleur",
     "doneRef": "Référence {{ref}}.",
-    "noMail": "La demande est enregistrée, mais le mail de confirmation n'a pas pu partir."
+    "noMail": "La demande est enregistrée, mais le mail de confirmation n'a pas pu partir.",
+    "cardNumber": "Numéro de carte",
+    "cardExpiry": "Expiration",
+    "cardCode": "Code de sécurité",
+    "cardHolder": "Titulaire de la carte",
+    "errCard": "Vérifiez le numéro de carte.",
+    "errExpiry": "Vérifiez la date d'expiration.",
+    "errCode": "Vérifiez le code de sécurité.",
+    "pay": "Payer et réserver"
   },
   "specs": {
     "engineDisplacementCc": "Cylindrée",
@@ -303,19 +323,17 @@
     "byMail": "Par mail",
     "byPhone": "Par téléphone",
     "hours": "Horaires",
-    "hoursValue": "Du lundi au samedi, de 9 h à 19 h",
-    "demo": "Coordonnées de démonstration."
+    "hoursValue": "Du lundi au samedi, de 9 h à 19 h"
   },
   "footer": {
     "tagline": "Location de voitures premium, à la journée ou à la semaine.",
     "nav": "Le site",
     "contact": "Contact",
     "prefs": "Préférences",
-    "demo": "Projet de démonstration. Le paiement est fictif, les mails sont réels.",
     "rights": "© {{year}} Cavale",
     "admin": "Espace admin",
     "credits": "Crédits photo",
-    "creditsIntro": "Photos de démonstration issues de Wikimedia Commons. Certaines sont recadrées ou détourées, et restent sous la même licence."
+    "creditsIntro": "Photos issues de Wikimedia Commons. Certaines sont recadrées ou détourées, et restent sous la même licence."
   },
   "notFound": {
     "title": "Ce numéro est épuisé.",
@@ -332,5 +350,13 @@
     "Green": "Vert",
     "Yellow": "Jaune",
     "Orange": "Orange"
+  },
+  "calendar": {
+    "prev": "Mois précédent",
+    "next": "Mois suivant",
+    "pick": "Choisir",
+    "rangeTitle": "Dates de location",
+    "pickPickup": "Choisissez le jour de départ",
+    "pickReturn": "Choisissez le jour de retour"
   }
 }

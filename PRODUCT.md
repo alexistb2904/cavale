@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Chosen by the user: Vite + React (front), Express (back), SQLite (database), GSAP (animation), i18n in French and English, Resend (transactional mail), vehicle photos stored on the server disk. Admin login by email + password and by passkey (WebAuthn).
+Chosen by the user: Vite + React (front), Express (back), SQLite (database), GSAP (animation), i18n in French and English, mail through an SMTP server (Gmail for example) or Resend, vehicle photos stored on the server disk. Admin login by email + password and by passkey (WebAuthn).
 
 ## Users
 
@@ -19,7 +19,7 @@ Chosen by the user: Vite + React (front), Express (back), SQLite (database), GSA
 
 Cavale is the website of a premium vehicle rental agency (name proposed by Claude at the user's request, the user may rename it). Visitors discover the fleet, filter it, read a full spec sheet per vehicle, estimate a price, then book an appointment or reserve the vehicle. Success: a visitor sends a booking or appointment request, and the agency receives it by mail and in the admin.
 
-This is a development project. Payment is a placeholder. Mail sending through Resend is real.
+This is a development project. Payment is a placeholder. Mail sending is real.
 
 ## Positioning
 
@@ -46,6 +46,11 @@ Every vehicle page carries a real manufacturer spec sheet (pulled from the Fleet
 - Name: Cavale (proposed, not yet confirmed by the user).
 - Bento-style layout, premium feel, Gen Z audience, premium animations with GSAP.
 - Gradients used sparingly.
+- Second brief from the user (2026-12-01): premium over cartoonish. Glass on floating layers, starting with a navigation bar that does not span the full width. A richer palette than three flat tints. Bento used with restraint, not on every block.
+- No wording anywhere on the site that says it is a demo, fictitious or fake.
+- Selects and date pickers are drawn by the site, never the browser defaults.
+- Page changes use the View Transitions API.
+- No cut-out car above the photo gallery on vehicle pages. The cut-out belongs to the home cover only.
 - Must look professional, never amateur. A wow effect on first load.
 - Text rule from the user: no semicolon and no em dash in user-facing text or code comments.
 - Reference boards supplied by the user: dark automotive sites with one strong accent color, large display type overlapping the car, bento cards.

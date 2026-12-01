@@ -5,6 +5,7 @@ import { api, useApi } from '../lib/api.js';
 import { usePrefs } from '../lib/prefs.jsx';
 import { ConfirmDelete, LoadError, Page, Skeleton, StatusDot } from './ui.jsx';
 import { dateTime, day, errorText } from './util.js';
+import Select from '../components/Select.jsx';
 
 const TYPES = ['contact', 'appointment', 'booking'];
 const STATUSES = ['new', 'confirmed', 'done', 'cancelled'];
@@ -105,13 +106,13 @@ export default function Requests() {
                 <td data-label={t('requests.col.status')}>
                   <span className="adm-status">
                     <StatusDot status={r.status} />
-                    <select className="input" value={r.status} aria-label={t('requests.statusOf', { name: r.name })} onChange={(e) => setStatus(r, e.target.value)}>
-                      {STATUSES.map((status) => (
-                        <option key={status} value={status}>
-                          {t(`requests.status.${status}`)}
-                        </option>
-                      ))}
-                    </select>
+                    <Select
+                      label={t('requests.statusOf', { name: r.name })}
+                      hideLabel
+                      value={r.status}
+                      onChange={(status) => setStatus(r, status)}
+                      options={STATUSES.map((status) => ({ value: status, label: t(`requests.status.${status}`) }))}
+                    />
                   </span>
                   {failed?.id === r.id && (
                     <span className="field-error" role="alert">

@@ -13,6 +13,7 @@ import VehicleForm from './VehicleForm.jsx';
 import Requests from './Requests.jsx';
 import Mails from './Mails.jsx';
 import Security from './Security.jsx';
+import '../styles/controls.css';
 import './admin.css';
 
 const NAV = [

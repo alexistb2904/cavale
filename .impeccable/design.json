@@ -1,662 +1,769 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T15:35:00.442Z",
+  "generatedAt": "2026-12-01T16:41:03.230Z",
   "title": "Design System: Cavale",
   "extensions": {
     "colorMeta": {
-      "ground": {
-        "role": "neutral",
-        "displayName": "Matte Ink",
-        "canonical": "#0e0f12",
-        "tonalRamp": [
-          "oklch(15% 0.008 265)",
-          "oklch(22% 0.01 265)",
-          "oklch(32% 0.012 265)",
-          "oklch(45% 0.016 265)",
-          "oklch(60% 0.018 265)",
-          "oklch(73% 0.016 265)",
-          "oklch(86% 0.01 265)",
-          "oklch(96% 0.004 265)"
-        ]
-      },
-      "cell": {
-        "role": "neutral",
-        "displayName": "Cell",
-        "canonical": "#191b21",
-        "tonalRamp": [
-          "oklch(15% 0.008 265)",
-          "oklch(22% 0.01 265)",
-          "oklch(32% 0.012 265)",
-          "oklch(45% 0.016 265)",
-          "oklch(60% 0.018 265)",
-          "oklch(73% 0.016 265)",
-          "oklch(86% 0.01 265)",
-          "oklch(96% 0.004 265)"
-        ]
-      },
-      "cell-raised": {
-        "role": "neutral",
-        "displayName": "Raised Cell",
-        "canonical": "#23262e",
-        "tonalRamp": [
-          "oklch(15% 0.008 265)",
-          "oklch(22% 0.01 265)",
-          "oklch(32% 0.012 265)",
-          "oklch(45% 0.016 265)",
-          "oklch(60% 0.018 265)",
-          "oklch(73% 0.016 265)",
-          "oklch(86% 0.01 265)",
-          "oklch(96% 0.004 265)"
-        ]
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Paper Ink",
-        "canonical": "#f4f5f7",
-        "tonalRamp": [
-          "oklch(15% 0.008 265)",
-          "oklch(22% 0.01 265)",
-          "oklch(32% 0.012 265)",
-          "oklch(45% 0.016 265)",
-          "oklch(60% 0.018 265)",
-          "oklch(73% 0.016 265)",
-          "oklch(86% 0.01 265)",
-          "oklch(96% 0.004 265)"
-        ]
-      },
-      "muted": {
-        "role": "neutral",
-        "displayName": "Muted",
-        "canonical": "#a3a9b8",
-        "tonalRamp": [
-          "oklch(15% 0.008 265)",
-          "oklch(22% 0.01 265)",
-          "oklch(32% 0.012 265)",
-          "oklch(45% 0.016 265)",
-          "oklch(60% 0.018 265)",
-          "oklch(73% 0.016 265)",
-          "oklch(86% 0.01 265)",
-          "oklch(96% 0.004 265)"
-        ]
-      },
-      "line": {
-        "role": "neutral",
-        "displayName": "Line",
-        "canonical": "#2e313a",
-        "tonalRamp": [
-          "oklch(15% 0.008 265)",
-          "oklch(22% 0.01 265)",
-          "oklch(32% 0.012 265)",
-          "oklch(45% 0.016 265)",
-          "oklch(60% 0.018 265)",
-          "oklch(73% 0.016 265)",
-          "oklch(86% 0.01 265)",
-          "oklch(96% 0.004 265)"
-        ]
-      },
-      "blue": {
+      "masthead-blue": {
         "role": "primary",
-        "displayName": "Bleu de France (night)",
+        "displayName": "Bleu de France Masthead",
         "canonical": "#3360ff",
+        "oklch": "oklch(56.2% 0.240 266.2)",
         "tonalRamp": [
-          "oklch(15% 0.08 267)",
-          "oklch(27% 0.15 267)",
-          "oklch(38% 0.21 267)",
-          "oklch(49% 0.26 267)",
-          "oklch(58% 0.23 267)",
-          "oklch(70% 0.15 267)",
-          "oklch(83% 0.08 267)",
-          "oklch(95% 0.025 267)"
+          "oklch(15.0% 0.066 266.2)",
+          "oklch(26.4% 0.116 266.2)",
+          "oklch(37.9% 0.166 266.2)",
+          "oklch(49.3% 0.215 266.2)",
+          "oklch(60.7% 0.215 266.2)",
+          "oklch(72.1% 0.166 266.2)",
+          "oklch(83.6% 0.116 266.2)",
+          "oklch(95.0% 0.066 266.2)"
         ]
       },
-      "on-blue": {
-        "role": "neutral",
-        "displayName": "On Blue",
-        "canonical": "#ffffff",
+      "masthead-blue-day": {
+        "role": "primary",
+        "displayName": "Bleu de France Masthead (day)",
+        "canonical": "#1f4bff",
+        "oklch": "oklch(52.2% 0.267 265.5)",
         "tonalRamp": [
-          "oklch(15% 0.008 265)",
-          "oklch(22% 0.01 265)",
-          "oklch(32% 0.012 265)",
-          "oklch(45% 0.016 265)",
-          "oklch(60% 0.018 265)",
-          "oklch(73% 0.016 265)",
-          "oklch(86% 0.01 265)",
-          "oklch(96% 0.004 265)"
+          "oklch(15.0% 0.073 265.5)",
+          "oklch(26.4% 0.128 265.5)",
+          "oklch(37.9% 0.183 265.5)",
+          "oklch(49.3% 0.239 265.5)",
+          "oklch(60.7% 0.239 265.5)",
+          "oklch(72.1% 0.183 265.5)",
+          "oklch(83.6% 0.128 265.5)",
+          "oklch(95.0% 0.073 265.5)"
         ]
       },
-      "yellow": {
+      "blue-tint": {
+        "role": "primary",
+        "displayName": "Soft Blue Tint",
+        "canonical": "#a8bbff",
+        "oklch": "oklch(80.3% 0.099 272.0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.027 272.0)",
+          "oklch(26.4% 0.048 272.0)",
+          "oklch(37.9% 0.068 272.0)",
+          "oklch(49.3% 0.089 272.0)",
+          "oklch(60.7% 0.089 272.0)",
+          "oklch(72.1% 0.068 272.0)",
+          "oklch(83.6% 0.048 272.0)",
+          "oklch(95.0% 0.027 272.0)"
+        ]
+      },
+      "headlamp-gold": {
         "role": "secondary",
-        "displayName": "Headlamp Yellow",
-        "canonical": "#ffd100",
+        "displayName": "Headlamp Gold",
+        "canonical": "#f6c544",
+        "oklch": "oklch(84.5% 0.150 87.2)",
         "tonalRamp": [
-          "oklch(15% 0.03 95)",
-          "oklch(28% 0.06 95)",
-          "oklch(42% 0.09 95)",
-          "oklch(56% 0.12 95)",
-          "oklch(70% 0.15 95)",
-          "oklch(87% 0.18 95)",
-          "oklch(92% 0.1 95)",
-          "oklch(96% 0.04 95)"
+          "oklch(15.0% 0.041 87.2)",
+          "oklch(26.4% 0.072 87.2)",
+          "oklch(37.9% 0.104 87.2)",
+          "oklch(49.3% 0.135 87.2)",
+          "oklch(60.7% 0.135 87.2)",
+          "oklch(72.1% 0.104 87.2)",
+          "oklch(83.6% 0.072 87.2)",
+          "oklch(95.0% 0.041 87.2)"
         ]
       },
-      "on-yellow": {
-        "role": "neutral",
-        "displayName": "Constant Ink",
-        "canonical": "#0e0f12",
+      "headlamp-gold-day": {
+        "role": "secondary",
+        "displayName": "Headlamp Gold (day)",
+        "canonical": "#f3bf35",
+        "oklch": "oklch(82.9% 0.155 86.5)",
         "tonalRamp": [
-          "oklch(15% 0.008 265)",
-          "oklch(22% 0.01 265)",
-          "oklch(32% 0.012 265)",
-          "oklch(45% 0.016 265)",
-          "oklch(60% 0.018 265)",
-          "oklch(73% 0.016 265)",
-          "oklch(86% 0.01 265)",
-          "oklch(96% 0.004 265)"
+          "oklch(15.0% 0.042 86.5)",
+          "oklch(26.4% 0.075 86.5)",
+          "oklch(37.9% 0.107 86.5)",
+          "oklch(49.3% 0.139 86.5)",
+          "oklch(60.7% 0.139 86.5)",
+          "oklch(72.1% 0.107 86.5)",
+          "oklch(83.6% 0.075 86.5)",
+          "oklch(95.0% 0.042 86.5)"
         ]
+      },
+      "on-gold": {
+        "role": "secondary",
+        "displayName": "Text on Gold",
+        "canonical": "#0b0d12",
+        "oklch": "oklch(15.9% 0.011 268.0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 268.0)",
+          "oklch(26.4% 0.005 268.0)",
+          "oklch(37.9% 0.008 268.0)",
+          "oklch(49.3% 0.010 268.0)",
+          "oklch(60.7% 0.010 268.0)",
+          "oklch(72.1% 0.008 268.0)",
+          "oklch(83.6% 0.005 268.0)",
+          "oklch(95.0% 0.003 268.0)"
+        ]
+      },
+      "midnight-top": {
+        "role": "secondary",
+        "displayName": "Midnight Field, top stop",
+        "canonical": "#17224c",
+        "oklch": "oklch(26.8% 0.079 269.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.022 269.4)",
+          "oklch(26.4% 0.038 269.4)",
+          "oklch(37.9% 0.054 269.4)",
+          "oklch(49.3% 0.071 269.4)",
+          "oklch(60.7% 0.071 269.4)",
+          "oklch(72.1% 0.054 269.4)",
+          "oklch(83.6% 0.038 269.4)",
+          "oklch(95.0% 0.022 269.4)"
+        ]
+      },
+      "midnight-deep": {
+        "role": "secondary",
+        "displayName": "Midnight Field, deep stop",
+        "canonical": "#0c1330",
+        "oklch": "oklch(19.9% 0.058 270.2)",
+        "tonalRamp": [
+          "oklch(15.0% 0.016 270.2)",
+          "oklch(26.4% 0.028 270.2)",
+          "oklch(37.9% 0.040 270.2)",
+          "oklch(49.3% 0.052 270.2)",
+          "oklch(60.7% 0.052 270.2)",
+          "oklch(72.1% 0.040 270.2)",
+          "oklch(83.6% 0.028 270.2)",
+          "oklch(95.0% 0.016 270.2)"
+        ]
+      },
+      "midnight-flat": {
+        "role": "secondary",
+        "displayName": "Midnight Field, solid",
+        "canonical": "#111a3c",
+        "oklch": "oklch(23.1% 0.066 269.5)",
+        "tonalRamp": [
+          "oklch(15.0% 0.018 269.5)",
+          "oklch(26.4% 0.032 269.5)",
+          "oklch(37.9% 0.046 269.5)",
+          "oklch(49.3% 0.059 269.5)",
+          "oklch(60.7% 0.059 269.5)",
+          "oklch(72.1% 0.046 269.5)",
+          "oklch(83.6% 0.032 269.5)",
+          "oklch(95.0% 0.018 269.5)"
+        ]
+      },
+      "on-midnight-muted": {
+        "role": "secondary",
+        "displayName": "Muted Text on Midnight",
+        "canonical": "#a9b4cf",
+        "oklch": "oklch(77.0% 0.041 267.9)",
+        "tonalRamp": [
+          "oklch(15.0% 0.011 267.9)",
+          "oklch(26.4% 0.019 267.9)",
+          "oklch(37.9% 0.028 267.9)",
+          "oklch(49.3% 0.036 267.9)",
+          "oklch(60.7% 0.036 267.9)",
+          "oklch(72.1% 0.028 267.9)",
+          "oklch(83.6% 0.019 267.9)",
+          "oklch(95.0% 0.011 267.9)"
+        ]
+      },
+      "ivory-chosen": {
+        "role": "tertiary",
+        "displayName": "Ivory Choice",
+        "canonical": "#ece7dc",
+        "oklch": "oklch(92.9% 0.016 86.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 86.4)",
+          "oklch(26.4% 0.008 86.4)",
+          "oklch(37.9% 0.011 86.4)",
+          "oklch(49.3% 0.014 86.4)",
+          "oklch(60.7% 0.014 86.4)",
+          "oklch(72.1% 0.011 86.4)",
+          "oklch(83.6% 0.008 86.4)",
+          "oklch(95.0% 0.004 86.4)"
+        ]
+      },
+      "night-ground": {
+        "role": "neutral",
+        "displayName": "Night Ground",
+        "canonical": "#090b10",
+        "oklch": "oklch(15.0% 0.011 267.7)",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 267.7)",
+          "oklch(26.4% 0.005 267.7)",
+          "oklch(37.9% 0.008 267.7)",
+          "oklch(49.3% 0.010 267.7)",
+          "oklch(60.7% 0.010 267.7)",
+          "oklch(72.1% 0.008 267.7)",
+          "oklch(83.6% 0.005 267.7)",
+          "oklch(95.0% 0.003 267.7)"
+        ]
+      },
+      "night-cell": {
+        "role": "neutral",
+        "displayName": "Night Cell",
+        "canonical": "#12151d",
+        "oklch": "oklch(19.6% 0.017 268.8)",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 268.8)",
+          "oklch(26.4% 0.008 268.8)",
+          "oklch(37.9% 0.012 268.8)",
+          "oklch(49.3% 0.015 268.8)",
+          "oklch(60.7% 0.015 268.8)",
+          "oklch(72.1% 0.012 268.8)",
+          "oklch(83.6% 0.008 268.8)",
+          "oklch(95.0% 0.005 268.8)"
+        ]
+      },
+      "night-cell-raised": {
+        "role": "neutral",
+        "displayName": "Night Cell Raised",
+        "canonical": "#1a1f2b",
+        "oklch": "oklch(24.0% 0.024 267.0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 267.0)",
+          "oklch(26.4% 0.012 267.0)",
+          "oklch(37.9% 0.017 267.0)",
+          "oklch(49.3% 0.022 267.0)",
+          "oklch(60.7% 0.022 267.0)",
+          "oklch(72.1% 0.017 267.0)",
+          "oklch(83.6% 0.012 267.0)",
+          "oklch(95.0% 0.007 267.0)"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#f2f3f6",
+        "oklch": "oklch(96.4% 0.004 271.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.001 271.4)",
+          "oklch(26.4% 0.002 271.4)",
+          "oklch(37.9% 0.003 271.4)",
+          "oklch(49.3% 0.004 271.4)",
+          "oklch(60.7% 0.004 271.4)",
+          "oklch(72.1% 0.003 271.4)",
+          "oklch(83.6% 0.002 271.4)",
+          "oklch(95.0% 0.001 271.4)"
+        ]
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Night Muted",
+        "canonical": "#98a1b3",
+        "oklch": "oklch(70.8% 0.028 264.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.008 264.4)",
+          "oklch(26.4% 0.014 264.4)",
+          "oklch(37.9% 0.019 264.4)",
+          "oklch(49.3% 0.025 264.4)",
+          "oklch(60.7% 0.025 264.4)",
+          "oklch(72.1% 0.019 264.4)",
+          "oklch(83.6% 0.014 264.4)",
+          "oklch(95.0% 0.008 264.4)"
+        ]
+      },
+      "night-hairline": {
+        "role": "neutral",
+        "displayName": "Night Hairline",
+        "canonical": "rgb(255 255 255 / 0.09)",
+        "note": "Translucent layer colour, no tonal ramp."
+      },
+      "night-hairline-strong": {
+        "role": "neutral",
+        "displayName": "Night Hairline Strong",
+        "canonical": "rgb(255 255 255 / 0.2)",
+        "note": "Translucent layer colour, no tonal ramp."
+      },
+      "day-ground": {
+        "role": "neutral",
+        "displayName": "Day Ground",
+        "canonical": "#f3f3f1",
+        "oklch": "oklch(96.4% 0.003 106.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.001 106.4)",
+          "oklch(26.4% 0.001 106.4)",
+          "oklch(37.9% 0.002 106.4)",
+          "oklch(49.3% 0.002 106.4)",
+          "oklch(60.7% 0.002 106.4)",
+          "oklch(72.1% 0.002 106.4)",
+          "oklch(83.6% 0.001 106.4)",
+          "oklch(95.0% 0.001 106.4)"
+        ]
+      },
+      "day-cell": {
+        "role": "neutral",
+        "displayName": "Day Cell",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 89.9)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(26.4% 0.000 89.9)",
+          "oklch(37.9% 0.000 89.9)",
+          "oklch(49.3% 0.000 89.9)",
+          "oklch(60.7% 0.000 89.9)",
+          "oklch(72.1% 0.000 89.9)",
+          "oklch(83.6% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "day-cell-raised": {
+        "role": "neutral",
+        "displayName": "Day Cell Raised",
+        "canonical": "#ecebe8",
+        "oklch": "oklch(94.0% 0.004 91.4)",
+        "tonalRamp": [
+          "oklch(15.0% 0.001 91.4)",
+          "oklch(26.4% 0.002 91.4)",
+          "oklch(37.9% 0.003 91.4)",
+          "oklch(49.3% 0.004 91.4)",
+          "oklch(60.7% 0.004 91.4)",
+          "oklch(72.1% 0.003 91.4)",
+          "oklch(83.6% 0.002 91.4)",
+          "oklch(95.0% 0.001 91.4)"
+        ]
+      },
+      "day-ink": {
+        "role": "neutral",
+        "displayName": "Day Ink",
+        "canonical": "#0b0d12",
+        "oklch": "oklch(15.9% 0.011 268.0)",
+        "tonalRamp": [
+          "oklch(15.0% 0.003 268.0)",
+          "oklch(26.4% 0.005 268.0)",
+          "oklch(37.9% 0.008 268.0)",
+          "oklch(49.3% 0.010 268.0)",
+          "oklch(60.7% 0.010 268.0)",
+          "oklch(72.1% 0.008 268.0)",
+          "oklch(83.6% 0.005 268.0)",
+          "oklch(95.0% 0.003 268.0)"
+        ]
+      },
+      "day-muted": {
+        "role": "neutral",
+        "displayName": "Day Muted",
+        "canonical": "#565d6d",
+        "oklch": "oklch(47.8% 0.027 266.6)",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 266.6)",
+          "oklch(26.4% 0.013 266.6)",
+          "oklch(37.9% 0.019 266.6)",
+          "oklch(49.3% 0.024 266.6)",
+          "oklch(60.7% 0.024 266.6)",
+          "oklch(72.1% 0.019 266.6)",
+          "oklch(83.6% 0.013 266.6)",
+          "oklch(95.0% 0.007 266.6)"
+        ]
+      },
+      "day-hairline": {
+        "role": "neutral",
+        "displayName": "Day Hairline",
+        "canonical": "rgb(11 13 18 / 0.1)",
+        "note": "Translucent layer colour, no tonal ramp."
+      },
+      "day-hairline-strong": {
+        "role": "neutral",
+        "displayName": "Day Hairline Strong",
+        "canonical": "rgb(11 13 18 / 0.26)",
+        "note": "Translucent layer colour, no tonal ramp."
+      },
+      "night-glass": {
+        "role": "neutral",
+        "displayName": "Night Glass",
+        "canonical": "rgb(16 23 48 / 0.58)",
+        "note": "Translucent layer colour, no tonal ramp."
+      },
+      "night-glass-strong": {
+        "role": "neutral",
+        "displayName": "Night Glass Strong",
+        "canonical": "rgb(15 21 44 / 0.9)",
+        "note": "Translucent layer colour, no tonal ramp."
+      },
+      "day-glass": {
+        "role": "neutral",
+        "displayName": "Day Glass",
+        "canonical": "rgb(255 255 255 / 0.8)",
+        "note": "Translucent layer colour, no tonal ramp."
+      },
+      "photo-glass": {
+        "role": "neutral",
+        "displayName": "Photo Glass",
+        "canonical": "rgb(9 11 16 / 0.5)",
+        "note": "Translucent layer colour, no tonal ramp."
       },
       "danger": {
-        "role": "tertiary",
-        "displayName": "Danger (night)",
-        "canonical": "#ff6b5e",
-        "tonalRamp": [
-          "oklch(15% 0.05 28)",
-          "oklch(27% 0.1 28)",
-          "oklch(40% 0.16 28)",
-          "oklch(52% 0.19 28)",
-          "oklch(62% 0.2 28)",
-          "oklch(71% 0.19 28)",
-          "oklch(84% 0.09 28)",
-          "oklch(95% 0.03 28)"
-        ]
-      },
-      "ok": {
-        "role": "tertiary",
-        "displayName": "Ok (night)",
-        "canonical": "#4fd08a",
-        "tonalRamp": [
-          "oklch(15% 0.03 155)",
-          "oklch(27% 0.07 155)",
-          "oklch(39% 0.1 155)",
-          "oklch(51% 0.13 155)",
-          "oklch(64% 0.15 155)",
-          "oklch(77% 0.16 155)",
-          "oklch(88% 0.08 155)",
-          "oklch(96% 0.03 155)"
-        ]
-      },
-      "ground-day": {
         "role": "neutral",
-        "displayName": "Cool Paper",
-        "canonical": "#f4f5f7",
+        "displayName": "Danger",
+        "canonical": "#ff7366",
+        "oklch": "oklch(72.1% 0.173 27.5)",
         "tonalRamp": [
-          "oklch(15% 0.008 265)",
-          "oklch(22% 0.01 265)",
-          "oklch(32% 0.012 265)",
-          "oklch(45% 0.016 265)",
-          "oklch(60% 0.018 265)",
-          "oklch(73% 0.016 265)",
-          "oklch(86% 0.01 265)",
-          "oklch(96% 0.004 265)"
-        ]
-      },
-      "cell-day": {
-        "role": "neutral",
-        "displayName": "White Cell",
-        "canonical": "#ffffff",
-        "tonalRamp": [
-          "oklch(15% 0.008 265)",
-          "oklch(22% 0.01 265)",
-          "oklch(32% 0.012 265)",
-          "oklch(45% 0.016 265)",
-          "oklch(60% 0.018 265)",
-          "oklch(73% 0.016 265)",
-          "oklch(86% 0.01 265)",
-          "oklch(96% 0.004 265)"
-        ]
-      },
-      "cell-raised-day": {
-        "role": "neutral",
-        "displayName": "Raised Cell (day)",
-        "canonical": "#e9ebf0",
-        "tonalRamp": [
-          "oklch(15% 0.008 265)",
-          "oklch(22% 0.01 265)",
-          "oklch(32% 0.012 265)",
-          "oklch(45% 0.016 265)",
-          "oklch(60% 0.018 265)",
-          "oklch(73% 0.016 265)",
-          "oklch(86% 0.01 265)",
-          "oklch(96% 0.004 265)"
-        ]
-      },
-      "ink-day": {
-        "role": "neutral",
-        "displayName": "Ink (day)",
-        "canonical": "#0e0f12",
-        "tonalRamp": [
-          "oklch(15% 0.008 265)",
-          "oklch(22% 0.01 265)",
-          "oklch(32% 0.012 265)",
-          "oklch(45% 0.016 265)",
-          "oklch(60% 0.018 265)",
-          "oklch(73% 0.016 265)",
-          "oklch(86% 0.01 265)",
-          "oklch(96% 0.004 265)"
-        ]
-      },
-      "muted-day": {
-        "role": "neutral",
-        "displayName": "Muted (day)",
-        "canonical": "#555b6b",
-        "tonalRamp": [
-          "oklch(15% 0.008 265)",
-          "oklch(22% 0.01 265)",
-          "oklch(32% 0.012 265)",
-          "oklch(45% 0.016 265)",
-          "oklch(60% 0.018 265)",
-          "oklch(73% 0.016 265)",
-          "oklch(86% 0.01 265)",
-          "oklch(96% 0.004 265)"
-        ]
-      },
-      "line-day": {
-        "role": "neutral",
-        "displayName": "Line (day)",
-        "canonical": "#d5d8df",
-        "tonalRamp": [
-          "oklch(15% 0.008 265)",
-          "oklch(22% 0.01 265)",
-          "oklch(32% 0.012 265)",
-          "oklch(45% 0.016 265)",
-          "oklch(60% 0.018 265)",
-          "oklch(73% 0.016 265)",
-          "oklch(86% 0.01 265)",
-          "oklch(96% 0.004 265)"
-        ]
-      },
-      "blue-day": {
-        "role": "primary",
-        "displayName": "Bleu de France (day)",
-        "canonical": "#1f4bff",
-        "tonalRamp": [
-          "oklch(15% 0.08 267)",
-          "oklch(27% 0.15 267)",
-          "oklch(38% 0.21 267)",
-          "oklch(49% 0.26 267)",
-          "oklch(58% 0.23 267)",
-          "oklch(70% 0.15 267)",
-          "oklch(83% 0.08 267)",
-          "oklch(95% 0.025 267)"
+          "oklch(15.0% 0.047 27.5)",
+          "oklch(26.4% 0.083 27.5)",
+          "oklch(37.9% 0.119 27.5)",
+          "oklch(49.3% 0.155 27.5)",
+          "oklch(60.7% 0.155 27.5)",
+          "oklch(72.1% 0.119 27.5)",
+          "oklch(83.6% 0.083 27.5)",
+          "oklch(95.0% 0.047 27.5)"
         ]
       },
       "danger-day": {
-        "role": "tertiary",
-        "displayName": "Danger (day)",
+        "role": "neutral",
+        "displayName": "Danger Day",
         "canonical": "#c4281c",
+        "oklch": "oklch(53.4% 0.193 29.5)",
         "tonalRamp": [
-          "oklch(15% 0.05 28)",
-          "oklch(27% 0.1 28)",
-          "oklch(40% 0.16 28)",
-          "oklch(52% 0.19 28)",
-          "oklch(62% 0.2 28)",
-          "oklch(71% 0.19 28)",
-          "oklch(84% 0.09 28)",
-          "oklch(95% 0.03 28)"
+          "oklch(15.0% 0.053 29.5)",
+          "oklch(26.4% 0.093 29.5)",
+          "oklch(37.9% 0.133 29.5)",
+          "oklch(49.3% 0.173 29.5)",
+          "oklch(60.7% 0.173 29.5)",
+          "oklch(72.1% 0.133 29.5)",
+          "oklch(83.6% 0.093 29.5)",
+          "oklch(95.0% 0.053 29.5)"
+        ]
+      },
+      "ok": {
+        "role": "neutral",
+        "displayName": "Ok",
+        "canonical": "#4fd08a",
+        "oklch": "oklch(76.9% 0.152 156.1)",
+        "tonalRamp": [
+          "oklch(15.0% 0.042 156.1)",
+          "oklch(26.4% 0.073 156.1)",
+          "oklch(37.9% 0.105 156.1)",
+          "oklch(49.3% 0.137 156.1)",
+          "oklch(60.7% 0.137 156.1)",
+          "oklch(72.1% 0.105 156.1)",
+          "oklch(83.6% 0.073 156.1)",
+          "oklch(95.0% 0.042 156.1)"
         ]
       },
       "ok-day": {
-        "role": "tertiary",
-        "displayName": "Ok (day)",
+        "role": "neutral",
+        "displayName": "Ok Day",
         "canonical": "#0f7a43",
+        "oklch": "oklch(51.0% 0.125 153.7)",
         "tonalRamp": [
-          "oklch(15% 0.03 155)",
-          "oklch(27% 0.07 155)",
-          "oklch(39% 0.1 155)",
-          "oklch(51% 0.13 155)",
-          "oklch(64% 0.15 155)",
-          "oklch(77% 0.16 155)",
-          "oklch(88% 0.08 155)",
-          "oklch(96% 0.03 155)"
+          "oklch(15.0% 0.034 153.7)",
+          "oklch(26.4% 0.060 153.7)",
+          "oklch(37.9% 0.086 153.7)",
+          "oklch(49.3% 0.112 153.7)",
+          "oklch(60.7% 0.112 153.7)",
+          "oklch(72.1% 0.086 153.7)",
+          "oklch(83.6% 0.060 153.7)",
+          "oklch(95.0% 0.034 153.7)"
         ]
       }
     },
     "typographyMeta": {
       "masthead": {
         "displayName": "Masthead",
-        "purpose": "CAVALE on the home and footer, the make on a vehicle page. Sized in cqi from the length of the word."
+        "purpose": "The brand word and the vehicle make, expanded black in masthead blue. Never a sentence."
       },
-      "coverline": {
+      "headline": {
         "displayName": "Cover line",
-        "purpose": "Section and page titles, condensed and bold."
+        "purpose": "Section titles and the home cover line, semi-condensed bold."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Vehicle names on cards and cell headings."
+        "purpose": "Card names, panel titles, the vehicle h1, bento cell headings."
       },
       "figure": {
         "displayName": "Figure",
-        "purpose": "Prices, totals, key specs and issue numbers, tabular."
-      },
-      "printed": {
-        "displayName": "Printed",
-        "purpose": "Form outcomes, errors and empty states set in place."
+        "purpose": "Prices, totals, key specs, N° issue numbers and step numbers, condensed and tabular."
       },
       "lede": {
         "displayName": "Lede",
-        "purpose": "One sentence under a cover line, max 46ch."
+        "purpose": "The sentence that follows a headline, 46ch."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Reading text, max 68ch for prose."
+        "purpose": "Running text, prose capped at 68ch."
       },
       "button": {
         "displayName": "Button",
-        "purpose": "Buttons and booking bar values."
+        "purpose": "Pill labels."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Captions a figure or names a field. Uppercase, tracked, muted."
+        "purpose": "Names a value or a field. Never an eyebrow above a heading."
       }
     },
+    "themes": {
+      "default": "night",
+      "dayTrigger": "prefers-color-scheme: light, or data-theme=\"light\" on the root. data-theme=\"dark\" forces night.",
+      "midnightField": "The .on-field and .plate surfaces reset ink, muted, hairlines, glass, focus and chosen tokens to light on navy in both themes."
+    },
+    "glass": [
+      {
+        "name": "glass",
+        "value": "background var(--glass), backdrop-filter blur(24px) saturate(170%), 1px var(--glass-line)",
+        "purpose": "Navigation bar, booking bar over the cover, captions over photos, phone booking shortcut."
+      },
+      {
+        "name": "glass-strong",
+        "value": "background var(--glass-strong) with the same blur",
+        "purpose": "Popovers (select, calendar) and the phone menu."
+      },
+      {
+        "name": "photo-glass",
+        "value": "rgb(9 11 16 / 0.5), blur, 1px rgb(255 255 255 / 0.18), text #f2f3f6",
+        "purpose": "N° chips and gallery controls laid on photos. Dark in both themes."
+      }
+    ],
     "shadows": [
       {
-        "name": "shadow",
-        "value": "0 24px 48px -24px rgb(0 0 0 / 0.7)",
-        "purpose": "Night issue ambient shadow: gallery stage, fallback cover photo, sticky mobile price plate, admin save bar and dialog."
+        "name": "float",
+        "value": "0 30px 60px -30px rgb(0 0 0 / 0.8)",
+        "day": "0 30px 60px -32px rgb(11 13 18 / 0.3)",
+        "purpose": "Popovers, the gallery stage, the cover photo fallback."
       },
       {
-        "name": "shadow-day",
-        "value": "0 24px 48px -28px rgb(14 15 18 / 0.28)",
-        "purpose": "Day issue value of the same token."
+        "name": "float-small",
+        "value": "0 12px 32px -14px rgb(0 0 0 / 0.65)",
+        "day": "0 12px 32px -16px rgb(11 13 18 / 0.25)",
+        "purpose": "Navigation bar, home booking bar, phone booking shortcut."
       },
       {
-        "name": "ground-contact-home",
-        "value": "drop-shadow(0 36px 28px rgb(0 0 0 / 0.5))",
-        "purpose": "Under the cut-out car on the home cover."
+        "name": "gold-glow",
+        "value": "0 10px 28px -10px color-mix(in srgb, var(--yellow) 70%, transparent)",
+        "purpose": "Gold pill on hover only."
       },
       {
-        "name": "ground-contact-vehicle",
-        "value": "drop-shadow(0 26px 20px rgb(0 0 0 / 0.4))",
-        "purpose": "Under the cut-out car on a vehicle page."
-      },
-      {
-        "name": "inset-line",
-        "value": "inset 0 0 0 2px var(--line)",
-        "purpose": "Outline of chips, line buttons, icon buttons and segmented controls. Not a shadow in role."
+        "name": "car-drop",
+        "value": "filter: drop-shadow(0 36px 28px rgb(0 0 0 / 0.5))",
+        "purpose": "The home cover cut-out car."
       }
     ],
     "motion": [
       {
         "name": "ease",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "CSS easing token (--ease). Hover lift, nav underline, card arrow, menu wipe, step bands."
+        "purpose": "Every CSS transition with travel (button lift, arrows, popovers, card photo zoom). GSAP uses expo.out to match."
       },
       {
-        "name": "gsap-entrance",
-        "value": "expo.out, 0.7s to 1.5s, stagger 0.05s to 0.08s",
-        "purpose": "Every GSAP entrance: masthead rise, car arrival, cells, cards, proof grid, credits roll."
+        "name": "page-out",
+        "value": "0.28s cubic-bezier(0.4, 0, 1, 1), opacity to 0, translateY(-14px) scale(0.99)",
+        "purpose": "View Transitions: the old page lifts away."
       },
       {
-        "name": "flood",
-        "value": "expo.inOut, 1.1s, yPercent -100",
-        "purpose": "The blue flood lifting on the first visit of the home."
+        "name": "page-in",
+        "value": "0.55s var(--ease) 0.08s, from opacity 0 and translateY(28px)",
+        "purpose": "View Transitions: the next page rises. The navigation holds still as its own group."
       },
       {
-        "name": "scrub",
-        "value": "ease none, scrub true (makes strip 0.6)",
-        "purpose": "Scroll-linked parting of car (-14%) and masthead (+24%), makes strip drift, closing title slide."
+        "name": "popover",
+        "value": "opacity 0.2s, translate 0.35s var(--ease) from -8px, with @starting-style",
+        "purpose": "Select and calendar panels."
       },
       {
-        "name": "state",
-        "value": "0.2s",
-        "purpose": "Colour, border and outline changes on public controls."
-      },
-      {
-        "name": "state-admin",
-        "value": "0.15s",
-        "purpose": "The same in the admin, with no transform."
+        "name": "button-lift",
+        "value": "translateY(-2px) over 0.5s var(--ease), arrow translate 3px",
+        "purpose": "Hover on every pill button."
       },
       {
         "name": "roll",
-        "value": "expo.out, 0.7s",
-        "purpose": "A number rolling to its new value (Roll component)."
+        "value": "Roll component, 1.6s on the parade figures",
+        "purpose": "Numbers count to their new value when a price changes or a section enters."
       },
       {
-        "name": "flip",
-        "value": "expo.out, 0.7s, entering cards 0.5s from scale 0.94",
-        "purpose": "Fleet cards moving when filters change."
+        "name": "cover-intro",
+        "value": "GSAP: blue flood lifts (1.1s expo.inOut), masthead letters rise in stagger, car drives in from the right, texts rise, bar lands",
+        "purpose": "First load of the home only. Disabled under reduced motion."
       },
       {
-        "name": "view-transition",
-        "value": "0.35s",
-        "purpose": "Cross page fade. The shared cover photo morphs by view-transition-name."
-      },
-      {
-        "name": "reduced-motion",
-        "value": "prefers-reduced-motion: reduce",
-        "purpose": "GSAP timelines are not created, the flood is hidden, numbers swap at once, CSS durations collapse."
+        "name": "scroll",
+        "value": "GSAP ScrollTrigger: cover parallax, makes strip drift, mood tiles open by clip-path, parade pinned above 900px, steps fill with the scroll, fleet reorders with Flip, booking bands unfold",
+        "purpose": "Scroll storytelling, all inside prefers-reduced-motion: no-preference."
       }
     ],
     "breakpoints": [
       {
+        "name": "xs",
+        "value": "480px"
+      },
+      {
         "name": "phone",
         "value": "560px"
+      },
+      {
+        "name": "sheet",
+        "value": "640px"
       },
       {
         "name": "cover-stack",
         "value": "760px"
       },
       {
-        "name": "menu",
+        "name": "nav-collapse",
         "value": "860px"
+      },
+      {
+        "name": "parade-pin",
+        "value": "900px"
       },
       {
         "name": "one-column",
         "value": "960px"
       },
       {
-        "name": "latest-grid",
-        "value": "1100px"
-      },
-      {
-        "name": "wrap-max",
+        "name": "content-max",
         "value": "1480px"
-      },
-      {
-        "name": "admin-phone",
-        "value": "640px"
-      },
-      {
-        "name": "admin-rail",
-        "value": "899px"
-      },
-      {
-        "name": "admin-wide",
-        "value": "1180px"
-      },
-      {
-        "name": "admin-table-stack (container)",
-        "value": "720px"
       }
-    ]
+    ],
+    "operateSurface": "Admin inherits the same tokens and type voices on a fixed rem scale, denser and quieter: radii 8 to 16px on controls, 44px targets, one bento on the dashboard with a midnight plate for new requests, status printed in place."
   },
   "components": [
     {
-      "name": "Price plate with ink button",
-      "kind": "custom",
-      "refersTo": "plate",
-      "description": "The one yellow plate of a screen: the total and the primary action.",
-      "html": "<div class=\"ds-plate\"><div><span class=\"ds-plate-label\">Total</span><span class=\"ds-plate-sum\">2 980 €</span></div><button class=\"ds-btn-ink\">Continuer</button></div>",
-      "css": ".ds-plate { font-family: var(--font); display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; padding: 16px 16px 16px 20px; border-radius: var(--radius); background: var(--yellow); color: var(--on-yellow); } .ds-plate > div { display: grid; } .ds-plate-label { font-stretch: 75%; font-weight: 600; font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--on-yellow) 72%, var(--yellow)); } .ds-plate-sum { font-stretch: 62%; font-weight: 800; font-size: var(--step-3); line-height: 0.95; font-variant-numeric: tabular-nums; } .ds-btn-ink { font-family: var(--font); min-height: 52px; padding: 0 1.5em; border: 0; border-radius: 14px; background: var(--on-yellow); color: #f4f5f7; font-stretch: 75%; font-weight: 800; font-size: var(--step-1); cursor: pointer; transition: transform 0.5s var(--ease); } .ds-btn-ink:hover { transform: translateY(-2px); } .ds-btn-ink:active { transform: scale(0.98); } .ds-btn-ink:focus-visible { outline: 3px solid var(--on-yellow); outline-offset: 3px; }"
-    },
-    {
-      "name": "Yellow button",
+      "name": "Primary Button",
       "kind": "button",
-      "refersTo": "button-yellow",
-      "description": "Primary action on a screen that has no plate.",
-      "html": "<button class=\"ds-btn-yellow\">Envoyer</button>",
-      "css": ".ds-btn-yellow { font-family: var(--font); min-height: 52px; padding: 0 1.5em; border: 0; border-radius: 14px; background: var(--yellow); color: var(--on-yellow); font-stretch: 75%; font-weight: 800; font-size: var(--step-1); cursor: pointer; transition: transform 0.5s var(--ease); } .ds-btn-yellow:hover { transform: translateY(-2px); } .ds-btn-yellow:active { transform: scale(0.98); } .ds-btn-yellow:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }"
+      "refersTo": "button-primary",
+      "description": "The one gold action pill per view. Lifts on hover, its arrow slides.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Voir les voitures <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn { font-family: var(--font); display: inline-flex; align-items: center; justify-content: center; gap: 0.55em; min-height: 50px; padding: 0 1.5em; border: 0; border-radius: 999px; font-stretch: 94%; font-weight: 700; font-size: var(--step-0); line-height: 1; letter-spacing: -0.005em; cursor: pointer; transition: transform 0.5s var(--ease), background-color 0.25s, box-shadow 0.25s, color 0.25s; } .ds-btn svg { width: 1.1em; height: 1.1em; transition: translate 0.5s var(--ease); } .ds-btn:hover { transform: translateY(-2px); } .ds-btn:hover svg { translate: 3px 0; } .ds-btn:active { transform: translateY(0) scale(0.98); } .ds-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; } .ds-btn-primary { background: var(--yellow); color: var(--on-yellow); } .ds-btn-primary:hover { box-shadow: 0 10px 28px -10px color-mix(in srgb, var(--yellow) 70%, transparent); }"
     },
     {
-      "name": "Blue button",
-      "kind": "button",
-      "refersTo": "button-blue",
-      "description": "The next step inside a flow.",
-      "html": "<button class=\"ds-btn-blue\">Vos coordonnées</button>",
-      "css": ".ds-btn-blue { font-family: var(--font); min-height: 52px; padding: 0 1.5em; border: 0; border-radius: 14px; background: var(--blue); color: var(--on-blue); font-stretch: 75%; font-weight: 800; font-size: var(--step-1); cursor: pointer; transition: transform 0.5s var(--ease); } .ds-btn-blue:hover { transform: translateY(-2px); } .ds-btn-blue:active { transform: scale(0.98); } .ds-btn-blue:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }"
-    },
-    {
-      "name": "Line button",
+      "name": "Line Button",
       "kind": "button",
       "refersTo": "button-line",
-      "description": "Secondary action, 2px inset line that inks on hover.",
+      "description": "Secondary pill outlined by a strong hairline drawn inside.",
       "html": "<button class=\"ds-btn-line\">Toute la flotte</button>",
-      "css": ".ds-btn-line { font-family: var(--font); min-height: 52px; padding: 0 1.5em; border: 0; border-radius: 14px; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); font-stretch: 75%; font-weight: 800; font-size: var(--step-1); cursor: pointer; transition: transform 0.5s var(--ease), box-shadow 0.2s; } .ds-btn-line:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 2px var(--ink); } .ds-btn-line:active { transform: scale(0.98); } .ds-btn-line:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }"
+      "css": ".ds-btn-line { font-family: var(--font); display: inline-flex; align-items: center; min-height: 50px; padding: 0 1.5em; border: 0; border-radius: 999px; background: transparent; color: var(--ink); font-stretch: 94%; font-weight: 700; font-size: var(--step-0); line-height: 1; cursor: pointer; box-shadow: inset 0 0 0 1px var(--line-strong); transition: transform 0.5s var(--ease), box-shadow 0.25s; } .ds-btn-line:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--ink); } .ds-btn-line:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }"
     },
     {
-      "name": "Field",
-      "kind": "input",
-      "refersTo": "input",
-      "description": "Label in the label voice above a 52px input with a 2px line.",
-      "html": "<label class=\"ds-field\"><span>Nom</span><input class=\"ds-input\" placeholder=\"Camille Martin\"></label>",
-      "css": ".ds-field { font-family: var(--font); display: grid; gap: 6px; } .ds-field > span { font-stretch: 75%; font-weight: 600; font-size: var(--step--1); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); } .ds-input { font: inherit; width: 100%; min-height: 52px; padding: 12px 16px; border-radius: var(--radius-s); border: 2px solid var(--line); background: var(--ground); color: var(--ink); caret-color: var(--blue); transition: border-color 0.2s; } .ds-input::placeholder { color: var(--muted); } .ds-input:hover { border-color: var(--muted); } .ds-input:focus-visible { outline: none; border-color: var(--focus); }"
-    },
-    {
-      "name": "Chips",
+      "name": "Chip",
       "kind": "chip",
       "refersTo": "chip",
-      "description": "Filter and time slot chips. Selected fills with ink.",
-      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Coupé</button><button class=\"ds-chip\">SUV</button><button class=\"ds-chip\">Cabriolet</button></div>",
-      "css": ".ds-chips { font-family: var(--font); display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { font: inherit; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); font-weight: 600; font-size: var(--step--1); cursor: pointer; transition: background-color 0.2s, color 0.2s, box-shadow 0.2s; } .ds-chip:hover { box-shadow: inset 0 0 0 2px var(--muted); } .ds-chip[aria-pressed='true'] { background: var(--ink); color: var(--ground); box-shadow: none; } .ds-chip:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }"
+      "description": "Filter and option pill. Selected fills with ivory choice.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Automatique</button><button class=\"ds-chip\" aria-pressed=\"false\">Manuelle</button></div>",
+      "css": ".ds-chips { display: flex; gap: 8px; } .ds-chip { font-family: var(--font); display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--ink); font-weight: 600; font-size: var(--step--1); cursor: pointer; box-shadow: inset 0 0 0 1px var(--line-strong); transition: background-color 0.2s, color 0.2s, box-shadow 0.2s; } .ds-chip:hover { box-shadow: inset 0 0 0 1px var(--ink); } .ds-chip[aria-pressed='true'] { background: var(--chosen); color: var(--on-chosen); box-shadow: none; } .ds-chip:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }"
     },
     {
-      "name": "Segmented control",
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled field with a hairline. Focus shifts the border to the focus colour.",
+      "html": "<label class=\"ds-field\"><span>Email</span><input class=\"ds-input\" placeholder=\"vous@exemple.fr\"></label>",
+      "css": ".ds-field { font-family: var(--font); display: grid; gap: 6px; } .ds-field > span { font-stretch: 88%; font-weight: 600; font-size: var(--step--1); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); } .ds-input { font: inherit; width: 100%; min-height: 52px; padding: 12px 16px; border-radius: var(--radius-s); border: 1px solid var(--line-strong); background: color-mix(in srgb, var(--ink) 4%, transparent); color: var(--ink); caret-color: var(--blue); transition: border-color 0.2s, background-color 0.2s; } .ds-input::placeholder { color: var(--muted); } .ds-input:hover { border-color: var(--muted); } .ds-input:focus-visible { outline: none; border-color: var(--focus); background: color-mix(in srgb, var(--ink) 7%, transparent); }"
+    },
+    {
+      "name": "Glass Navigation",
       "kind": "nav",
-      "refersTo": "segmented-on",
-      "description": "Language, currency and booking mode switch.",
-      "html": "<div class=\"ds-seg\"><button aria-pressed=\"true\">FR</button><button>EN</button></div>",
-      "css": ".ds-seg { font-family: var(--font); display: inline-flex; padding: 3px; border-radius: 999px; box-shadow: inset 0 0 0 2px var(--line); } .ds-seg button { font: inherit; min-width: 36px; min-height: 34px; padding: 0 10px; border: 0; border-radius: 999px; background: none; color: var(--muted); font-stretch: 75%; font-weight: 700; font-size: var(--step--1); cursor: pointer; transition: background-color 0.2s, color 0.2s; } .ds-seg button:hover { color: var(--ink); } .ds-seg button[aria-pressed='true'] { background: var(--ink); color: var(--ground); } .ds-seg button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }"
+      "refersTo": "nav-bar",
+      "description": "Sticky glass bar as wide as the content, links in the exact centre.",
+      "html": "<nav class=\"ds-nav\"><strong class=\"ds-nav-logo\">CAVALE</strong><span class=\"ds-nav-links\"><a class=\"is-active\" href=\"#\">La flotte</a><a href=\"#\">Contact</a></span><a class=\"ds-nav-cta\" href=\"#\">Réserver</a></nav>",
+      "css": ".ds-nav { font-family: var(--font); display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 16px; min-height: 62px; padding: 8px 8px 8px 20px; border-radius: 999px; background: var(--glass); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: 1px solid var(--glass-line); box-shadow: var(--shadow-s); color: var(--ink); } .ds-nav-logo { font-stretch: 125%; font-weight: 900; letter-spacing: 0.01em; } .ds-nav-links { display: flex; gap: 2px; font-weight: 600; } .ds-nav-links a { padding: 10px 14px; border-radius: 999px; color: var(--muted); text-decoration: none; transition: color 0.25s, background-color 0.25s; } .ds-nav-links a:hover { color: var(--ink); } .ds-nav-links a.is-active { background: color-mix(in srgb, var(--ink) 10%, transparent); color: var(--ink); } .ds-nav-cta { justify-self: end; display: inline-flex; align-items: center; min-height: 40px; padding: 0 1.1em; border-radius: 999px; background: var(--yellow); color: var(--on-yellow); font-weight: 700; text-decoration: none; } .ds-nav a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }"
     },
     {
-      "name": "Vehicle card",
+      "name": "Midnight Total",
       "kind": "card",
-      "refersTo": "vehicle-card",
-      "description": "One car, one cover: photo with issue tag, name, facts, price per day.",
-      "html": "<a class=\"ds-vcard\" href=\"#\"><span class=\"ds-vcard-media\"><span class=\"ds-vcard-no\">N°07</span><span class=\"ds-vcard-go\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></span></span><span class=\"ds-vcard-body\"><span class=\"ds-vcard-name\">Lamborghini Huracán STO</span><span class=\"ds-vcard-facts\">2 places · Automatique · Essence</span><span class=\"ds-vcard-price\"><b>1 490 €</b>par jour</span></span></a>",
-      "css": ".ds-vcard { font-family: var(--font); display: flex; flex-direction: column; gap: 14px; max-width: 360px; padding: 10px 10px 18px; border-radius: var(--radius); background: var(--cell); color: var(--ink); text-decoration: none; transition: background-color 0.3s; } .ds-vcard:hover { background: var(--cell-raised); } .ds-vcard-media { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 14px; background: var(--ground); } .ds-vcard-no { position: absolute; top: 10px; left: 10px; padding: 7px 10px 5px; border-radius: 8px; background: var(--cell); font-stretch: 62%; font-weight: 800; font-size: var(--step-1); line-height: 0.95; } .ds-vcard-go { position: absolute; right: 10px; bottom: 10px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 999px; background: var(--yellow); color: var(--on-yellow); translate: 0 64px; transition: translate 0.6s var(--ease); } .ds-vcard:hover .ds-vcard-go, .ds-vcard:focus-visible .ds-vcard-go { translate: 0 0; } .ds-vcard-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px 12px; padding-inline: 8px; } .ds-vcard-name { grid-column: 1 / -1; font-stretch: 62%; font-weight: 800; font-size: var(--step-2); line-height: 0.98; } .ds-vcard-facts { color: var(--muted); font-size: var(--step--1); } .ds-vcard-price { display: grid; justify-items: end; font-size: var(--step--1); color: var(--muted); } .ds-vcard-price b { font-stretch: 62%; font-weight: 800; font-size: var(--step-2); line-height: 0.95; color: var(--ink); } .ds-vcard:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }"
+      "refersTo": "midnight-field",
+      "description": "The navy field that carries a price and its action. Same in both themes.",
+      "html": "<div class=\"ds-field-plate\"><div><span class=\"ds-label\">Total</span><strong class=\"ds-sum\">4 470 €</strong></div><button class=\"ds-plate-btn\">Réserver cette voiture</button></div>",
+      "css": ".ds-field-plate { font-family: var(--font); display: grid; gap: 18px; padding: 18px 18px 18px 22px; border-radius: var(--radius); background: var(--field); border: 1px solid rgb(255 255 255 / 0.1); color: #f2f3f6; color-scheme: dark; } .ds-field-plate > div { display: grid; gap: 4px; } .ds-label { font-stretch: 88%; font-weight: 600; font-size: var(--step--1); letter-spacing: 0.13em; text-transform: uppercase; color: #a9b4cf; } .ds-sum { font-stretch: 80%; font-weight: 700; font-size: var(--step-4); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--yellow); } .ds-plate-btn { font: inherit; min-height: 50px; border: 0; border-radius: 999px; background: var(--yellow); color: var(--on-yellow); font-weight: 700; cursor: pointer; transition: transform 0.5s var(--ease); } .ds-plate-btn:hover { transform: translateY(-2px); } .ds-plate-btn:focus-visible { outline: 3px solid #f6c544; outline-offset: 3px; }"
     },
     {
-      "name": "Billing block",
-      "kind": "custom",
-      "refersTo": "figure",
-      "description": "The spec sheet set like film credits.",
-      "html": "<dl class=\"ds-billing\"><div><dt>Puissance</dt><dd>640 ch</dd></div><div><dt>0 à 100 km/h</dt><dd>3,0 s</dd></div><div><dt>Vitesse max</dt><dd>310 km/h</dd></div><div><dt>Moteur</dt><dd>V10 5.2</dd></div><div><dt>Transmission</dt><dd>Propulsion</dd></div><div><dt>Poids</dt><dd>1 339 kg</dd></div></dl>",
-      "css": ".ds-billing { font-family: var(--font); display: flex; flex-wrap: wrap; justify-content: center; gap: 0.55em 1.7em; margin: 0; font-stretch: 62%; font-size: 1.6rem; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); } .ds-billing div { display: inline-flex; align-items: baseline; gap: 0.5em; } .ds-billing dt { font-size: 0.6em; font-weight: 500; letter-spacing: 0.16em; color: var(--muted); } .ds-billing dd { margin: 0; font-weight: 800; }"
+      "name": "Vehicle Card",
+      "kind": "card",
+      "refersTo": "cell",
+      "description": "One car, one cover: photo with the N° glass chip, name, facts and day price.",
+      "html": "<a class=\"ds-vcard\" href=\"#\"><span class=\"ds-vcard-media\"><span class=\"ds-issue\">N°07</span></span><span class=\"ds-vcard-name\">Lamborghini Huracán STO</span><span class=\"ds-vcard-foot\"><span class=\"ds-vcard-facts\">640 ch · 2 places · Automatique</span><span class=\"ds-vcard-price\"><b>1 490 €</b> par jour</span></span></a>",
+      "css": ".ds-vcard { font-family: var(--font); display: flex; flex-direction: column; gap: 14px; padding: 10px 10px 18px; border-radius: var(--radius); background: var(--cell); border: 1px solid var(--line); color: var(--ink); text-decoration: none; max-width: 360px; transition: background-color 0.3s, border-color 0.3s; } .ds-vcard:hover { background: var(--cell-raised); border-color: var(--line-strong); } .ds-vcard:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; } .ds-vcard-media { position: relative; aspect-ratio: 4 / 3; border-radius: 16px; background: linear-gradient(140deg, #2a3350, #0c1330); } .ds-issue { position: absolute; top: 10px; left: 10px; padding: 7px 12px 6px; border-radius: 999px; background: rgb(9 11 16 / 0.5); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); border: 1px solid rgb(255 255 255 / 0.18); color: #f2f3f6; font-stretch: 80%; font-weight: 700; line-height: 1; } .ds-vcard-name { padding-inline: 8px; font-stretch: 84%; font-weight: 700; font-size: var(--step-2); line-height: 1.02; letter-spacing: -0.018em; } .ds-vcard-foot { display: flex; justify-content: space-between; align-items: end; gap: 12px; padding-inline: 8px; font-size: var(--step--1); color: var(--muted); } .ds-vcard-price b { font-stretch: 80%; font-size: var(--step-2); color: var(--ink); font-variant-numeric: tabular-nums; }"
     },
     {
-      "name": "Masthead with issue cell",
+      "name": "Glass Select Popover",
       "kind": "custom",
-      "refersTo": "masthead",
-      "description": "The make fitted to its container in cqi, with the issue number cell over its foot.",
-      "html": "<div class=\"ds-cover\" style=\"--chars: 5\"><p class=\"ds-mast\">Lotus</p><div class=\"ds-issue\"><span class=\"ds-issue-no\">N°08</span><span class=\"ds-issue-label\">par jour dès 340 €</span></div></div>",
-      "css": ".ds-cover { font-family: var(--font); container-type: inline-size; } .ds-mast { margin: 0; font-size: min(18.3cqi, calc(106cqi / var(--chars, 7))); font-stretch: 125%; font-weight: 900; letter-spacing: -0.04em; line-height: 0.8; text-transform: uppercase; white-space: nowrap; color: var(--blue); } .ds-issue { position: relative; display: inline-grid; gap: 6px; margin-top: -3cqi; padding: clamp(18px, 2vw, 28px); border-radius: var(--radius); background: var(--cell); color: var(--ink); } .ds-issue-no { font-stretch: 62%; font-weight: 800; font-size: var(--step-3); line-height: 0.95; } .ds-issue-label { font-stretch: 75%; font-weight: 600; font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }"
+      "refersTo": "popover",
+      "description": "Site-drawn select: hairline trigger, glass panel with 44px options.",
+      "html": "<div class=\"ds-select\"><button class=\"ds-select-btn\" aria-expanded=\"true\">Toutes <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"m6 9 6 6 6-6\"/></svg></button><ul class=\"ds-pop\"><li aria-selected=\"true\">Toutes</li><li class=\"is-active\">Coupé</li><li>SUV</li></ul></div>",
+      "css": ".ds-select { font-family: var(--font); display: grid; gap: 8px; max-width: 280px; color: var(--ink); } .ds-select-btn { font: inherit; display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 0 14px 0 16px; border-radius: var(--radius-s); border: 1px solid var(--line-strong); background: color-mix(in srgb, var(--ink) 4%, transparent); color: inherit; cursor: pointer; transition: border-color 0.2s; } .ds-select-btn:hover { border-color: var(--muted); } .ds-select-btn[aria-expanded='true'], .ds-select-btn:focus-visible { outline: none; border-color: var(--focus); } .ds-select-btn svg { width: 18px; height: 18px; color: var(--muted); transition: rotate 0.35s var(--ease); } .ds-select-btn[aria-expanded='true'] svg { rotate: 180deg; } .ds-pop { list-style: none; margin: 0; display: grid; gap: 2px; padding: 8px; border-radius: 20px; border: 1px solid var(--glass-line); background: var(--glass-strong); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur); box-shadow: var(--shadow); } .ds-pop li { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 12px; font-weight: 500; cursor: pointer; } .ds-pop li.is-active, .ds-pop li:hover { background: color-mix(in srgb, var(--ink) 9%, transparent); } .ds-pop li[aria-selected='true'] { font-weight: 700; }"
     }
   ],
   "narrative": {
-    "northStar": "Le Numéro",
-    "overview": "Cavale is laid out like a car magazine. Every vehicle is the cover of an issue: its make is the masthead, set in expanded black capitals across the full width, and the car passes in front of the letters. Around it, bento cells carry the cover lines: the issue number (N°07), the price per day, three key figures and one condensed sentence. A yellow plate at the foot of the cover holds the booking bar. The vehicle page closes on its spec sheet, set centred like the billing block of a film poster.\n\nThe site ships two issues from one set of tokens. The night issue is the default: matte ink ground with slightly lighter cells. The day issue is cool paper with white cells. Both follow the system preference and can be forced with `data-theme`. Surfaces are solid colour in both. The build ships no gradient, no blur and no glass.\n\nMotion is exponential ease-out throughout (`cubic-bezier(0.16, 1, 0.3, 1)` in CSS, `expo.out` in GSAP). On the first visit the home opens flooded in blue, the flood lifts, the masthead letters rise, the car drives in from the right, the cells land in stagger and the yellow bar wipes in from the left. On scroll the car and the masthead part at different speeds. State changes cut in 0.2s. Prices and totals roll to their new value in 0.7s. Every animation is skipped under `prefers-reduced-motion`.\n\nThe admin is an Operate surface. It uses the same tokens and type voices on a fixed rem scale, denser and quieter: no hover lift, no entrance animation, 44px controls.",
+    "northStar": "The Night Issue",
+    "overview": "Cavale is a car magazine printed for the night. Every vehicle is the cover of an issue: on the home cover the car drives in front of a flat blue masthead, and on each vehicle page the make becomes the masthead with the photos set at its feet. The rest of the system recedes so the car and its numbers lead. Surfaces are quiet blue-black, structure comes from hairlines, and colour is spent in three deliberate places: the blue masthead, the navy field that carries prices, and a small amount of headlamp gold on the action.\n\nDensity is editorial, not dashboard. Sections breathe with large vertical gaps, figures are set large and tabular, and most content sits straight on the ground between hairlines rather than inside boxes. Floating layers (navigation, pickers, captions and controls over photos) are glass, so they read as above the page instead of part of it. A day issue on warm paper uses the same structure, the same navy field and the same gold.\n\nThe previous rendition (flat electric blue and yellow slabs, heavy condensed type in boxes everywhere) was rejected by the user as cartoonish. This system is its premium replacement and should never drift back toward large flat colour slabs.",
     "keyCharacteristics": [
-      "The make as masthead, the car in front of it.",
-      "One yellow plate per screen, for the price and the primary action.",
-      "Blue for mastheads, page titles and large fields.",
-      "One family, Archivo variable, voiced by width.",
-      "Bento cells at 22px radius on a 12 column grid with a 14px gap.",
-      "Issue numbers (N°07) as ornament on every vehicle.",
-      "Form outcomes printed in place as set text."
+      "One variable family, Archivo, used in four widths: an expanded black masthead, a semi-condensed display, condensed figures, regular text.",
+      "Night ground by default, day ground from the system preference or the theme toggle.",
+      "Content on the ground with hairlines. Boxes only where a group must hold together.",
+      "Midnight field under every price that leads to an action.",
+      "Gold used small: one action pill per view, key totals, progress lines.",
+      "Glass for floating layers only.",
+      "Pills for every control.",
+      "Exponential ease-out motion, rolling numbers, View Transitions between pages."
     ],
     "rules": [
       {
-        "name": "The One Plate Rule",
-        "body": "One yellow plate per screen, reserved for the price and the primary action. On a plate everything is constant ink: text, dividers, the ink button, the focus ring. A screen with no plate in view may carry a single yellow button as its primary action instead (contact submit, visit request, empty fleet reset). When a plate is present, the next action down is blue or a line button.",
+        "name": "The Masthead Blue Rule",
+        "body": "Flat bleu de France at display size belongs to the masthead and the opening flood. Everywhere else blue is a small functional mark. It never fills a card, a section, a panel or a button on the public site.",
         "section": "colors"
       },
       {
-        "name": "The Blue Is Display Rule",
-        "body": "Blue text is always display size: mastheads, page titles, the issue number, the open menu's current page. Running text is never blue. At reading sizes blue appears only as a 2px rule, as a small icon tint or as a field behind white text.",
+        "name": "The Small Gold Rule",
+        "body": "Gold marks the one thing to press and the one number that matters. It never fills a surface larger than a pill or a total, and never colours a headline.",
         "section": "colors"
       },
       {
-        "name": "The Ring Flips Rule",
-        "body": "The focus ring is 3px, offset 3px. It is yellow in the night issue and blue in the day issue. On a yellow plate it turns to constant ink, on a blue field it turns white.",
+        "name": "The Midnight Field Rule",
+        "body": "A price that leads to an action sits on the midnight field. The field resets the theme to light on navy in both issues, so its contents never change with the theme. A plate nested inside a field becomes a 6% white pane, never a second field.",
         "section": "colors"
       },
       {
         "name": "The One Family Rule",
-        "body": "Archivo variable only, voiced by width: 125% for the masthead and the logo word, 100% for reading, condensed for everything loud or small (62% for cover lines, figures and the billing block, 75% for labels, buttons and controls). No second family, no italic.",
+        "body": "Every voice is Archivo at a different width. No second family, no system display face.",
         "section": "typography"
       },
       {
-        "name": "The Fitted Masthead Rule",
-        "body": "The masthead is sized in container inline units from the length of the word, never in fixed pixels. The home word is 18.3cqi. A make is `min(18.3cqi, 106cqi / characters)`, so LOTUS and LAMBORGHINI both hold on one line. The closing sentence of the home is fitted the same way in the condensed voice (`205cqi / characters`), so every language holds on one line.",
+        "name": "The Label Names a Value Rule",
+        "body": "A tracked label always names the figure or field it belongs to. It never floats above a headline as an eyebrow.",
         "section": "typography"
       },
       {
-        "name": "The Caption Rule",
-        "body": "A label captions a value or names a field. Section titles stand alone with no small line above them.",
+        "name": "The Figures Roll Rule",
+        "body": "Numbers are tabular everywhere, and a price that changes rolls to its new value rather than swapping.",
         "section": "typography"
       },
       {
-        "name": "The Cover Rule",
-        "body": "A vehicle with a transparent cut-out opens with the car in front of the make: the roof bites 42% of the masthead height into the letters. Without a cut-out, the photo gallery covers only the foot of the letters (22%) and the make stays readable. The home picks the first vehicle that has a cut-out for its cover.",
+        "name": "The One Bento Rule",
+        "body": "A page carries at most one bento grid of cells. On the home it is the proof section (calculator, spec sheet, extras, a wide visit photo). Everything else sits on the ground with hairlines.",
         "section": "layout"
       },
       {
-        "name": "The Flat Cell Rule",
-        "body": "Cells, cards, plates and buttons never cast a shadow. Outlines are drawn inside the shape (`inset 0 0 0 2px`), so nothing changes size on hover.",
+        "name": "The Ground First Rule",
+        "body": "Before boxing a block, try a hairline. A cell is justified only when its contents must read as one unit.",
+        "section": "layout"
+      },
+      {
+        "name": "The Floating Glass Rule",
+        "body": "Glass is reserved for layers that float: the navigation bar, the phone menu, select and calendar popovers, the booking bar over the cover, captions over photos in the parade and proof, controls over the gallery, and the phone booking shortcut. A block that sits in the page flow is never glass.",
         "section": "elevation"
       },
       {
-        "name": "The Printed In Place Rule",
-        "body": "The outcome of a form is set as text where the form was: a condensed line, a sentence, a way back. Errors, empty lists and failed loads are printed the same way. There are no toasts, no banners and no modals for feedback.",
-        "section": "components"
-      },
-      {
-        "name": "The Current Band Rule",
-        "body": "In a sequence, only the step being read is inked. On the home the current step band floods blue as it crosses 60% of the screen. In the booking panel the current band takes the ink line and the others recede to muted.",
-        "section": "components"
-      },
-      {
-        "name": "The Issue Number Rule",
-        "body": "Every vehicle carries its number as N° and two digits, set in the figure voice: a tag on the card photo, a cell on the home cover, blue beside the name on its page. It is ornament and identity, never a rank.",
-        "section": "components"
-      },
-      {
-        "name": "The Billing Block Rule",
-        "body": "Full specifications are never a table on the public site. They are set as a billing block, with the source of the data printed under it.",
-        "section": "components"
+        "name": "The Photo Glass Rule",
+        "body": "Glass laid on a photo stays dark (photo-glass with a white 18% hairline and night ink) in both issues, because the photo, not the theme, sets its background.",
+        "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** put the price and the primary action on the yellow plate, with an ink button.",
-      "**Do** keep one plate in view at a time. Hide a secondary plate when the main one enters the screen, as the mobile price bar does.",
-      "**Do** size a masthead in cqi from the number of characters, on one line.",
-      "**Do** let a cut-out car overlap the masthead and give it a ground contact shadow.",
-      "**Do** set every number in the figure voice with tabular numerals, and roll it when it changes.",
-      "**Do** caption figures with a small tracked label in muted.",
-      "**Do** draw outlines as 2px inset lines and answer hover with a tone change or the 2px lift.",
-      "**Do** use `expo.out` or `--ease` for entrances and 0.2s for colour changes, and skip all of it under reduced motion.",
-      "**Do** check both issues. A new colour needs a night and a day value.",
-      "**Do** write visible text and code comments without semicolons and without em dashes."
+      "Do keep flat bleu de France at display size for the masthead and the opening flood only.",
+      "Do put every price that leads to an action on the midnight field, with the total in gold.",
+      "Do keep gold to the main action pill, the key total and progress lines.",
+      "Do set content on the ground between hairlines first, and use one bento at most per page.",
+      "Do use glass for floating layers only, and keep glass over photos dark in both themes.",
+      "Do draw every select and calendar with the site's own glass popover.",
+      "Do print form outcomes in place as set text.",
+      "Do set every number in tabular figures and roll prices when they change.",
+      "Do use the exponential ease-out (cubic-bezier(0.16, 1, 0.3, 1)) for motion, and honour reduced motion.",
+      "Do place the N° issue number on the photo as a glass chip."
     ],
     "donts": [
-      "**Don't** put two yellow plates in the same screen, or a yellow button next to a plate.",
-      "**Don't** set running text in blue, or use yellow as a text colour.",
-      "**Don't** add a second typeface or an italic.",
-      "**Don't** add a shadow or a border to a cell.",
-      "**Don't** report a form outcome in a toast, a banner or a modal.",
-      "**Don't** set public specifications as a table.",
-      "**Don't** let a photo without a cut-out cover more than the foot of the masthead.",
-      "**Don't** invent figures, ratings or testimonials to fill a cell. Cells carry real specs and live prices."
+      "Don't fill cards, sections or buttons with flat blue or flat yellow slabs. That rendition was rejected as cartoonish.",
+      "Don't box every block or repeat bento grids down a page.",
+      "Don't set a label or an issue number above a heading as an eyebrow.",
+      "Don't use toasts for form outcomes.",
+      "Don't let the browser draw a select or a date picker.",
+      "Don't add a second type family or a system display face.",
+      "Don't put a cut-out car above the gallery on vehicle pages. The cut-out belongs to the home cover.",
+      "Don't write anything that calls the site a demo, fictitious or fake.",
+      "Don't use semicolons or em dashes in user-facing text."
     ]
   }
 }

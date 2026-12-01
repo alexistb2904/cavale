@@ -298,7 +298,7 @@
     "preview": "Preview",
     "pick": "Choose a mail in the list to see its content.",
     "sentTo": "To {{to}}, {{date}}",
-    "skipped": "Mails marked \"Not sent\" stayed in the log because RESEND_API_KEY is missing from the .env file. Add it and restart the server to turn sending on.",
+    "skipped": "Mails marked \"Not sent\" stayed in the log because no sending method is set up. Fill in SMTP_HOST (an SMTP server, Gmail for example) or RESEND_API_KEY in the .env file, then restart the server.",
     "failed": "Sending failed:",
     "frameTitle": "Content of the mail {{subject}}"
   },

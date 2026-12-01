@@ -1,64 +1,101 @@
 /* Night issue (default). The day issue overrides the same tokens below. */
 :root {
   color-scheme: dark;
-  --ground: #0e0f12;
-  --cell: #191b21;
-  --cell-raised: #23262e;
-  --ink: #f4f5f7;
-  --muted: #a3a9b8;
-  --line: #2e313a;
+  --ground: #090b10;
+  --cell: #12151d;
+  --cell-raised: #1a1f2b;
+  --ink: #f2f3f6;
+  --muted: #98a1b3;
+  --line: rgb(255 255 255 / 0.09);
+  --line-strong: rgb(255 255 255 / 0.2);
+
+  /* Bleu de France: the masthead. Its soft tint is for small accents on dark surfaces. */
   --blue: #3360ff;
+  --blue-soft: #a8bbff;
   --on-blue: #ffffff;
-  --yellow: #ffd100;
-  --on-yellow: #0e0f12;
-  --danger: #ff6b5e;
+  /* Midnight field: the surface that carries prices and actions. */
+  --field: linear-gradient(140deg, #17224c 0%, #0c1330 72%);
+  --field-flat: #111a3c;
+  --on-field: #f2f3f6;
+  /* Headlamp gold: the action colour, used small. */
+  --yellow: #f6c544;
+  --on-yellow: #0b0d12;
+  /* Ivory: selected states. */
+  --chosen: #ece7dc;
+  --on-chosen: #0b0d12;
+  /* Glass: floating layers (navigation, pickers, controls over photos). */
+  --glass: rgb(16 23 48 / 0.58);
+  --glass-strong: rgb(15 21 44 / 0.9);
+  --glass-line: rgb(168 187 255 / 0.16);
+  --blur: blur(24px) saturate(170%);
+
+  --danger: #ff7366;
   --ok: #4fd08a;
-  --focus: #ffd100;
-  --shadow: 0 24px 48px -24px rgb(0 0 0 / 0.7);
+  --focus: #f6c544;
+  --shadow: 0 30px 60px -30px rgb(0 0 0 / 0.8);
+  --shadow-s: 0 12px 32px -14px rgb(0 0 0 / 0.65);
 
   --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
-  --radius: 22px;
-  --radius-s: 12px;
+  --radius: 24px;
+  --radius-s: 14px;
   --gap: 14px;
   --gutter: clamp(16px, 2.8vw, 40px);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
   --step--1: clamp(0.78rem, 0.76rem + 0.1vw, 0.84rem);
   --step-0: clamp(0.97rem, 0.94rem + 0.14vw, 1.06rem);
-  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
-  --step-2: clamp(1.6rem, 1.3rem + 1.4vw, 2.5rem);
-  --step-3: clamp(2.2rem, 1.5rem + 3.2vw, 4.25rem);
-  --step-4: clamp(2.9rem, 1.6rem + 6vw, 6rem);
+  --step-1: clamp(1.15rem, 1.08rem + 0.36vw, 1.4rem);
+  --step-2: clamp(1.45rem, 1.25rem + 0.9vw, 2rem);
+  --step-3: clamp(1.9rem, 1.4rem + 2.2vw, 3.2rem);
+  --step-4: clamp(2.4rem, 1.5rem + 4.2vw, 4.8rem);
 }
 
 @media (prefers-color-scheme: light) {
   :root:not([data-theme='dark']) {
     color-scheme: light;
-    --ground: #f4f5f7;
+    --ground: #f3f3f1;
     --cell: #ffffff;
-    --cell-raised: #e9ebf0;
-    --ink: #0e0f12;
-    --muted: #555b6b;
-    --line: #d5d8df;
+    --cell-raised: #ecebe8;
+    --ink: #0b0d12;
+    --muted: #565d6d;
+    --line: rgb(11 13 18 / 0.1);
+    --line-strong: rgb(11 13 18 / 0.26);
     --blue: #1f4bff;
+    --blue-soft: #1f4bff;
+    --yellow: #f3bf35;
+    --chosen: #0b0d12;
+    --on-chosen: #f3f3f1;
+    --glass: rgb(255 255 255 / 0.8);
+    --glass-strong: rgb(255 255 255 / 0.9);
+    --glass-line: rgb(11 13 18 / 0.1);
     --danger: #c4281c;
     --ok: #0f7a43;
     --focus: #1f4bff;
-    --shadow: 0 24px 48px -28px rgb(14 15 18 / 0.28);
+    --shadow: 0 30px 60px -32px rgb(11 13 18 / 0.3);
+    --shadow-s: 0 12px 32px -16px rgb(11 13 18 / 0.25);
   }
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --ground: #f4f5f7;
+  --ground: #f3f3f1;
   --cell: #ffffff;
-  --cell-raised: #e9ebf0;
-  --ink: #0e0f12;
-  --muted: #555b6b;
-  --line: #d5d8df;
+  --cell-raised: #ecebe8;
+  --ink: #0b0d12;
+  --muted: #565d6d;
+  --line: rgb(11 13 18 / 0.1);
+  --line-strong: rgb(11 13 18 / 0.26);
   --blue: #1f4bff;
+  --blue-soft: #1f4bff;
+  --yellow: #f3bf35;
+  --chosen: #0b0d12;
+  --on-chosen: #f3f3f1;
+  --glass: rgb(255 255 255 / 0.8);
+  --glass-strong: rgb(255 255 255 / 0.9);
+  --glass-line: rgb(11 13 18 / 0.1);
   --danger: #c4281c;
   --ok: #0f7a43;
   --focus: #1f4bff;
-  --shadow: 0 24px 48px -28px rgb(14 15 18 / 0.28);
+  --shadow: 0 30px 60px -32px rgb(11 13 18 / 0.3);
+  --shadow-s: 0 12px 32px -16px rgb(11 13 18 / 0.25);
 }

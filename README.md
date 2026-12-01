@@ -1,6 +1,6 @@
 # Cavale
 
-Site de location de véhicules premium (projet de développement). Front Vite + React, back Express, base SQLite, mails Resend, animations GSAP, français et anglais.
+Site de location de véhicules premium (projet de développement). Front Vite + React, back Express, base SQLite, mails par SMTP ou Resend, animations GSAP, français et anglais.
 
 ## Démarrer
 
@@ -30,18 +30,29 @@ En production, Express injecte dans le HTML les balises title, description, cano
 | Variable | Rôle |
 | --- | --- |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Compte admin créé au premier lancement |
-| `RESEND_API_KEY` | Clé Resend. Sans clé, les mails sont journalisés dans l'admin avec le statut "skipped" |
-| `MAIL_FROM` | Expéditeur. `onboarding@resend.dev` fonctionne sans domaine vérifié, mais Resend n'envoie alors qu'à l'adresse du compte Resend |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` | Envoi par un serveur SMTP. Prioritaire sur Resend dès que `SMTP_HOST` est renseigné |
+| `SMTP_SECURE` | Facultatif. `true` pour TLS direct, `false` pour STARTTLS. Par défaut : TLS direct sur le port 465, STARTTLS sinon |
+| `RESEND_API_KEY` | Clé Resend, utilisée quand `SMTP_HOST` est vide |
+| `MAIL_FROM` | Expéditeur. Par défaut l'adresse `SMTP_USER` en SMTP, ou `onboarding@resend.dev` avec Resend (Resend n'envoie alors qu'à l'adresse du compte) |
 | `AGENCY_EMAIL` | Adresse qui reçoit les notifications de réservation, rendez-vous et contact |
 | `SITE_URL` | URL publique, utilisée dans les mails, le sitemap et les liens canoniques |
 | `RP_ID`, `ORIGIN` | Domaine et origines autorisées pour les passkeys |
 | `PORT` | Port de l'API (3001 par défaut) |
 
+### Envoyer les mails avec Gmail
+
+1. Activez la validation en deux étapes sur le compte Google.
+2. Créez un mot de passe d'application sur https://myaccount.google.com/apppasswords.
+3. Dans `.env` : `SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_USER=vous@gmail.com`, `SMTP_PASS=` le mot de passe d'application.
+4. Redémarrez le serveur.
+
+Sans `SMTP_HOST` ni `RESEND_API_KEY`, aucun mail ne part : les demandes sont enregistrées et les mails apparaissent "Non envoyé" dans l'admin.
+
 ## Ce que fait le site
 
 - Accueil, flotte avec filtres (places, autonomie, boîte, énergie, carrosserie, budget), page véhicule (galerie, caractéristiques, calculateur, réservation, rendez-vous, fiche technique), contact.
 - Prix par jour et par semaine stockés en euros. Affichage en euros ou en dollars au taux du jour (API Frankfurter, données BCE, mise en cache une heure côté serveur).
-- Réservation : le serveur recalcule toujours le prix (`src/lib/pricing.js`, partagé avec le navigateur) et refuse les dates déjà prises. Le paiement est un écran de démonstration, aucune carte n'est demandée.
+- Réservation : le serveur recalcule toujours le prix (`src/lib/pricing.js`, partagé avec le navigateur) et refuse les dates déjà prises. L'étape de paiement est un emplacement pour un prestataire de paiement : la carte est contrôlée dans le navigateur (format, clé de Luhn, date) et n'est jamais envoyée au serveur.
 - Chaque demande envoie un mail au client et un mail à l'agence, et apparaît dans l'admin.
 - Admin : connexion par mot de passe ou passkey, véhicules (création, modification, suppression, photos, pré-remplissage par l'API Fleet Catalog), demandes de contact, rendez-vous, locations, journal des mails.
 
@@ -59,7 +70,7 @@ server/           API Express
   uploads/        photos envoyées depuis l'admin
 src/              front React
   pages/          Home, Fleet, Vehicle, Contact
-  components/     en-tête, galerie, panneau de réservation, cartes
+  components/     en-tête, galerie, panneau de réservation, cartes, select et calendrier personnalisés
   admin/          interface d'administration (chargée à part)
   lib/            client API, prix, dates, préférences (thème, devise)
   locales/        textes fr et en
@@ -94,5 +105,5 @@ La couverture de l'accueil affiche la première voiture "à la une" qui possède
 
 - Coordonnées de démonstration dans `src/lib/site.js`.
 - Photos de démonstration (`server/uploads/seed`), descriptions et prix dans `server/seed-data.js`.
-- L'écran de paiement de démonstration dans `src/components/BookingPanel.jsx`.
+- L'étape de paiement dans `src/components/BookingPanel.jsx` (fonction `pay`), à brancher sur un vrai prestataire.
 - L'image de partage `public/og.png`.

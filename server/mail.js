@@ -1,30 +1,55 @@
+import nodemailer from 'nodemailer';
 import { db } from './db.js';
 
-const FROM = process.env.MAIL_FROM || 'Cavale <onboarding@resend.dev>';
 const AGENCY = process.env.AGENCY_EMAIL || '';
 const SITE = process.env.SITE_URL || 'http://localhost:5173';
+
+// Two ways to send, picked from .env: an SMTP server (Gmail, OVH, any provider) when SMTP_HOST is set,
+// otherwise the Resend API when RESEND_API_KEY is set. With neither, mails are only logged.
+const smtpPort = +process.env.SMTP_PORT || 465;
+const smtp = process.env.SMTP_HOST
+  ? nodemailer.createTransport({
+      host: process.env.SMTP_HOST,
+      port: smtpPort,
+      // Port 465 speaks TLS from the first byte, 587 upgrades with STARTTLS.
+      secure: process.env.SMTP_SECURE ? process.env.SMTP_SECURE === 'true' : smtpPort === 465,
+      auth: process.env.SMTP_USER ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } : undefined,
+    })
+  : null;
+const FROM = process.env.MAIL_FROM || (smtp && process.env.SMTP_USER ? `Cavale <${process.env.SMTP_USER}>` : 'Cavale <onboarding@resend.dev>');
 
 const logMail = db.prepare(
   'INSERT INTO mails (request_id, to_email, subject, html, status, provider_id, error) VALUES (?, ?, ?, ?, ?, ?, ?)',
 );
 
-// Sends through Resend and always writes a row in the mail log, even when the key is missing.
+async function viaSmtp({ to, subject, html, replyTo }) {
+  const info = await smtp.sendMail({ from: FROM, to, subject, html, replyTo });
+  return info.messageId;
+}
+
+async function viaResend({ to, subject, html, replyTo }) {
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ from: FROM, to: [to], subject, html, reply_to: replyTo }),
+    signal: AbortSignal.timeout(10000),
+  });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(body.message || `HTTP ${res.status}`);
+  return body.id;
+}
+
+// Sends a mail and always writes a row in the mail log, even when no transport is configured.
 export async function sendMail({ to, subject, html, requestId = null, replyTo }) {
+  const send = smtp ? viaSmtp : process.env.RESEND_API_KEY ? viaResend : null;
   let status = 'skipped';
   let providerId = null;
-  let error = 'RESEND_API_KEY missing';
-  if (process.env.RESEND_API_KEY) {
+  let error = 'No mail transport configured (SMTP_HOST or RESEND_API_KEY)';
+  if (send) {
     try {
-      const res = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from: FROM, to: [to], subject, html, reply_to: replyTo }),
-        signal: AbortSignal.timeout(10000),
-      });
-      const body = await res.json().catch(() => ({}));
-      status = res.ok ? 'sent' : 'failed';
-      providerId = body.id ?? null;
-      error = res.ok ? null : body.message || `HTTP ${res.status}`;
+      providerId = (await send({ to, subject, html, replyTo })) ?? null;
+      status = 'sent';
+      error = null;
     } catch (e) {
       status = 'failed';
       error = e.message;
@@ -60,7 +85,6 @@ const TEXT = {
     deposit: 'Caution (non débitée)',
     slot: 'Créneau souhaité',
     message: 'Votre message',
-    demo: 'Paiement de démonstration : aucune carte n’a été débitée.',
     sign: 'À très vite sur la route,',
     team: 'L’équipe Cavale',
     extras: { insurance: 'Assurance tous risques', driver: 'Conducteur additionnel', delivery: 'Livraison à domicile' },
@@ -87,7 +111,6 @@ const TEXT = {
     deposit: 'Deposit (not charged)',
     slot: 'Requested slot',
     message: 'Your message',
-    demo: 'Demo payment: no card was charged.',
     sign: 'See you on the road,',
     team: 'The Cavale team',
     extras: { insurance: 'Full cover insurance', driver: 'Additional driver', delivery: 'Home delivery' },
@@ -151,7 +174,6 @@ export function customerMail(request) {
       p(t.intro[request.type]) +
       (rows.some(Boolean) ? table(rows) : '') +
       (request.message ? p(`<strong>${t.message}</strong><br>${esc(request.message).replace(/\n/g, '<br>')}`) : '') +
-      (request.type === 'booking' ? p(`<em>${t.demo}</em>`) : '') +
       p(`${t.sign}<br><strong>${t.team}</strong>`),
   );
   return { to: request.email, subject: t.subject[request.type], html };

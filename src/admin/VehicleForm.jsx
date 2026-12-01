@@ -8,6 +8,7 @@ import { LoadError, Page, Skeleton } from './ui.jsx';
 import { errorText } from './util.js';
 import CatalogDialog from './CatalogDialog.jsx';
 import Photos from './Photos.jsx';
+import Select from '../components/Select.jsx';
 
 const TEXT = ['make', 'model', 'variant', 'year', 'color_name', 'color_hex', 'body_type', 'fuel_type', 'gearbox', 'drive_type', 'seats', 'doors', 'power_bhp', 'torque_nm', 'accel_0_100', 'top_speed_kph', 'range_km', 'consumption', 'battery_kwh', 'boot_litres', 'price_day', 'price_week', 'deposit', 'km_per_day', 'description_fr', 'description_en'];
 const HEX = /^#[0-9a-f]{6}$/i;
@@ -141,14 +142,15 @@ function Editor({ initial }) {
   const pick = (key, list, group) =>
     wrap(
       key,
-      <select {...control(key)}>
-        <option value="">{t('form.notSet')}</option>
-        {list.map((value) => (
-          <option key={value} value={value}>
-            {t(`enums.${group}.${value}`, { ns: 'translation', defaultValue: value })}
-          </option>
-        ))}
-      </select>,
+      <Select
+        id={`f-${key}`}
+        label={t(`form.${key}`)}
+        hideLabel
+        value={form[key]}
+        onChange={(value) => set(key, value)}
+        invalid={!!errors[key]}
+        options={[{ value: '', label: t('form.notSet') }, ...list.map((value) => ({ value, label: t(`enums.${group}.${value}`, { ns: 'translation', defaultValue: value }) }))]}
+      />,
     );
 
   const title = vehicle ? `${vehicle.make} ${vehicle.model}` : t('form.newTitle');
