@@ -111,15 +111,12 @@
       "from": "dès {{amount}} par jour"
     },
     "parade": {
-      "title": "Toute la flotte, d’un seul passage."
-    },
-    "numbers": {
-      "title": "La flotte en chiffres",
-      "cars_one": "voiture prête à partir",
-      "cars_other": "voitures prêtes à partir",
-      "from": "par jour pour commencer",
-      "power": "chevaux pour la plus puissante",
-      "makes": "marques au garage"
+      "title": "Toute la flotte, d’un seul passage.",
+      "cars_one": "voiture",
+      "cars_other": "voitures",
+      "makes": "marques",
+      "from": "dès",
+      "upTo": "jusqu’à"
     }
   },
   "fleet": {

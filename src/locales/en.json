@@ -111,15 +111,12 @@
       "from": "from {{amount}} a day"
     },
     "parade": {
-      "title": "The whole fleet, in one pass."
-    },
-    "numbers": {
-      "title": "The fleet in numbers",
-      "cars_one": "car ready to go",
-      "cars_other": "cars ready to go",
-      "from": "a day to start with",
-      "power": "bhp in the most powerful one",
-      "makes": "makes in the garage"
+      "title": "The whole fleet, in one pass.",
+      "cars_one": "car",
+      "cars_other": "cars",
+      "makes": "makes",
+      "from": "from",
+      "upTo": "up to"
     }
   },
   "fleet": {

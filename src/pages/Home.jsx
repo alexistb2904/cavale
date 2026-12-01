@@ -108,7 +108,8 @@ function Moods({ vehicles }) {
             <span className="mood__text">
               <span className="coverline mood__name">{t(`home.moods.${mood.key}`)}</span>
               <span className="mood__meta">
-                {t('home.moods.count', { count: mood.cars.length })} · {t('home.moods.from', { amount: money(mood.from) })}
+                <span>{t('home.moods.count', { count: mood.cars.length })}</span>
+                <span>{t('home.moods.from', { amount: money(mood.from) })}</span>
               </span>
             </span>
             <span className="mood__go" aria-hidden="true">
@@ -122,15 +123,25 @@ function Moods({ vehicles }) {
 }
 
 // The whole fleet in one horizontal pass. On a large screen the page pins and the scroll drives the row.
-function Parade({ vehicles }) {
+function Parade({ vehicles, seen }) {
   const { t, i18n } = useTranslation();
-  const { money } = usePrefs();
+  const { money, number } = usePrefs();
+  const maxBhp = Math.max(...vehicles.map((v) => v.power_bhp || 0));
+  const en = i18n.language === 'en';
+  const roll = (value, format = number) => <Roll className="figure" value={seen ? value : 0} format={format} duration={1.6} />;
   const to = useTo();
   return (
     <section className="parade section">
       <div className="parade__pin">
         <div className="wrap parade__head">
-          <h2 className="coverline section__title">{t('home.parade.title')}</h2>
+          <div className="parade__titles">
+            <h2 className="coverline section__title">{t('home.parade.title')}</h2>
+            <p className="parade__line">
+              {roll(vehicles.length)} {t('home.parade.cars', { count: vehicles.length })} <span aria-hidden="true">·</span> {roll(new Set(vehicles.map((v) => v.make)).size)}{' '}
+              {t('home.parade.makes')} <span aria-hidden="true">·</span> {t('home.parade.from')} {roll(Math.min(...vehicles.map((v) => v.price_day)), money)} {t('common.perDay')}{' '}
+              <span aria-hidden="true">·</span> {t('home.parade.upTo')} {roll(en ? maxBhp : Math.round(maxBhp * 1.01387))} {en ? 'bhp' : 'ch'}
+            </p>
+          </div>
           <div className="parade__progress" aria-hidden="true">
             <span />
           </div>
@@ -140,9 +151,9 @@ function Parade({ vehicles }) {
             <Link key={vehicle.id} className="parade__item" to={to(`/fleet/${vehicle.slug}`)} viewTransition>
               <span className="parade__frame">
                 {vehicle.images[0] && <img className="parade__img" src={vehicle.images[0].url} alt="" loading="lazy" decoding="async" />}
+                <span className="vcard__no figure">{issueNo(vehicle)}</span>
               </span>
               <span className="parade__info glass">
-                <span className="figure parade__no">{issueNo(vehicle)}</span>
                 <span className="coverline parade__name">{vehicleName(vehicle)}</span>
                 <span className="parade__facts">
                   {[vehicle.power_bhp && power(vehicle.power_bhp, i18n.language), vehicle.seats && `${vehicle.seats} ${t('vehicle.seats').toLowerCase()}`, vehicle.gearbox && t(`enums.gearbox.${vehicle.gearbox}`)]
@@ -157,33 +168,6 @@ function Parade({ vehicles }) {
           ))}
         </div>
       </div>
-    </section>
-  );
-}
-
-// The fleet in four figures, read from the data. They count up when they come into view.
-function Numbers({ vehicles, seen }) {
-  const { t, i18n } = useTranslation();
-  const { money, number } = usePrefs();
-  const maxBhp = Math.max(...vehicles.map((v) => v.power_bhp || 0));
-  const items = [
-    { value: vehicles.length, format: number, label: t('home.numbers.cars', { count: vehicles.length }) },
-    { value: Math.min(...vehicles.map((v) => v.price_day)), format: money, label: t('home.numbers.from') },
-    { value: i18n.language === 'en' ? maxBhp : Math.round(maxBhp * 1.01387), format: number, label: t('home.numbers.power') },
-    { value: new Set(vehicles.map((v) => v.make)).size, format: number, label: t('home.numbers.makes') },
-  ];
-  return (
-    <section className="numbers section wrap" aria-label={t('home.numbers.title')}>
-      <dl className="numbers__row">
-        {items.map((item) => (
-          <div key={item.label} className="numbers__item">
-            <dd>
-              <Roll className="figure numbers__value" value={seen ? item.value : 0} format={item.format} duration={1.6} />
-            </dd>
-            <dt>{item.label}</dt>
-          </div>
-        ))}
-      </dl>
     </section>
   );
 }
@@ -235,9 +219,8 @@ export default function Home() {
           gsap.fromTo(tile.querySelector('img'), { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: tile, start: 'top bottom', end: 'bottom top', scrub: true } });
         });
 
-        // Figures count up once, when the row comes into view.
-        ScrollTrigger.create({ trigger: '.numbers', start: 'top 78%', once: true, onEnter: () => setNumbersSeen(true) });
-        gsap.from('.numbers__item', { y: 40, autoAlpha: 0, duration: 1, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: '.numbers', start: 'top 78%' } });
+        // The parade figures count up once, when the section comes into view.
+        ScrollTrigger.create({ trigger: '.parade', start: 'top 70%', once: true, onEnter: () => setNumbersSeen(true) });
 
         // The cover line and figures drift up slightly as the cover leaves.
         gsap.to('.cover__lede', { yPercent: -30, autoAlpha: 0.2, ease: 'none', scrollTrigger: { trigger: '.cover__lede', start: 'top 40%', end: 'bottom top', scrub: true } });
@@ -367,9 +350,11 @@ export default function Home() {
               {latest.slice(1).map((vehicle) => (
                 <li key={vehicle.id}>
                   <Link className="latest__row" to={to(`/fleet/${vehicle.slug}`)} viewTransition>
-                    <span className="latest__thumb">{vehicle.images[0] && <img src={vehicle.images[0].url} alt="" loading="lazy" decoding="async" />}</span>
-                    <span className="latest__text">
+                    <span className="latest__thumb">
+                      {vehicle.images[0] && <img src={vehicle.images[0].url} alt="" loading="lazy" decoding="async" />}
                       <span className="figure latest__no">{issueNo(vehicle)}</span>
+                    </span>
+                    <span className="latest__text">
                       <span className="coverline latest__name">{vehicleName(vehicle)}</span>
                       <span className="latest__facts">
                         {[vehicle.power_bhp && power(vehicle.power_bhp, i18n.language), vehicle.seats && `${vehicle.seats} ${t('vehicle.seats').toLowerCase()}`, vehicle.gearbox && t(`enums.gearbox.${vehicle.gearbox}`)]
@@ -403,8 +388,7 @@ export default function Home() {
       {vehicles?.length > 0 && (
         <>
           <Moods vehicles={vehicles} />
-          <Parade vehicles={vehicles} />
-          <Numbers vehicles={vehicles} seen={numbersSeen} />
+          <Parade vehicles={vehicles} seen={numbersSeen} />
         </>
       )}
 
