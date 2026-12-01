@@ -1,11 +1,11 @@
-/* Header, footer and the small controls shared by every public page. */
+/* Header, footer and the parts shared by every public page. */
 .skip {
   position: fixed;
   top: 8px;
   left: 8px;
   z-index: 100;
   padding: 12px 16px;
-  border-radius: 10px;
+  border-radius: 999px;
   background: var(--yellow);
   color: var(--on-yellow);
   font-weight: 700;
@@ -14,6 +14,10 @@
 
 .skip:focus-visible {
   transform: none;
+}
+
+main:focus {
+  outline: none;
 }
 
 .logo {
@@ -25,44 +29,58 @@
 .logo__word {
   font-stretch: 125%;
   font-weight: 900;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   letter-spacing: 0.01em;
   text-transform: uppercase;
 }
 
+/* Navigation: a glass capsule floating over the page, only as wide as its content. */
 .site-header {
   position: sticky;
-  top: 0;
+  top: 12px;
   z-index: 50;
-  background: var(--ground);
+  margin-top: 12px;
+  padding-inline: var(--gutter);
+  pointer-events: none;
+  view-transition-name: site-header;
 }
 
 .site-header__in {
+  pointer-events: auto;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
   display: flex;
   align-items: center;
-  gap: clamp(12px, 2vw, 28px);
-  min-height: 68px;
-}
-
-.site-header__logo {
-  margin-right: auto;
+  gap: clamp(10px, 1.8vw, 26px);
+  min-height: 60px;
+  padding: 8px 8px 8px 18px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-s);
 }
 
 .site-nav {
   display: flex;
-  gap: clamp(14px, 2vw, 30px);
+  gap: 2px;
   font-weight: 600;
 }
 
 .site-nav a {
-  padding: 10px 2px;
-  background: linear-gradient(var(--blue), var(--blue)) left bottom 6px / 0 2px no-repeat;
-  transition: background-size 0.5s var(--ease);
+  padding: 10px 14px;
+  border-radius: 999px;
+  color: var(--muted);
+  transition:
+    background-color 0.25s,
+    color 0.25s;
 }
 
-.site-nav a:hover,
+.site-nav a:hover {
+  color: var(--ink);
+}
+
 .site-nav a.active {
-  background-size: 100% 2px;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  color: var(--ink);
 }
 
 .prefs {
@@ -76,7 +94,7 @@
   display: inline-flex;
   padding: 3px;
   border-radius: 999px;
-  box-shadow: inset 0 0 0 2px var(--line);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
 .seg > * {
@@ -86,13 +104,12 @@
   display: grid;
   place-items: center;
   border-radius: 999px;
-  font-stretch: 75%;
   font-weight: 700;
   font-size: var(--step--1);
   color: var(--muted);
   transition:
-    background-color 0.2s,
-    color 0.2s;
+    background-color 0.25s,
+    color 0.25s;
 }
 
 .seg > *:hover {
@@ -101,27 +118,35 @@
 
 .seg > [aria-current='true'],
 .seg > [aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--ground);
+  background: var(--chosen);
+  color: var(--on-chosen);
 }
 
 .icon-btn {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
+  flex: none;
   display: grid;
   place-items: center;
   border-radius: 999px;
-  box-shadow: inset 0 0 0 2px var(--line);
-  transition: box-shadow 0.2s;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  transition:
+    box-shadow 0.25s,
+    background-color 0.25s;
 }
 
 .icon-btn:hover {
-  box-shadow: inset 0 0 0 2px var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
 }
 
 .icon-btn svg {
   width: 18px;
   height: 18px;
+}
+
+.icon-btn[disabled] {
+  opacity: 0.35;
+  pointer-events: none;
 }
 
 .menu-btn {
@@ -135,8 +160,10 @@
   max-height: none;
   margin: 0;
   border: 0;
-  padding: 12px var(--gutter) 32px;
-  background: var(--ground);
+  padding: 20px var(--gutter) 32px;
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
   color: var(--ink);
 }
 
@@ -149,10 +176,8 @@
 
 @keyframes menu-in {
   from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0);
+    opacity: 0;
+    translate: 0 -16px;
   }
 }
 
@@ -165,19 +190,19 @@
 
 .menu__nav {
   display: grid;
-  gap: 8px;
+  gap: 10px;
   font-size: var(--step-4);
   margin-block: auto;
 }
 
 .menu__nav a.active {
-  color: var(--blue);
+  color: var(--blue-soft);
 }
 
 @media (max-width: 860px) {
-  /* The home cover already says CAVALE across the screen, the mark alone is enough above it. */
-  .site-header--home .logo__word {
-    display: none;
+  .site-header__in {
+    width: 100%;
+    justify-content: space-between;
   }
 
   .site-nav,
@@ -191,43 +216,59 @@
   }
 }
 
-/* Footer */
+/* Footer: plain columns on the ground, the masthead as the last word. */
 .site-footer {
   margin-top: clamp(72px, 10vw, 160px);
   padding-bottom: 24px;
   overflow: clip;
 }
 
+.site-footer > .wrap {
+  container-type: inline-size;
+}
+
+.site-footer__top {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr));
+  gap: 32px clamp(20px, 4vw, 64px);
+  padding-top: clamp(28px, 4vw, 48px);
+  border-top: 1px solid var(--line);
+}
+
 .site-footer__brand {
-  grid-column: span 5;
   display: grid;
   gap: 14px;
   align-content: start;
 }
 
+.site-footer__brand .lede {
+  max-width: 26ch;
+  color: var(--muted);
+}
+
 .site-footer__col {
-  grid-column: span 2;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 10px;
-}
-
-.site-footer__col:nth-child(3) {
-  grid-column: span 3;
+  color: var(--muted);
 }
 
 .site-footer__col .label {
   margin-bottom: 6px;
 }
 
-.site-footer > .wrap {
-  container-type: inline-size;
+.site-footer__col a {
+  transition: color 0.2s;
+}
+
+.site-footer__col a:hover {
+  color: var(--ink);
 }
 
 .site-footer__mast {
   font-size: 18.3cqi;
-  margin: 0.14em 0 0 -0.04em;
+  margin: 0.2em 0 0 -0.04em;
   white-space: nowrap;
   user-select: none;
 }
@@ -247,6 +288,12 @@
   cursor: pointer;
   list-style: none;
   display: inline-block;
+  transition: color 0.2s;
+}
+
+.credits summary:hover,
+.credits a:hover {
+  color: var(--ink);
 }
 
 .credits summary::-webkit-details-marker {
@@ -267,21 +314,17 @@
   margin-left: 0.5em;
 }
 
-@media (max-width: 960px) {
-  .site-footer__brand,
-  .site-footer__col:nth-child(n) {
-    grid-column: span 6;
+@media (max-width: 860px) {
+  .site-footer__top {
+    grid-template-columns: 1fr 1fr;
   }
-}
 
-@media (max-width: 560px) {
-  .site-footer__brand,
-  .site-footer__col:nth-child(n) {
+  .site-footer__brand {
     grid-column: 1 / -1;
   }
 }
 
-/* Page level states */
+/* Page level states and section rhythm */
 .page-state {
   min-height: 60vh;
   display: grid;
@@ -305,109 +348,65 @@
 
 .section__title {
   font-size: var(--step-4);
-  max-width: 16ch;
+  max-width: 18ch;
 }
 
-/* Cross page transition: a quick fade, the shared cover photo morphs on its own. */
-::view-transition-old(root),
+/* Page transitions (View Transitions API). The header holds still, the page lifts away and the next one rises. */
+::view-transition-old(root) {
+  animation: 0.28s cubic-bezier(0.4, 0, 1, 1) both page-out;
+}
+
 ::view-transition-new(root) {
-  animation-duration: 0.35s;
+  animation: 0.55s var(--ease) 0.08s both page-in;
 }
 
-/* Booking bar. Sits on a yellow plate, so everything here is ink on yellow. */
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.99);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+::view-transition-group(site-header) {
+  z-index: 10;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Booking bar: pick-up, return, body type, then the one gold button. Sits on glass or on the midnight field. */
 .datebar {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
   align-items: stretch;
-}
-
-.datebar__field {
-  position: relative;
-  display: grid;
-  align-content: center;
-  gap: 2px;
-  padding: 6px clamp(12px, 2vw, 28px);
-  border-right: 2px solid var(--on-yellow);
-  cursor: pointer;
-}
-
-.datebar__value,
-.datebar__field select {
-  min-height: 36px;
-  display: flex;
-  align-items: center;
-  font-stretch: 75%;
-  font-weight: 800;
-  font-size: var(--step-1);
-  color: var(--on-yellow);
-}
-
-.datebar__value::first-letter {
-  text-transform: uppercase;
-}
-
-/* The real date input covers the field, invisible. It keeps the picker, the keyboard and the validation. */
-.datebar__native {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: pointer;
-  color-scheme: light;
-}
-
-.datebar__field:has(.datebar__native:focus-visible) {
-  outline: 3px solid var(--on-yellow);
-  outline-offset: -3px;
-  border-radius: 10px;
-}
-
-.datebar__field select {
-  width: 100%;
-  padding: 0 28px 0 0;
-  border: 0;
-  border-radius: 6px;
-  background: transparent;
-  appearance: none;
-  color-scheme: light;
-  cursor: pointer;
-}
-
-.datebar__chevron {
-  position: absolute;
-  right: clamp(12px, 2vw, 28px);
-  bottom: 14px;
-  width: 20px;
-  height: 20px;
-  pointer-events: none;
+  gap: 4px;
 }
 
 .datebar .btn {
-  min-height: 68px;
-  margin-left: 12px;
+  min-height: 62px;
+  margin-left: 8px;
+  padding-inline: 1.8em;
 }
 
 @media (max-width: 860px) {
   .datebar {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px 0;
-  }
-
-  .datebar__field:nth-child(2) {
-    border-right: 0;
-  }
-
-  .datebar__field:nth-child(3) {
-    grid-column: 1 / -1;
-    border-right: 0;
-    border-top: 2px solid var(--on-yellow);
-    padding-top: 12px;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .datebar .btn {
-    grid-column: 1 / -1;
-    margin-left: 0;
+    margin: 6px 0 0;
     min-height: 56px;
   }
 }
@@ -418,18 +417,21 @@
   flex-direction: column;
   gap: 14px;
   padding: 10px 10px 18px;
-  transition: background-color 0.3s;
+  transition:
+    background-color 0.3s,
+    border-color 0.3s;
 }
 
 .vcard:hover {
   background: var(--cell-raised);
+  border-color: var(--line-strong);
 }
 
 .vcard__media {
   position: relative;
   overflow: hidden;
   aspect-ratio: 4 / 3;
-  border-radius: 14px;
+  border-radius: 16px;
   background: var(--ground);
 }
 
@@ -451,14 +453,19 @@
   place-items: center;
 }
 
+/* Issue number on glass, over the photo. */
 .vcard__no {
   position: absolute;
   top: 10px;
   left: 10px;
-  padding: 7px 10px 5px;
-  border-radius: 8px;
-  background: var(--cell);
-  font-size: var(--step-1);
+  padding: 7px 12px 6px;
+  border-radius: 999px;
+  background: rgb(9 11 16 / 0.5);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  color: #f2f3f6;
+  font-size: var(--step-0);
 }
 
 .vcard__go {
@@ -506,7 +513,7 @@
 .vcard__facts {
   display: flex;
   flex-wrap: wrap;
-  column-gap: 0.45em;
+  column-gap: 0.3em;
   font-size: var(--step--1);
 }
 
@@ -534,11 +541,11 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.55em 1.7em;
-  font-stretch: 62%;
+  gap: 0.6em 1.7em;
+  font-stretch: 72%;
   line-height: 1.1;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
 }
 
 .billing div {
@@ -548,14 +555,14 @@
 }
 
 .billing dt {
-  font-size: 0.6em;
+  font-size: 0.58em;
   font-weight: 500;
   letter-spacing: 0.16em;
   color: var(--muted);
 }
 
 .billing dd {
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .billing--mini {
@@ -576,16 +583,6 @@
   font-size: var(--step-2);
 }
 
-.stepper button[disabled] {
-  opacity: 0.35;
-  pointer-events: none;
-}
-
-.icon-btn[disabled] {
-  opacity: 0.35;
-  pointer-events: none;
-}
-
 /* Form bits shared by the booking panel, the fleet filters and the contact page. */
 .chips {
   display: flex;
@@ -598,15 +595,46 @@
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 12px;
-  min-height: 46px;
+  min-height: 48px;
   border-top: 1px solid var(--line);
   cursor: pointer;
 }
 
+/* A drawn checkbox: hairline box, gold tick. */
 .extra input {
-  width: 20px;
-  height: 20px;
-  accent-color: var(--blue);
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.extra input::after {
+  content: '';
+  width: 10px;
+  height: 6px;
+  margin-top: -2px;
+  border: solid var(--on-yellow);
+  border-width: 0 0 2px 2px;
+  rotate: -45deg;
+  scale: 0;
+  transition: scale 0.3s var(--ease);
+}
+
+.extra input:checked {
+  background: var(--yellow);
+  box-shadow: none;
+}
+
+.extra input:checked::after {
+  scale: 1;
 }
 
 .panel__check {
@@ -615,6 +643,6 @@
   display: grid;
   place-items: center;
   border-radius: 999px;
-  background: var(--blue);
-  color: var(--on-blue);
+  background: var(--yellow);
+  color: var(--on-yellow);
 }

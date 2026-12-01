@@ -1,5 +1,5 @@
 .fleet {
-  padding-top: clamp(20px, 4vw, 56px);
+  padding-top: clamp(28px, 5vw, 64px);
 }
 
 .fleet__head {
@@ -12,9 +12,8 @@
 }
 
 .fleet__title {
-  font-size: clamp(3.4rem, 10vw, 8.5rem);
-  line-height: 0.86;
-  color: var(--blue);
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  line-height: 0.95;
 }
 
 .fleet__tools {
@@ -26,17 +25,12 @@
 
 .fleet__count {
   font-size: var(--step-2);
-  padding-bottom: 10px;
+  padding-bottom: 12px;
+  color: var(--muted);
 }
 
 .fleet__sort {
-  display: grid;
-  gap: 6px;
-}
-
-.fleet__sort .input {
-  min-width: 210px;
-  background: var(--cell);
+  min-width: 230px;
 }
 
 .fleet__layout {
@@ -46,9 +40,10 @@
   align-items: start;
 }
 
+/* Below the floating navigation. */
 .fleet__aside {
   position: sticky;
-  top: 82px;
+  top: 92px;
 }
 
 .fleet__toggle {
@@ -58,8 +53,8 @@
 
 .filters {
   display: grid;
-  gap: 20px;
-  max-height: calc(100dvh - 96px);
+  gap: 22px;
+  max-height: calc(100dvh - 108px);
   overflow-y: auto;
   scrollbar-width: thin;
 }
@@ -78,8 +73,9 @@
   margin-bottom: 10px;
 }
 
-.filters__dates {
-  display: grid;
+/* The side column is narrow: pick-up and return stack. */
+.filters .daterange {
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
 }
 
@@ -138,7 +134,7 @@
     display: grid;
   }
 
-  .filters__dates {
+  .filters .daterange {
     grid-template-columns: 1fr 1fr;
   }
 }

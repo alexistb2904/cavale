@@ -7,6 +7,7 @@ import { usePrefs } from '../lib/prefs.jsx';
 import { SITE } from '../lib/site.js';
 import Logo from './Logo.jsx';
 import '../styles/site.css';
+import '../styles/controls.css';
 
 // Builds links inside the current language: to('/fleet') gives /fr/fleet.
 export function useTo() {
@@ -50,7 +51,7 @@ export function Prefs() {
 
 const LICENSE_URLS = { 'CC BY-SA 4.0': 'https://creativecommons.org/licenses/by-sa/4.0/' };
 
-// Attribution for the demo photos, read from the seed manifest: author, licence and a link to every source page.
+// Attribution for the photos, read from the seed manifest: author, licence and a link to every source page.
 function Credits() {
   const { t } = useTranslation();
   const [cars, setCars] = useState(null);
@@ -63,7 +64,7 @@ function Credits() {
   };
   return (
     <details className="credits" onToggle={load}>
-      <summary className="link">{t('footer.credits')}</summary>
+      <summary>{t('footer.credits')}</summary>
       <p>{t('footer.creditsIntro')}</p>
       <ul>
         {(cars || []).map((car) => {
@@ -72,7 +73,7 @@ function Credits() {
             <li key={car.slug}>
               {car.make} {car.model}: {author},{' '}
               {LICENSE_URLS[license] ? (
-                <a className="link" href={LICENSE_URLS[license]} rel="license noreferrer">
+                <a href={LICENSE_URLS[license]} rel="license noreferrer">
                   {license}
                 </a>
               ) : (
@@ -80,7 +81,7 @@ function Credits() {
               )}
               {' ('}
               {car.images.map((image, i) => (
-                <a key={image.file} className="link" href={image.source} rel="noreferrer" aria-label={`${car.model}, ${t('vehicle.photo', { n: i + 1, total: car.images.length })}`}>
+                <a key={image.file} href={image.source} rel="noreferrer" aria-label={`${car.model}, ${t('vehicle.photo', { n: i + 1, total: car.images.length })}`}>
                   {i + 1}
                 </a>
               ))}
@@ -99,6 +100,8 @@ export default function SiteLayout() {
   const { pathname } = useLocation();
   const to = useTo();
   const menu = useRef(null);
+  const main = useRef(null);
+  const firstPage = useRef(true);
   const valid = LANGS.includes(lang);
 
   // Before paint, so a language switch never flashes the previous language.
@@ -108,17 +111,28 @@ export default function SiteLayout() {
     document.documentElement.lang = lang;
   }, [lang, valid]);
 
-  useEffect(() => {
+  // Layout effect: the scroll reset lands inside the view transition, so the new page is captured from its top.
+  useLayoutEffect(() => {
     window.scrollTo(0, 0);
     menu.current?.close();
+  }, [pathname]);
+
+  // A page change moves keyboard and screen reader focus to the new content.
+  useEffect(() => {
+    if (firstPage.current) firstPage.current = false;
+    else main.current?.focus({ preventScroll: true });
   }, [pathname]);
 
   if (!valid) return <Navigate to={`/fr${pathname}`} replace />;
 
   const links = (
     <>
-      <NavLink to={to('/fleet')}>{t('nav.fleet')}</NavLink>
-      <NavLink to={to('/contact')}>{t('nav.contact')}</NavLink>
+      <NavLink to={to('/fleet')} viewTransition>
+        {t('nav.fleet')}
+      </NavLink>
+      <NavLink to={to('/contact')} viewTransition>
+        {t('nav.contact')}
+      </NavLink>
     </>
   );
 
@@ -127,10 +141,10 @@ export default function SiteLayout() {
       <a className="skip" href="#main">
         {t('nav.skip')}
       </a>
-      <header className={`site-header ${pathname.replace(/\/$/, '') === `/${lang}` ? 'site-header--home' : ''}`}>
-        <div className="wrap site-header__in">
-          <Link to={to()} aria-label={t('nav.home')} className="site-header__logo">
-            <Logo />
+      <header className="site-header">
+        <div className="site-header__in glass">
+          <Link to={to()} viewTransition aria-label={t('nav.home')} className="site-header__logo">
+            <Logo size={32} />
           </Link>
           <nav className="site-nav" aria-label={t('nav.main')}>
             {links}
@@ -138,7 +152,7 @@ export default function SiteLayout() {
           <div className="site-header__prefs">
             <Prefs />
           </div>
-          <Link className="btn btn--line btn--s site-header__cta" to={to('/fleet')}>
+          <Link className="btn btn--yellow btn--s site-header__cta" to={to('/fleet')} viewTransition>
             {t('nav.book')}
           </Link>
           <button type="button" className="icon-btn menu-btn" aria-label={t('nav.menu')} onClick={() => menu.current.showModal()}>
@@ -159,41 +173,34 @@ export default function SiteLayout() {
         </dialog>
       </header>
 
-      <main id="main">
+      <main id="main" ref={main} tabIndex={-1}>
         <Outlet />
       </main>
 
       <footer className="site-footer">
         <div className="wrap">
-          <div className="bento">
-            <div className="cell site-footer__brand">
-              <Logo size={44} />
+          <div className="site-footer__top">
+            <div className="site-footer__brand">
+              <Logo size={40} />
               <p className="lede">{t('footer.tagline')}</p>
-              <p className="muted">{t('footer.demo')}</p>
             </div>
-            <div className="cell site-footer__col">
+            <div className="site-footer__col">
               <h2 className="label">{t('footer.nav')}</h2>
-              <Link className="link" to={to('/fleet')}>
+              <Link to={to('/fleet')} viewTransition>
                 {t('nav.fleet')}
               </Link>
-              <Link className="link" to={to('/contact')}>
+              <Link to={to('/contact')} viewTransition>
                 {t('nav.contact')}
               </Link>
-              <a className="link" href="/admin">
-                {t('footer.admin')}
-              </a>
+              <a href="/admin">{t('footer.admin')}</a>
             </div>
-            <div className="cell site-footer__col">
+            <div className="site-footer__col">
               <h2 className="label">{t('footer.contact')}</h2>
-              <a className="link" href={`mailto:${SITE.email}`}>
-                {SITE.email}
-              </a>
-              <a className="link" href={`tel:${SITE.phoneHref}`}>
-                {SITE.phone}
-              </a>
-              <span className="muted">{t('contact.hoursValue')}</span>
+              <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+              <a href={`tel:${SITE.phoneHref}`}>{SITE.phone}</a>
+              <span>{t('contact.hoursValue')}</span>
             </div>
-            <div className="cell site-footer__col">
+            <div className="site-footer__col">
               <h2 className="label">{t('footer.prefs')}</h2>
               <Prefs />
             </div>

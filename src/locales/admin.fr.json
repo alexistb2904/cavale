@@ -298,7 +298,7 @@
     "preview": "Aperçu",
     "pick": "Choisissez un mail dans la liste pour afficher son contenu.",
     "sentTo": "Pour {{to}}, le {{date}}",
-    "skipped": "Les mails marqués « Non envoyé » sont restés dans le journal parce que la variable RESEND_API_KEY manque dans le fichier .env. Ajoutez-la puis redémarrez le serveur pour activer l'envoi.",
+    "skipped": "Les mails marqués « Non envoyé » sont restés dans le journal parce qu’aucun envoi n’est configuré. Renseignez SMTP_HOST (serveur SMTP, Gmail par exemple) ou RESEND_API_KEY dans le fichier .env, puis redémarrez le serveur.",
     "failed": "L'envoi a échoué :",
     "frameTitle": "Contenu du mail {{subject}}"
   },

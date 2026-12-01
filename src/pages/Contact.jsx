@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Check } from 'lucide-react';
 import { SITE } from '../lib/site.js';
 import { addDays, today } from '../lib/dates.js';
+import { DateField } from '../components/DatePicker.jsx';
 import Seo from '../components/Seo.jsx';
 import { contactErrors, Honeypot, sendRequest, SLOTS, TextField } from '../components/forms.jsx';
 import '../styles/contact.css';
@@ -72,10 +73,7 @@ export default function Contact() {
             {wantsVisit && (
               <fieldset className="contact__visit">
                 <legend className="sr-only">{t('vehicle.tabVisit')}</legend>
-                <label className="field">
-                  <span>{t('vehicle.visitDay')}</span>
-                  <input className="input" type="date" min={addDays(today(), 1)} value={visit.day} onChange={(e) => setVisit({ ...visit, day: e.target.value })} />
-                </label>
+                <DateField label={t('vehicle.visitDay')} value={visit.day} min={addDays(today(), 1)} onChange={(day) => setVisit({ ...visit, day })} invalid={!!errors.slot} />
                 <div className="field">
                   <span>{t('vehicle.visitTime')}</span>
                   <div className="chips">
@@ -100,23 +98,24 @@ export default function Contact() {
           </form>
         )}
 
-        <div className="cell blue-field contact__card">
-          <h2 className="label">{t('contact.byMail')}</h2>
-          <a className="coverline" href={`mailto:${SITE.email}`}>
-            {SITE.email}
-          </a>
-        </div>
-        <div className="cell contact__card">
-          <h2 className="label">{t('contact.byPhone')}</h2>
-          <a className="coverline" href={`tel:${SITE.phoneHref}`}>
-            {SITE.phone}
-          </a>
-        </div>
-        <div className="cell contact__card">
-          <h2 className="label">{t('contact.hours')}</h2>
-          <p className="coverline">{t('contact.hoursValue')}</p>
-          <p className="muted">{t('contact.demo')}</p>
-        </div>
+        <aside className="contact__aside">
+          <div className="contact__item">
+            <h2 className="label">{t('contact.byMail')}</h2>
+            <a className="coverline" href={`mailto:${SITE.email}`}>
+              {SITE.email}
+            </a>
+          </div>
+          <div className="contact__item">
+            <h2 className="label">{t('contact.byPhone')}</h2>
+            <a className="coverline" href={`tel:${SITE.phoneHref}`}>
+              {SITE.phone}
+            </a>
+          </div>
+          <div className="contact__item">
+            <h2 className="label">{t('contact.hours')}</h2>
+            <p className="coverline">{t('contact.hoursValue')}</p>
+          </div>
+        </aside>
       </div>
     </div>
   );

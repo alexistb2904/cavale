@@ -4,11 +4,11 @@ import { useTranslation } from 'react-i18next';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
-import { ArrowRight, Minus, Plus } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Minus, Plus } from 'lucide-react';
 import { useApi } from '../lib/api.js';
 import { usePrefs } from '../lib/prefs.jsx';
 import { EXTRAS, quote } from '../lib/pricing.js';
-import { addDays, formatDay, today } from '../lib/dates.js';
+import { addDays, today } from '../lib/dates.js';
 import { issueNo, power, vehicleName } from '../lib/vehicle.js';
 import { useTo } from '../components/SiteLayout.jsx';
 import { Mark } from '../components/Logo.jsx';
@@ -65,7 +65,7 @@ function ProofCalc({ vehicle }) {
           <Roll className="figure" value={Math.round(q.total / Math.min(people, maxPeople))} format={money} />
           <span className="label">{t('home.proof.each')}</span>
         </div>
-        <Link className="btn btn--ink" to={to(`/fleet/${vehicle.slug}`)} viewTransition>
+        <Link className="btn btn--yellow" to={to(`/fleet/${vehicle.slug}`)} viewTransition>
           {t('home.proof.calcCta')}
           <ArrowRight />
         </Link>
@@ -79,7 +79,7 @@ function ProofCalc({ vehicle }) {
 
 export default function Home() {
   const { t, i18n } = useTranslation();
-  const { money, number, rate, currency, setCurrency } = usePrefs();
+  const { money, number } = usePrefs();
   const to = useTo();
   const root = useRef(null);
   const [flood, setFlood] = useState(!introPlayed);
@@ -99,8 +99,8 @@ export default function Home() {
         if (first) tl.to('.flood', { yPercent: -100, duration: 1.1, ease: 'expo.inOut' });
         tl.from('.cover__mast span', { yPercent: 118, duration: first ? 1.2 : 0.9, stagger: 0.05 }, first ? 0.45 : 0)
           .from('.cover__car', { xPercent: first ? 65 : 18, skewX: first ? -8 : 0, autoAlpha: 0, duration: first ? 1.5 : 1 }, first ? 0.7 : 0.1)
-          .from('.cover .cell', { y: 36, autoAlpha: 0, duration: 0.9, stagger: 0.07 }, first ? 1.15 : 0.2)
-          .fromTo('.cover__bar', { clipPath: 'inset(0 100% 0 0 round 22px)' }, { clipPath: 'inset(0 0% 0 0 round 22px)', duration: 1, clearProps: 'clipPath' }, '<0.2');
+          .from('.cover [data-rise]', { y: 32, autoAlpha: 0, duration: 0.9, stagger: 0.08 }, first ? 1.15 : 0.2)
+          .from('.cover__bar', { y: 24, autoAlpha: 0, scale: 0.98, duration: 1 }, '<0.25');
         introPlayed = true;
 
         const coverScroll = { trigger: '.cover', start: 'top top', end: 'bottom top', scrub: true };
@@ -109,8 +109,8 @@ export default function Home() {
 
         gsap.from('.latest .vcard', { y: 64, autoAlpha: 0, duration: 1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: '.latest__grid', start: 'top 82%' } });
         gsap.to('.strip__line', { xPercent: -22, ease: 'none', scrollTrigger: { trigger: '.strip', start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
-        gsap.from('.proof__grid > *', { scale: 0.94, autoAlpha: 0, duration: 0.9, ease: 'expo.out', stagger: 0.07, scrollTrigger: { trigger: '.proof__grid', start: 'top 80%' } });
-        gsap.utils.toArray('.step').forEach((band) => ScrollTrigger.create({ trigger: band, start: 'top 60%', end: 'bottom 60%', toggleClass: 'is-current' }));
+        gsap.from('.proof__grid > *', { y: 40, autoAlpha: 0, duration: 0.9, ease: 'expo.out', stagger: 0.07, scrollTrigger: { trigger: '.proof__grid', start: 'top 80%' } });
+        gsap.utils.toArray('.step').forEach((band) => ScrollTrigger.create({ trigger: band, start: 'top 62%', end: 'bottom 62%', toggleClass: 'is-current' }));
         gsap.from('.close__title', { xPercent: 6, ease: 'none', scrollTrigger: { trigger: '.close', start: 'top bottom', end: 'top 55%', scrub: true } });
       });
       // Without motion the flood is hidden by CSS and nothing needs to run.
@@ -145,12 +145,15 @@ export default function Home() {
           )}
           {cover && (
             <>
-              <Link className="cell cover__no" to={to(`/fleet/${cover.slug}`)} viewTransition aria-label={t('home.seeCar', { name: vehicleName(cover) })}>
+              <Link className="cover__issue" data-rise to={to(`/fleet/${cover.slug}`)} viewTransition aria-label={t('home.seeCar', { name: vehicleName(cover) })}>
                 <span className="label">{t('home.featured')}</span>
                 <span className="figure">{issueNo(cover)}</span>
-                <span className="cover__name">{vehicleName(cover)}</span>
+                <span className="cover__name">
+                  {vehicleName(cover)}
+                  <ArrowUpRight aria-hidden="true" />
+                </span>
               </Link>
-              <div className="cell cover__price">
+              <div className="cover__price" data-rise>
                 <Roll className="figure" value={cover.price_day} format={money} />
                 <span className="label">{t('common.perDay')}</span>
                 <span className="cover__week">
@@ -161,30 +164,33 @@ export default function Home() {
           )}
         </div>
 
-        {cover && (
-          <dl className="cell cover__specs">
-            {[
-              [cover.power_bhp && power(cover.power_bhp, i18n.language), t('home.power')],
-              [cover.accel_0_100 && `${number(cover.accel_0_100)} s`, t('home.accel')],
-              [cover.seats, t('home.seats')],
-            ]
-              .filter(([value]) => value)
-              .map(([value, label]) => (
-                <div key={label}>
-                  <dd className="figure">{value}</dd>
-                  <dt className="label">{label}</dt>
-                </div>
-              ))}
-          </dl>
-        )}
-        <div className="cell cover__line">
-          <h1 className="coverline">{t('home.coverline')}</h1>
-          <p className="muted">
-            {t('home.sub')} {vehicles?.length > 0 && t('home.fromPrice', { amount: money(Math.min(...vehicles.map((v) => v.price_day))) })}
-          </p>
+        <div className="cover__lede">
+          <div data-rise>
+            <h1 className="coverline">{t('home.coverline')}</h1>
+            <p className="muted">
+              {t('home.sub')} {vehicles?.length > 0 && t('home.fromPrice', { amount: money(Math.min(...vehicles.map((v) => v.price_day))) })}
+            </p>
+          </div>
+          {cover && (
+            <dl className="cover__specs" data-rise>
+              {[
+                [cover.power_bhp && power(cover.power_bhp, i18n.language), t('home.power')],
+                [cover.accel_0_100 && `${number(cover.accel_0_100)} s`, t('home.accel')],
+                [cover.seats, t('home.seats')],
+              ]
+                .filter(([value]) => value)
+                .map(([value, label]) => (
+                  <div key={label}>
+                    <dd className="figure">{value}</dd>
+                    <dt className="label">{label}</dt>
+                  </div>
+                ))}
+            </dl>
+          )}
         </div>
-        <div className="plate cover__bar">
-          <DateBar id="cover" />
+
+        <div className="cover__bar glass">
+          <DateBar />
         </div>
       </section>
 
@@ -198,7 +204,7 @@ export default function Home() {
         <section className="latest section wrap">
           <div className="section__head">
             <h2 className="coverline section__title">{t('home.latest.title')}</h2>
-            <Link className="btn btn--line" to={to('/fleet')}>
+            <Link className="btn btn--line" to={to('/fleet')} viewTransition>
               {t('home.latest.all', { count: vehicles.length })}
               <ArrowRight />
             </Link>
@@ -228,24 +234,6 @@ export default function Home() {
           </div>
           <div className="proof__grid bento">
             <ProofCalc vehicle={cover} />
-
-            <div className="cell blue-field proof__rate">
-              <p className="figure proof__rate-value">
-                1 € = {number(rate.USD, { minimumFractionDigits: 4, maximumFractionDigits: 4 })} $
-              </p>
-              <p>
-                {rate.date
-                  ? t('home.proof.rateBody', { date: formatDay(rate.date, i18n.language, { day: 'numeric', month: 'long' }) })
-                  : t('home.proof.rateFallback')}
-              </p>
-              <div className="seg" role="group" aria-label={t('prefs.currency')}>
-                {['EUR', 'USD'].map((code) => (
-                  <button key={code} type="button" aria-pressed={currency === code} onClick={() => setCurrency(code)}>
-                    {code}
-                  </button>
-                ))}
-              </div>
-            </div>
 
             <div className="cell proof__sheet">
               <h3 className="coverline proof__h">{t('home.proof.sheetTitle')}</h3>
@@ -290,7 +278,7 @@ export default function Home() {
             <div className="cell proof__visit">
               <h3 className="coverline proof__h">{t('home.proof.visitTitle')}</h3>
               <p className="muted">{t('home.proof.visitBody')}</p>
-              <Link className="btn btn--line" to={to('/fleet')}>
+              <Link className="btn btn--line" to={to('/fleet')} viewTransition>
                 {t('home.proof.visitCta')}
                 <ArrowRight />
               </Link>
@@ -305,7 +293,7 @@ export default function Home() {
         </div>
         <ol className="steps__list">
           {['one', 'two', 'three'].map((key, i) => (
-            <li key={key} className="step cell">
+            <li key={key} className="step">
               <span className="figure step__n">{i + 1}</span>
               <h3 className="coverline step__title">{t(`home.steps.${key}`)}</h3>
               <p className="step__body">{t(`home.steps.${key}Body`)}</p>
@@ -319,7 +307,9 @@ export default function Home() {
           <h2 className="coverline close__title" style={{ '--chars': t('home.close.title').length }}>
             {t('home.close.title')}
           </h2>
-          <DateBar id="close" />
+          <div className="close__bar">
+            <DateBar />
+          </div>
         </div>
       </section>
     </div>

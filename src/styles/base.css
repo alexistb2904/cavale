@@ -78,11 +78,6 @@ button {
   border-radius: 6px;
 }
 
-/* On the yellow plate the focus ring would vanish, so it turns to ink there. */
-.plate :focus-visible {
-  outline-color: var(--on-yellow);
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -92,7 +87,7 @@ button {
   white-space: nowrap;
 }
 
-/* Type voices. One family, three widths. */
+/* Type voices. One family: the expanded black masthead, a firm semi-condensed display, a regular text width. */
 .masthead {
   font-stretch: 125%;
   font-weight: 900;
@@ -103,28 +98,27 @@ button {
 }
 
 .coverline {
-  font-stretch: 62%;
-  word-spacing: 0.1em;
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.005em;
+  font-stretch: 84%;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.018em;
   text-wrap: balance;
 }
 
 .label {
-  font-stretch: 75%;
+  font-stretch: 88%;
   font-weight: 600;
   font-size: var(--step--1);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
   color: var(--muted);
 }
 
 .figure {
-  font-stretch: 62%;
-  word-spacing: 0.04em;
-  font-weight: 800;
-  line-height: 0.95;
+  font-stretch: 80%;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
 }
 
 .lede {
@@ -155,30 +149,35 @@ button {
   gap: var(--gap);
 }
 
+/* A cell: a quiet surface with a hairline, never a slab of colour. */
 .cell {
   background: var(--cell);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: clamp(18px, 2vw, 28px);
   min-width: 0;
 }
 
-.plate {
-  background: var(--yellow);
-  color: var(--on-yellow);
+/* The midnight field carries prices and the main action. Gold stays small on it. */
+.plate,
+.blue-field {
+  background: var(--field);
+  color: var(--on-field);
+  border: 1px solid rgb(255 255 255 / 0.1);
   border-radius: var(--radius);
 }
 
-.plate .label {
-  color: color-mix(in srgb, var(--on-yellow) 72%, var(--yellow));
-}
-
-.blue-field {
-  background: var(--blue);
-  color: var(--on-blue);
-}
-
+.plate .label,
 .blue-field .label {
-  color: color-mix(in srgb, var(--on-blue) 80%, var(--blue));
+  color: color-mix(in srgb, var(--on-field) 66%, var(--field-flat));
+}
+
+/* Glass: floating layers only (navigation, pickers, controls over photos). */
+.glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  border: 1px solid var(--glass-line);
 }
 
 /* Buttons */
@@ -186,20 +185,21 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6em;
-  min-height: 52px;
+  gap: 0.55em;
+  min-height: 50px;
   padding: 0 1.5em;
-  border-radius: 14px;
-  font-stretch: 75%;
-  font-weight: 800;
-  font-size: var(--step-1);
+  border-radius: 999px;
+  font-stretch: 94%;
+  font-weight: 700;
+  font-size: var(--step-0);
   line-height: 1;
-  word-spacing: 0.08em;
+  letter-spacing: -0.005em;
   white-space: nowrap;
   transition:
     transform 0.5s var(--ease),
-    background-color 0.2s,
-    color 0.2s;
+    background-color 0.25s,
+    box-shadow 0.25s,
+    color 0.25s;
 }
 
 .btn:hover {
@@ -217,19 +217,30 @@ button {
 }
 
 .btn svg {
-  width: 1em;
-  height: 1em;
+  width: 1.1em;
+  height: 1.1em;
   flex: none;
+  transition: translate 0.5s var(--ease);
+}
+
+.btn:hover svg {
+  translate: 3px 0;
+}
+
+.btn--yellow,
+.plate .btn--ink {
+  background: var(--yellow);
+  color: var(--on-yellow);
+}
+
+.btn--yellow:hover,
+.plate .btn--ink:hover {
+  box-shadow: 0 10px 28px -10px color-mix(in srgb, var(--yellow) 70%, transparent);
 }
 
 .btn--ink {
-  background: var(--on-yellow);
-  color: #f4f5f7;
-}
-
-.btn--yellow {
-  background: var(--yellow);
-  color: var(--on-yellow);
+  background: var(--ink);
+  color: var(--ground);
 }
 
 .btn--blue {
@@ -238,25 +249,23 @@ button {
 }
 
 .btn--line {
-  box-shadow: inset 0 0 0 2px var(--line);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
 .btn--line:hover {
-  box-shadow: inset 0 0 0 2px var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
 }
 
 .btn--s {
   min-height: 40px;
-  font-size: var(--step-0);
-  border-radius: 10px;
-  padding: 0 1em;
+  padding: 0 1.1em;
 }
 
 .link {
   text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.22em;
-  text-decoration-color: var(--blue);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+  text-decoration-color: var(--blue-soft);
   transition: text-decoration-color 0.2s;
 }
 
@@ -272,7 +281,7 @@ button {
 
 .field > span:first-child,
 .field > label {
-  font-stretch: 75%;
+  font-stretch: 88%;
   font-weight: 600;
   font-size: var(--step--1);
   letter-spacing: 0.1em;
@@ -285,10 +294,12 @@ button {
   min-height: 52px;
   padding: 12px 16px;
   border-radius: var(--radius-s);
-  border: 2px solid var(--line);
-  background: var(--ground);
+  border: 1px solid var(--line-strong);
+  background: color-mix(in srgb, var(--ink) 4%, transparent);
   caret-color: var(--blue);
-  transition: border-color 0.2s;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s;
 }
 
 textarea.input {
@@ -308,6 +319,7 @@ textarea.input {
 .input:focus-visible {
   outline: none;
   border-color: var(--focus);
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
 }
 
 .input[aria-invalid='true'] {
@@ -322,11 +334,11 @@ textarea.input {
 
 /* Form outcome set as text in place, never a toast. */
 .printed {
-  font-stretch: 62%;
-  word-spacing: 0.1em;
-  font-weight: 800;
+  font-stretch: 84%;
+  font-weight: 700;
   font-size: var(--step-2);
-  line-height: 1;
+  line-height: 1.05;
+  letter-spacing: -0.018em;
 }
 
 .chip {
@@ -336,7 +348,7 @@ textarea.input {
   min-height: 40px;
   padding: 0 14px;
   border-radius: 999px;
-  box-shadow: inset 0 0 0 2px var(--line);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
   font-weight: 600;
   font-size: var(--step--1);
   white-space: nowrap;
@@ -347,14 +359,14 @@ textarea.input {
 }
 
 .chip:hover {
-  box-shadow: inset 0 0 0 2px var(--muted);
+  box-shadow: inset 0 0 0 1px var(--ink);
 }
 
 .chip[aria-pressed='true'],
 .chip[aria-checked='true'],
 .chip.is-on {
-  background: var(--ink);
-  color: var(--ground);
+  background: var(--chosen);
+  color: var(--on-chosen);
   box-shadow: none;
 }
 

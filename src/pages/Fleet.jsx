@@ -7,10 +7,12 @@ import { SlidersHorizontal } from 'lucide-react';
 import { useApi } from '../lib/api.js';
 import { usePrefs } from '../lib/prefs.jsx';
 import { quote } from '../lib/pricing.js';
-import { addDays, isDate, today } from '../lib/dates.js';
+import { isDate } from '../lib/dates.js';
 import { BODY_TYPES, FUEL_TYPES, GEARBOXES } from '../lib/vehicle.js';
 import Seo from '../components/Seo.jsx';
 import VehicleCard from '../components/VehicleCard.jsx';
+import Select from '../components/Select.jsx';
+import { DateRangeField } from '../components/DatePicker.jsx';
 import '../styles/fleet.css';
 
 gsap.registerPlugin(Flip);
@@ -127,16 +129,19 @@ export default function Fleet() {
             <p className="figure fleet__count" aria-live="polite">
               {t('fleet.count', { count: results.length })}
             </p>
-            <label className="fleet__sort">
-              <span className="label">{t('fleet.sort')}</span>
-              <select className="input" value={f.sort} onChange={(e) => set({ sort: e.target.value === 'featured' ? '' : e.target.value })}>
-                <option value="featured">{t('fleet.sortFeatured')}</option>
-                <option value="priceAsc">{t('fleet.sortPriceAsc')}</option>
-                <option value="priceDesc">{t('fleet.sortPriceDesc')}</option>
-                <option value="power">{t('fleet.sortPower')}</option>
-                <option value="newest">{t('fleet.sortNewest')}</option>
-              </select>
-            </label>
+            <Select
+              className="fleet__sort"
+              label={t('fleet.sort')}
+              value={f.sort}
+              onChange={(sort) => set({ sort: sort === 'featured' ? '' : sort })}
+              options={[
+                { value: 'featured', label: t('fleet.sortFeatured') },
+                { value: 'priceAsc', label: t('fleet.sortPriceAsc') },
+                { value: 'priceDesc', label: t('fleet.sortPriceDesc') },
+                { value: 'power', label: t('fleet.sortPower') },
+                { value: 'newest', label: t('fleet.sortNewest') },
+              ]}
+            />
           </div>
         )}
       </div>
@@ -167,10 +172,7 @@ export default function Fleet() {
 
               <fieldset>
                 <legend className="label">{t('fleet.dates')}</legend>
-                <div className="filters__dates">
-                  <input className="input" type="date" aria-label={t('home.bar.pickup')} min={today()} value={f.from} onChange={(e) => set({ from: e.target.value, to: f.to > e.target.value ? f.to : e.target.value && addDays(e.target.value, 2) })} />
-                  <input className="input" type="date" aria-label={t('home.bar.return')} min={f.from ? addDays(f.from, 1) : today()} value={f.to} onChange={(e) => set({ to: e.target.value })} />
-                </div>
+                <DateRangeField from={f.from} to={f.to} onChange={({ from, to }) => set({ from, to })} />
               </fieldset>
 
               {bounds.bodies.length > 1 && <Chips legend={t('fleet.body')} value={f.body} onChange={(body) => set({ body })} options={bounds.bodies.map((b) => [b, t(`enums.body.${b}`)])} />}

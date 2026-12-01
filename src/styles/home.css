@@ -23,17 +23,15 @@
   overflow-x: clip;
 }
 
-/* Cover: masthead, car in front of it, cover lines around, booking bar at the foot. */
+/* Cover: the masthead, the car in front of it, the issue and its price set straight on the page. */
 .cover {
   container-type: inline-size;
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: var(--gap);
-  padding-top: 6px;
+  gap: clamp(14px, 1.6vw, 22px);
+  padding-top: 10px;
 }
 
 .cover__stage {
-  grid-column: 1 / -1;
   position: relative;
   height: clamp(280px, 33.5cqi, 520px);
 }
@@ -79,83 +77,98 @@
   box-shadow: var(--shadow);
 }
 
-.cover__no,
+.cover__issue,
 .cover__price {
   position: absolute;
-  bottom: 0;
+  bottom: 4%;
   z-index: 3;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 4px;
+  display: grid;
+  gap: 6px;
 }
 
-.cover__no {
+.cover__issue {
   left: 0;
-  width: clamp(150px, 15cqi, 220px);
-  aspect-ratio: 1;
-  transition: background-color 0.3s;
-}
-
-.cover__no:hover {
-  background: var(--cell-raised);
-}
-
-.cover__no .figure,
-.cover__price .figure {
-  font-size: clamp(2.4rem, 5.4cqi, 4.9rem);
-}
-
-.cover__week {
-  margin-top: 6px;
-  font-size: var(--step--1);
-  font-weight: 600;
-}
-
-.cover__name {
-  font-weight: 600;
-  font-size: var(--step--1);
-  text-decoration: underline;
-  text-decoration-color: var(--blue);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.25em;
 }
 
 .cover__price {
   right: 0;
-  width: clamp(170px, 17.5cqi, 260px);
-  min-height: clamp(150px, 15cqi, 220px);
+  justify-items: end;
+  text-align: right;
+}
+
+.cover__issue .figure,
+.cover__price .figure {
+  font-size: clamp(2.2rem, 4.6cqi, 4.2rem);
+}
+
+.cover__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.25s;
+}
+
+.cover__name svg {
+  width: 16px;
+  height: 16px;
+  transition: translate 0.5s var(--ease);
+}
+
+.cover__issue:hover .cover__name {
+  color: var(--ink);
+}
+
+.cover__issue:hover .cover__name svg {
+  translate: 3px -3px;
+}
+
+.cover__week {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.cover__lede {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 20px clamp(24px, 5cqi, 80px);
+  padding-top: clamp(16px, 2cqi, 26px);
+  border-top: 1px solid var(--line);
+}
+
+.cover__lede h1 {
+  font-size: clamp(1.8rem, 3.5cqi, 3.2rem);
+  max-width: 24ch;
+  margin-bottom: 10px;
 }
 
 .cover__specs {
-  grid-column: span 5;
   display: flex;
-  align-items: flex-end;
-  gap: clamp(18px, 4cqi, 56px);
+  justify-content: flex-end;
+}
+
+.cover__specs > div {
+  display: grid;
+  gap: 4px;
+  padding-inline: clamp(14px, 2.4cqi, 34px);
+  border-left: 1px solid var(--line);
+}
+
+.cover__specs > div:last-child {
+  padding-right: 0;
 }
 
 .cover__specs .figure {
-  display: block;
-  font-size: clamp(1.9rem, 4.2cqi, 3.8rem);
+  font-size: clamp(1.6rem, 3cqi, 2.7rem);
   white-space: nowrap;
 }
 
-.cover__line {
-  grid-column: span 7;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 8px;
-}
-
-.cover__line h1 {
-  font-size: clamp(1.7rem, 3.3cqi, 3rem);
-  max-width: 30ch;
-}
-
 .cover__bar {
-  grid-column: 1 / -1;
-  padding: 12px;
+  padding: 8px;
+  border-radius: 26px;
+  box-shadow: var(--shadow-s);
 }
 
 @media (max-width: 760px) {
@@ -163,7 +176,7 @@
     height: auto;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: var(--gap);
+    gap: 18px var(--gap);
   }
 
   .cover__mast {
@@ -184,32 +197,22 @@
     max-height: none;
   }
 
-  .cover__no,
+  .cover__issue,
   .cover__price {
     position: static;
-    width: auto;
-    aspect-ratio: auto;
-    min-height: 132px;
   }
 
-  .cover__line,
-  .cover__specs,
-  .cover__bar {
-    grid-column: 1 / -1;
-  }
-
-  /* On a phone the offer and the search come before the detail figures. */
-  .cover__line {
-    order: -1;
-  }
-
-  .cover__stage {
-    order: -2;
+  .cover__lede {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .cover__specs {
-    order: 2;
-    justify-content: space-between;
+    justify-content: flex-start;
+  }
+
+  .cover__specs > div:first-child {
+    padding-left: 0;
+    border-left: 0;
   }
 }
 
@@ -265,10 +268,10 @@
 
 .strip__line {
   display: flex;
-  gap: 0.55em;
+  gap: 0.6em;
   width: max-content;
   padding-left: var(--gutter);
-  font-size: clamp(3rem, 9vw, 8rem);
+  font-size: clamp(2.6rem, 7.5vw, 6.5rem);
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--cell-raised);
@@ -278,7 +281,7 @@
   color: var(--blue);
 }
 
-/* Proof bento */
+/* Proof: the one true bento of the page. */
 .proof__h {
   font-size: var(--step-2);
 }
@@ -331,7 +334,7 @@
 
 .proof__total > div {
   display: grid;
-  gap: 2px;
+  gap: 4px;
 }
 
 .proof__total > div:nth-child(2) {
@@ -344,49 +347,32 @@
 
 .proof__sum {
   font-size: var(--step-4);
+  color: var(--yellow);
 }
 
 .proof__total .btn {
   grid-column: 1 / -1;
 }
 
-.proof__rate,
-.proof__sheet {
+.proof__sheet,
+.proof__extras {
   grid-column: span 5;
 }
 
-.proof__rate-value {
-  font-size: var(--step-3);
-  white-space: nowrap;
+.proof__photo {
+  grid-column: span 7;
+  padding: 0;
+  overflow: hidden;
+  min-height: 280px;
 }
 
-.proof__rate .seg {
-  justify-self: start;
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--on-blue) 55%, var(--blue));
-}
-
-.proof__rate .seg > * {
-  color: var(--on-blue);
-  padding-inline: 16px;
-}
-
-.proof__rate .seg > [aria-pressed='true'] {
-  background: var(--on-blue);
-  color: var(--blue);
-}
-
-.proof__rate :focus-visible {
-  outline-color: var(--on-blue);
-}
-
-.proof__extras,
-.proof__photo,
 .proof__visit {
-  grid-column: span 4;
+  grid-column: span 5;
+  align-content: center;
 }
 
-.proof__grid:not(:has(.proof__photo)) :is(.proof__extras, .proof__visit) {
-  grid-column: span 6;
+.proof__grid:not(:has(.proof__photo)) .proof__visit {
+  grid-column: 1 / -1;
 }
 
 .proof__extras ul {
@@ -407,12 +393,6 @@
   white-space: nowrap;
 }
 
-.proof__photo {
-  padding: 0;
-  overflow: hidden;
-  min-height: 260px;
-}
-
 .proof__photo img {
   width: 100%;
   height: 100%;
@@ -431,35 +411,33 @@
   }
 }
 
-/* Steps: bands, only the one being read is inked. */
+/* Steps: a plain list on the ground. The step being read lights up, the others wait. */
 .steps__list {
-  display: grid;
-  gap: var(--gap);
+  border-top: 1px solid var(--line);
 }
 
 .step {
   display: grid;
-  grid-template-columns: clamp(48px, 8vw, 120px) minmax(0, 1fr) minmax(0, 1.4fr);
-  align-items: center;
+  grid-template-columns: clamp(48px, 7vw, 110px) minmax(0, 1fr) minmax(0, 1.4fr);
+  align-items: baseline;
   gap: clamp(14px, 3vw, 40px);
-  padding-block: clamp(22px, 3vw, 40px);
-  transition:
-    background-color 0.6s var(--ease),
-    color 0.6s var(--ease);
+  padding-block: clamp(22px, 3vw, 38px);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  transition: color 0.6s var(--ease);
 }
 
 .step.is-current {
-  background: var(--blue);
-  color: var(--on-blue);
+  color: var(--ink);
 }
 
 .step__n {
-  font-size: var(--step-4);
-  color: var(--muted);
+  font-size: var(--step-2);
+  transition: color 0.6s var(--ease);
 }
 
 .step.is-current .step__n {
-  color: inherit;
+  color: var(--blue-soft);
 }
 
 .step__title {
@@ -469,7 +447,7 @@
 .step__body {
   max-width: 44ch;
   font-size: var(--step-1);
-  line-height: 1.35;
+  line-height: 1.4;
 }
 
 @media (max-width: 760px) {
@@ -482,20 +460,26 @@
   }
 }
 
-/* Closing plate */
+/* Closing field */
 .close__plate {
   container-type: inline-size;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: clamp(20px, 3vw, 40px);
-  padding: clamp(24px, 4vw, 56px) 12px 12px;
+  gap: clamp(22px, 3vw, 44px);
+  padding: clamp(28px, 5vw, 72px) clamp(10px, 1.4vw, 18px) clamp(10px, 1.4vw, 18px);
   overflow: clip;
 }
 
 .close__title {
-  padding-inline: clamp(8px, 2vw, 28px);
-  /* Fitted to the plate from the length of the sentence, so every language holds on one line. */
-  font-size: clamp(2.2rem, calc(205cqi / var(--chars, 15)), 15rem);
-  line-height: 0.85;
+  padding-inline: clamp(10px, 2.4vw, 40px);
+  /* Fitted to the field from the length of the sentence, so every language holds on one line. */
+  font-size: clamp(2rem, calc(150cqi / var(--chars, 15)), 9rem);
   white-space: nowrap;
+}
+
+.close__bar {
+  padding: 8px;
+  border-radius: 22px;
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.1);
 }

@@ -12,7 +12,7 @@ export default function NotFound() {
       <Seo title={t('seo.notFound.title')} noindex />
       <h1 className="coverline section__title">{t('notFound.title')}</h1>
       <p className="lede">{t('notFound.body')}</p>
-      <Link className="btn btn--yellow" to={to('/fleet')}>
+      <Link className="btn btn--yellow" to={to('/fleet')} viewTransition>
         {t('notFound.cta')}
         <ArrowRight />
       </Link>
