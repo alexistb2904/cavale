@@ -1,0 +1,144 @@
+.fleet {
+  padding-top: clamp(20px, 4vw, 56px);
+}
+
+.fleet__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px 32px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(20px, 3vw, 36px);
+}
+
+.fleet__title {
+  font-size: clamp(3.4rem, 10vw, 8.5rem);
+  line-height: 0.86;
+  color: var(--blue);
+}
+
+.fleet__tools {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.fleet__count {
+  font-size: var(--step-2);
+  padding-bottom: 10px;
+}
+
+.fleet__sort {
+  display: grid;
+  gap: 6px;
+}
+
+.fleet__sort .input {
+  min-width: 210px;
+  background: var(--cell);
+}
+
+.fleet__layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: start;
+}
+
+.fleet__aside {
+  position: sticky;
+  top: 82px;
+}
+
+.fleet__toggle {
+  display: none;
+  width: 100%;
+}
+
+.filters {
+  display: grid;
+  gap: 20px;
+  max-height: calc(100dvh - 96px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.filters fieldset {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.filters legend {
+  padding: 0;
+  margin-bottom: 10px;
+}
+
+.filters__dates {
+  display: grid;
+  gap: 8px;
+}
+
+.filters__range {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 4px 12px;
+}
+
+.filters__range .figure {
+  font-size: var(--step-1);
+}
+
+.filters__range input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 44px;
+  accent-color: var(--blue);
+  cursor: grab;
+}
+
+.fleet__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--gap);
+}
+
+.fleet__empty {
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  padding-block: clamp(32px, 6vw, 80px);
+}
+
+@media (max-width: 960px) {
+  .fleet__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fleet__aside {
+    position: static;
+  }
+
+  .fleet__toggle {
+    display: inline-flex;
+  }
+
+  .filters {
+    display: none;
+    max-height: none;
+    margin-top: var(--gap);
+  }
+
+  .filters.is-open {
+    display: grid;
+  }
+
+  .filters__dates {
+    grid-template-columns: 1fr 1fr;
+  }
+}

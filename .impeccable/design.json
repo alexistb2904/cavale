@@ -1,0 +1,662 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T15:35:00.442Z",
+  "title": "Design System: Cavale",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Matte Ink",
+        "canonical": "#0e0f12",
+        "tonalRamp": [
+          "oklch(15% 0.008 265)",
+          "oklch(22% 0.01 265)",
+          "oklch(32% 0.012 265)",
+          "oklch(45% 0.016 265)",
+          "oklch(60% 0.018 265)",
+          "oklch(73% 0.016 265)",
+          "oklch(86% 0.01 265)",
+          "oklch(96% 0.004 265)"
+        ]
+      },
+      "cell": {
+        "role": "neutral",
+        "displayName": "Cell",
+        "canonical": "#191b21",
+        "tonalRamp": [
+          "oklch(15% 0.008 265)",
+          "oklch(22% 0.01 265)",
+          "oklch(32% 0.012 265)",
+          "oklch(45% 0.016 265)",
+          "oklch(60% 0.018 265)",
+          "oklch(73% 0.016 265)",
+          "oklch(86% 0.01 265)",
+          "oklch(96% 0.004 265)"
+        ]
+      },
+      "cell-raised": {
+        "role": "neutral",
+        "displayName": "Raised Cell",
+        "canonical": "#23262e",
+        "tonalRamp": [
+          "oklch(15% 0.008 265)",
+          "oklch(22% 0.01 265)",
+          "oklch(32% 0.012 265)",
+          "oklch(45% 0.016 265)",
+          "oklch(60% 0.018 265)",
+          "oklch(73% 0.016 265)",
+          "oklch(86% 0.01 265)",
+          "oklch(96% 0.004 265)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Paper Ink",
+        "canonical": "#f4f5f7",
+        "tonalRamp": [
+          "oklch(15% 0.008 265)",
+          "oklch(22% 0.01 265)",
+          "oklch(32% 0.012 265)",
+          "oklch(45% 0.016 265)",
+          "oklch(60% 0.018 265)",
+          "oklch(73% 0.016 265)",
+          "oklch(86% 0.01 265)",
+          "oklch(96% 0.004 265)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "#a3a9b8",
+        "tonalRamp": [
+          "oklch(15% 0.008 265)",
+          "oklch(22% 0.01 265)",
+          "oklch(32% 0.012 265)",
+          "oklch(45% 0.016 265)",
+          "oklch(60% 0.018 265)",
+          "oklch(73% 0.016 265)",
+          "oklch(86% 0.01 265)",
+          "oklch(96% 0.004 265)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#2e313a",
+        "tonalRamp": [
+          "oklch(15% 0.008 265)",
+          "oklch(22% 0.01 265)",
+          "oklch(32% 0.012 265)",
+          "oklch(45% 0.016 265)",
+          "oklch(60% 0.018 265)",
+          "oklch(73% 0.016 265)",
+          "oklch(86% 0.01 265)",
+          "oklch(96% 0.004 265)"
+        ]
+      },
+      "blue": {
+        "role": "primary",
+        "displayName": "Bleu de France (night)",
+        "canonical": "#3360ff",
+        "tonalRamp": [
+          "oklch(15% 0.08 267)",
+          "oklch(27% 0.15 267)",
+          "oklch(38% 0.21 267)",
+          "oklch(49% 0.26 267)",
+          "oklch(58% 0.23 267)",
+          "oklch(70% 0.15 267)",
+          "oklch(83% 0.08 267)",
+          "oklch(95% 0.025 267)"
+        ]
+      },
+      "on-blue": {
+        "role": "neutral",
+        "displayName": "On Blue",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.008 265)",
+          "oklch(22% 0.01 265)",
+          "oklch(32% 0.012 265)",
+          "oklch(45% 0.016 265)",
+          "oklch(60% 0.018 265)",
+          "oklch(73% 0.016 265)",
+          "oklch(86% 0.01 265)",
+          "oklch(96% 0.004 265)"
+        ]
+      },
+      "yellow": {
+        "role": "secondary",
+        "displayName": "Headlamp Yellow",
+        "canonical": "#ffd100",
+        "tonalRamp": [
+          "oklch(15% 0.03 95)",
+          "oklch(28% 0.06 95)",
+          "oklch(42% 0.09 95)",
+          "oklch(56% 0.12 95)",
+          "oklch(70% 0.15 95)",
+          "oklch(87% 0.18 95)",
+          "oklch(92% 0.1 95)",
+          "oklch(96% 0.04 95)"
+        ]
+      },
+      "on-yellow": {
+        "role": "neutral",
+        "displayName": "Constant Ink",
+        "canonical": "#0e0f12",
+        "tonalRamp": [
+          "oklch(15% 0.008 265)",
+          "oklch(22% 0.01 265)",
+          "oklch(32% 0.012 265)",
+          "oklch(45% 0.016 265)",
+          "oklch(60% 0.018 265)",
+          "oklch(73% 0.016 265)",
+          "oklch(86% 0.01 265)",
+          "oklch(96% 0.004 265)"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Danger (night)",
+        "canonical": "#ff6b5e",
+        "tonalRamp": [
+          "oklch(15% 0.05 28)",
+          "oklch(27% 0.1 28)",
+          "oklch(40% 0.16 28)",
+          "oklch(52% 0.19 28)",
+          "oklch(62% 0.2 28)",
+          "oklch(71% 0.19 28)",
+          "oklch(84% 0.09 28)",
+          "oklch(95% 0.03 28)"
+        ]
+      },
+      "ok": {
+        "role": "tertiary",
+        "displayName": "Ok (night)",
+        "canonical": "#4fd08a",
+        "tonalRamp": [
+          "oklch(15% 0.03 155)",
+          "oklch(27% 0.07 155)",
+          "oklch(39% 0.1 155)",
+          "oklch(51% 0.13 155)",
+          "oklch(64% 0.15 155)",
+          "oklch(77% 0.16 155)",
+          "oklch(88% 0.08 155)",
+          "oklch(96% 0.03 155)"
+        ]
+      },
+      "ground-day": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#f4f5f7",
+        "tonalRamp": [
+          "oklch(15% 0.008 265)",
+          "oklch(22% 0.01 265)",
+          "oklch(32% 0.012 265)",
+          "oklch(45% 0.016 265)",
+          "oklch(60% 0.018 265)",
+          "oklch(73% 0.016 265)",
+          "oklch(86% 0.01 265)",
+          "oklch(96% 0.004 265)"
+        ]
+      },
+      "cell-day": {
+        "role": "neutral",
+        "displayName": "White Cell",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.008 265)",
+          "oklch(22% 0.01 265)",
+          "oklch(32% 0.012 265)",
+          "oklch(45% 0.016 265)",
+          "oklch(60% 0.018 265)",
+          "oklch(73% 0.016 265)",
+          "oklch(86% 0.01 265)",
+          "oklch(96% 0.004 265)"
+        ]
+      },
+      "cell-raised-day": {
+        "role": "neutral",
+        "displayName": "Raised Cell (day)",
+        "canonical": "#e9ebf0",
+        "tonalRamp": [
+          "oklch(15% 0.008 265)",
+          "oklch(22% 0.01 265)",
+          "oklch(32% 0.012 265)",
+          "oklch(45% 0.016 265)",
+          "oklch(60% 0.018 265)",
+          "oklch(73% 0.016 265)",
+          "oklch(86% 0.01 265)",
+          "oklch(96% 0.004 265)"
+        ]
+      },
+      "ink-day": {
+        "role": "neutral",
+        "displayName": "Ink (day)",
+        "canonical": "#0e0f12",
+        "tonalRamp": [
+          "oklch(15% 0.008 265)",
+          "oklch(22% 0.01 265)",
+          "oklch(32% 0.012 265)",
+          "oklch(45% 0.016 265)",
+          "oklch(60% 0.018 265)",
+          "oklch(73% 0.016 265)",
+          "oklch(86% 0.01 265)",
+          "oklch(96% 0.004 265)"
+        ]
+      },
+      "muted-day": {
+        "role": "neutral",
+        "displayName": "Muted (day)",
+        "canonical": "#555b6b",
+        "tonalRamp": [
+          "oklch(15% 0.008 265)",
+          "oklch(22% 0.01 265)",
+          "oklch(32% 0.012 265)",
+          "oklch(45% 0.016 265)",
+          "oklch(60% 0.018 265)",
+          "oklch(73% 0.016 265)",
+          "oklch(86% 0.01 265)",
+          "oklch(96% 0.004 265)"
+        ]
+      },
+      "line-day": {
+        "role": "neutral",
+        "displayName": "Line (day)",
+        "canonical": "#d5d8df",
+        "tonalRamp": [
+          "oklch(15% 0.008 265)",
+          "oklch(22% 0.01 265)",
+          "oklch(32% 0.012 265)",
+          "oklch(45% 0.016 265)",
+          "oklch(60% 0.018 265)",
+          "oklch(73% 0.016 265)",
+          "oklch(86% 0.01 265)",
+          "oklch(96% 0.004 265)"
+        ]
+      },
+      "blue-day": {
+        "role": "primary",
+        "displayName": "Bleu de France (day)",
+        "canonical": "#1f4bff",
+        "tonalRamp": [
+          "oklch(15% 0.08 267)",
+          "oklch(27% 0.15 267)",
+          "oklch(38% 0.21 267)",
+          "oklch(49% 0.26 267)",
+          "oklch(58% 0.23 267)",
+          "oklch(70% 0.15 267)",
+          "oklch(83% 0.08 267)",
+          "oklch(95% 0.025 267)"
+        ]
+      },
+      "danger-day": {
+        "role": "tertiary",
+        "displayName": "Danger (day)",
+        "canonical": "#c4281c",
+        "tonalRamp": [
+          "oklch(15% 0.05 28)",
+          "oklch(27% 0.1 28)",
+          "oklch(40% 0.16 28)",
+          "oklch(52% 0.19 28)",
+          "oklch(62% 0.2 28)",
+          "oklch(71% 0.19 28)",
+          "oklch(84% 0.09 28)",
+          "oklch(95% 0.03 28)"
+        ]
+      },
+      "ok-day": {
+        "role": "tertiary",
+        "displayName": "Ok (day)",
+        "canonical": "#0f7a43",
+        "tonalRamp": [
+          "oklch(15% 0.03 155)",
+          "oklch(27% 0.07 155)",
+          "oklch(39% 0.1 155)",
+          "oklch(51% 0.13 155)",
+          "oklch(64% 0.15 155)",
+          "oklch(77% 0.16 155)",
+          "oklch(88% 0.08 155)",
+          "oklch(96% 0.03 155)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "masthead": {
+        "displayName": "Masthead",
+        "purpose": "CAVALE on the home and footer, the make on a vehicle page. Sized in cqi from the length of the word."
+      },
+      "coverline": {
+        "displayName": "Cover line",
+        "purpose": "Section and page titles, condensed and bold."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Vehicle names on cards and cell headings."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Prices, totals, key specs and issue numbers, tabular."
+      },
+      "printed": {
+        "displayName": "Printed",
+        "purpose": "Form outcomes, errors and empty states set in place."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "One sentence under a cover line, max 46ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text, max 68ch for prose."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Buttons and booking bar values."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Captions a figure or names a field. Uppercase, tracked, muted."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow",
+        "value": "0 24px 48px -24px rgb(0 0 0 / 0.7)",
+        "purpose": "Night issue ambient shadow: gallery stage, fallback cover photo, sticky mobile price plate, admin save bar and dialog."
+      },
+      {
+        "name": "shadow-day",
+        "value": "0 24px 48px -28px rgb(14 15 18 / 0.28)",
+        "purpose": "Day issue value of the same token."
+      },
+      {
+        "name": "ground-contact-home",
+        "value": "drop-shadow(0 36px 28px rgb(0 0 0 / 0.5))",
+        "purpose": "Under the cut-out car on the home cover."
+      },
+      {
+        "name": "ground-contact-vehicle",
+        "value": "drop-shadow(0 26px 20px rgb(0 0 0 / 0.4))",
+        "purpose": "Under the cut-out car on a vehicle page."
+      },
+      {
+        "name": "inset-line",
+        "value": "inset 0 0 0 2px var(--line)",
+        "purpose": "Outline of chips, line buttons, icon buttons and segmented controls. Not a shadow in role."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "CSS easing token (--ease). Hover lift, nav underline, card arrow, menu wipe, step bands."
+      },
+      {
+        "name": "gsap-entrance",
+        "value": "expo.out, 0.7s to 1.5s, stagger 0.05s to 0.08s",
+        "purpose": "Every GSAP entrance: masthead rise, car arrival, cells, cards, proof grid, credits roll."
+      },
+      {
+        "name": "flood",
+        "value": "expo.inOut, 1.1s, yPercent -100",
+        "purpose": "The blue flood lifting on the first visit of the home."
+      },
+      {
+        "name": "scrub",
+        "value": "ease none, scrub true (makes strip 0.6)",
+        "purpose": "Scroll-linked parting of car (-14%) and masthead (+24%), makes strip drift, closing title slide."
+      },
+      {
+        "name": "state",
+        "value": "0.2s",
+        "purpose": "Colour, border and outline changes on public controls."
+      },
+      {
+        "name": "state-admin",
+        "value": "0.15s",
+        "purpose": "The same in the admin, with no transform."
+      },
+      {
+        "name": "roll",
+        "value": "expo.out, 0.7s",
+        "purpose": "A number rolling to its new value (Roll component)."
+      },
+      {
+        "name": "flip",
+        "value": "expo.out, 0.7s, entering cards 0.5s from scale 0.94",
+        "purpose": "Fleet cards moving when filters change."
+      },
+      {
+        "name": "view-transition",
+        "value": "0.35s",
+        "purpose": "Cross page fade. The shared cover photo morphs by view-transition-name."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "GSAP timelines are not created, the flood is hidden, numbers swap at once, CSS durations collapse."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "560px"
+      },
+      {
+        "name": "cover-stack",
+        "value": "760px"
+      },
+      {
+        "name": "menu",
+        "value": "860px"
+      },
+      {
+        "name": "one-column",
+        "value": "960px"
+      },
+      {
+        "name": "latest-grid",
+        "value": "1100px"
+      },
+      {
+        "name": "wrap-max",
+        "value": "1480px"
+      },
+      {
+        "name": "admin-phone",
+        "value": "640px"
+      },
+      {
+        "name": "admin-rail",
+        "value": "899px"
+      },
+      {
+        "name": "admin-wide",
+        "value": "1180px"
+      },
+      {
+        "name": "admin-table-stack (container)",
+        "value": "720px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Price plate with ink button",
+      "kind": "custom",
+      "refersTo": "plate",
+      "description": "The one yellow plate of a screen: the total and the primary action.",
+      "html": "<div class=\"ds-plate\"><div><span class=\"ds-plate-label\">Total</span><span class=\"ds-plate-sum\">2 980 €</span></div><button class=\"ds-btn-ink\">Continuer</button></div>",
+      "css": ".ds-plate { font-family: var(--font); display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; padding: 16px 16px 16px 20px; border-radius: var(--radius); background: var(--yellow); color: var(--on-yellow); } .ds-plate > div { display: grid; } .ds-plate-label { font-stretch: 75%; font-weight: 600; font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--on-yellow) 72%, var(--yellow)); } .ds-plate-sum { font-stretch: 62%; font-weight: 800; font-size: var(--step-3); line-height: 0.95; font-variant-numeric: tabular-nums; } .ds-btn-ink { font-family: var(--font); min-height: 52px; padding: 0 1.5em; border: 0; border-radius: 14px; background: var(--on-yellow); color: #f4f5f7; font-stretch: 75%; font-weight: 800; font-size: var(--step-1); cursor: pointer; transition: transform 0.5s var(--ease); } .ds-btn-ink:hover { transform: translateY(-2px); } .ds-btn-ink:active { transform: scale(0.98); } .ds-btn-ink:focus-visible { outline: 3px solid var(--on-yellow); outline-offset: 3px; }"
+    },
+    {
+      "name": "Yellow button",
+      "kind": "button",
+      "refersTo": "button-yellow",
+      "description": "Primary action on a screen that has no plate.",
+      "html": "<button class=\"ds-btn-yellow\">Envoyer</button>",
+      "css": ".ds-btn-yellow { font-family: var(--font); min-height: 52px; padding: 0 1.5em; border: 0; border-radius: 14px; background: var(--yellow); color: var(--on-yellow); font-stretch: 75%; font-weight: 800; font-size: var(--step-1); cursor: pointer; transition: transform 0.5s var(--ease); } .ds-btn-yellow:hover { transform: translateY(-2px); } .ds-btn-yellow:active { transform: scale(0.98); } .ds-btn-yellow:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }"
+    },
+    {
+      "name": "Blue button",
+      "kind": "button",
+      "refersTo": "button-blue",
+      "description": "The next step inside a flow.",
+      "html": "<button class=\"ds-btn-blue\">Vos coordonnées</button>",
+      "css": ".ds-btn-blue { font-family: var(--font); min-height: 52px; padding: 0 1.5em; border: 0; border-radius: 14px; background: var(--blue); color: var(--on-blue); font-stretch: 75%; font-weight: 800; font-size: var(--step-1); cursor: pointer; transition: transform 0.5s var(--ease); } .ds-btn-blue:hover { transform: translateY(-2px); } .ds-btn-blue:active { transform: scale(0.98); } .ds-btn-blue:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }"
+    },
+    {
+      "name": "Line button",
+      "kind": "button",
+      "refersTo": "button-line",
+      "description": "Secondary action, 2px inset line that inks on hover.",
+      "html": "<button class=\"ds-btn-line\">Toute la flotte</button>",
+      "css": ".ds-btn-line { font-family: var(--font); min-height: 52px; padding: 0 1.5em; border: 0; border-radius: 14px; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); font-stretch: 75%; font-weight: 800; font-size: var(--step-1); cursor: pointer; transition: transform 0.5s var(--ease), box-shadow 0.2s; } .ds-btn-line:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 2px var(--ink); } .ds-btn-line:active { transform: scale(0.98); } .ds-btn-line:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Label in the label voice above a 52px input with a 2px line.",
+      "html": "<label class=\"ds-field\"><span>Nom</span><input class=\"ds-input\" placeholder=\"Camille Martin\"></label>",
+      "css": ".ds-field { font-family: var(--font); display: grid; gap: 6px; } .ds-field > span { font-stretch: 75%; font-weight: 600; font-size: var(--step--1); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); } .ds-input { font: inherit; width: 100%; min-height: 52px; padding: 12px 16px; border-radius: var(--radius-s); border: 2px solid var(--line); background: var(--ground); color: var(--ink); caret-color: var(--blue); transition: border-color 0.2s; } .ds-input::placeholder { color: var(--muted); } .ds-input:hover { border-color: var(--muted); } .ds-input:focus-visible { outline: none; border-color: var(--focus); }"
+    },
+    {
+      "name": "Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Filter and time slot chips. Selected fills with ink.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Coupé</button><button class=\"ds-chip\">SUV</button><button class=\"ds-chip\">Cabriolet</button></div>",
+      "css": ".ds-chips { font-family: var(--font); display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { font: inherit; min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--line); font-weight: 600; font-size: var(--step--1); cursor: pointer; transition: background-color 0.2s, color 0.2s, box-shadow 0.2s; } .ds-chip:hover { box-shadow: inset 0 0 0 2px var(--muted); } .ds-chip[aria-pressed='true'] { background: var(--ink); color: var(--ground); box-shadow: none; } .ds-chip:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }"
+    },
+    {
+      "name": "Segmented control",
+      "kind": "nav",
+      "refersTo": "segmented-on",
+      "description": "Language, currency and booking mode switch.",
+      "html": "<div class=\"ds-seg\"><button aria-pressed=\"true\">FR</button><button>EN</button></div>",
+      "css": ".ds-seg { font-family: var(--font); display: inline-flex; padding: 3px; border-radius: 999px; box-shadow: inset 0 0 0 2px var(--line); } .ds-seg button { font: inherit; min-width: 36px; min-height: 34px; padding: 0 10px; border: 0; border-radius: 999px; background: none; color: var(--muted); font-stretch: 75%; font-weight: 700; font-size: var(--step--1); cursor: pointer; transition: background-color 0.2s, color 0.2s; } .ds-seg button:hover { color: var(--ink); } .ds-seg button[aria-pressed='true'] { background: var(--ink); color: var(--ground); } .ds-seg button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }"
+    },
+    {
+      "name": "Vehicle card",
+      "kind": "card",
+      "refersTo": "vehicle-card",
+      "description": "One car, one cover: photo with issue tag, name, facts, price per day.",
+      "html": "<a class=\"ds-vcard\" href=\"#\"><span class=\"ds-vcard-media\"><span class=\"ds-vcard-no\">N°07</span><span class=\"ds-vcard-go\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></span></span><span class=\"ds-vcard-body\"><span class=\"ds-vcard-name\">Lamborghini Huracán STO</span><span class=\"ds-vcard-facts\">2 places · Automatique · Essence</span><span class=\"ds-vcard-price\"><b>1 490 €</b>par jour</span></span></a>",
+      "css": ".ds-vcard { font-family: var(--font); display: flex; flex-direction: column; gap: 14px; max-width: 360px; padding: 10px 10px 18px; border-radius: var(--radius); background: var(--cell); color: var(--ink); text-decoration: none; transition: background-color 0.3s; } .ds-vcard:hover { background: var(--cell-raised); } .ds-vcard-media { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 3; border-radius: 14px; background: var(--ground); } .ds-vcard-no { position: absolute; top: 10px; left: 10px; padding: 7px 10px 5px; border-radius: 8px; background: var(--cell); font-stretch: 62%; font-weight: 800; font-size: var(--step-1); line-height: 0.95; } .ds-vcard-go { position: absolute; right: 10px; bottom: 10px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 999px; background: var(--yellow); color: var(--on-yellow); translate: 0 64px; transition: translate 0.6s var(--ease); } .ds-vcard:hover .ds-vcard-go, .ds-vcard:focus-visible .ds-vcard-go { translate: 0 0; } .ds-vcard-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px 12px; padding-inline: 8px; } .ds-vcard-name { grid-column: 1 / -1; font-stretch: 62%; font-weight: 800; font-size: var(--step-2); line-height: 0.98; } .ds-vcard-facts { color: var(--muted); font-size: var(--step--1); } .ds-vcard-price { display: grid; justify-items: end; font-size: var(--step--1); color: var(--muted); } .ds-vcard-price b { font-stretch: 62%; font-weight: 800; font-size: var(--step-2); line-height: 0.95; color: var(--ink); } .ds-vcard:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }"
+    },
+    {
+      "name": "Billing block",
+      "kind": "custom",
+      "refersTo": "figure",
+      "description": "The spec sheet set like film credits.",
+      "html": "<dl class=\"ds-billing\"><div><dt>Puissance</dt><dd>640 ch</dd></div><div><dt>0 à 100 km/h</dt><dd>3,0 s</dd></div><div><dt>Vitesse max</dt><dd>310 km/h</dd></div><div><dt>Moteur</dt><dd>V10 5.2</dd></div><div><dt>Transmission</dt><dd>Propulsion</dd></div><div><dt>Poids</dt><dd>1 339 kg</dd></div></dl>",
+      "css": ".ds-billing { font-family: var(--font); display: flex; flex-wrap: wrap; justify-content: center; gap: 0.55em 1.7em; margin: 0; font-stretch: 62%; font-size: 1.6rem; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink); } .ds-billing div { display: inline-flex; align-items: baseline; gap: 0.5em; } .ds-billing dt { font-size: 0.6em; font-weight: 500; letter-spacing: 0.16em; color: var(--muted); } .ds-billing dd { margin: 0; font-weight: 800; }"
+    },
+    {
+      "name": "Masthead with issue cell",
+      "kind": "custom",
+      "refersTo": "masthead",
+      "description": "The make fitted to its container in cqi, with the issue number cell over its foot.",
+      "html": "<div class=\"ds-cover\" style=\"--chars: 5\"><p class=\"ds-mast\">Lotus</p><div class=\"ds-issue\"><span class=\"ds-issue-no\">N°08</span><span class=\"ds-issue-label\">par jour dès 340 €</span></div></div>",
+      "css": ".ds-cover { font-family: var(--font); container-type: inline-size; } .ds-mast { margin: 0; font-size: min(18.3cqi, calc(106cqi / var(--chars, 7))); font-stretch: 125%; font-weight: 900; letter-spacing: -0.04em; line-height: 0.8; text-transform: uppercase; white-space: nowrap; color: var(--blue); } .ds-issue { position: relative; display: inline-grid; gap: 6px; margin-top: -3cqi; padding: clamp(18px, 2vw, 28px); border-radius: var(--radius); background: var(--cell); color: var(--ink); } .ds-issue-no { font-stretch: 62%; font-weight: 800; font-size: var(--step-3); line-height: 0.95; } .ds-issue-label { font-stretch: 75%; font-weight: 600; font-size: var(--step--1); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Le Numéro",
+    "overview": "Cavale is laid out like a car magazine. Every vehicle is the cover of an issue: its make is the masthead, set in expanded black capitals across the full width, and the car passes in front of the letters. Around it, bento cells carry the cover lines: the issue number (N°07), the price per day, three key figures and one condensed sentence. A yellow plate at the foot of the cover holds the booking bar. The vehicle page closes on its spec sheet, set centred like the billing block of a film poster.\n\nThe site ships two issues from one set of tokens. The night issue is the default: matte ink ground with slightly lighter cells. The day issue is cool paper with white cells. Both follow the system preference and can be forced with `data-theme`. Surfaces are solid colour in both. The build ships no gradient, no blur and no glass.\n\nMotion is exponential ease-out throughout (`cubic-bezier(0.16, 1, 0.3, 1)` in CSS, `expo.out` in GSAP). On the first visit the home opens flooded in blue, the flood lifts, the masthead letters rise, the car drives in from the right, the cells land in stagger and the yellow bar wipes in from the left. On scroll the car and the masthead part at different speeds. State changes cut in 0.2s. Prices and totals roll to their new value in 0.7s. Every animation is skipped under `prefers-reduced-motion`.\n\nThe admin is an Operate surface. It uses the same tokens and type voices on a fixed rem scale, denser and quieter: no hover lift, no entrance animation, 44px controls.",
+    "keyCharacteristics": [
+      "The make as masthead, the car in front of it.",
+      "One yellow plate per screen, for the price and the primary action.",
+      "Blue for mastheads, page titles and large fields.",
+      "One family, Archivo variable, voiced by width.",
+      "Bento cells at 22px radius on a 12 column grid with a 14px gap.",
+      "Issue numbers (N°07) as ornament on every vehicle.",
+      "Form outcomes printed in place as set text."
+    ],
+    "rules": [
+      {
+        "name": "The One Plate Rule",
+        "body": "One yellow plate per screen, reserved for the price and the primary action. On a plate everything is constant ink: text, dividers, the ink button, the focus ring. A screen with no plate in view may carry a single yellow button as its primary action instead (contact submit, visit request, empty fleet reset). When a plate is present, the next action down is blue or a line button.",
+        "section": "colors"
+      },
+      {
+        "name": "The Blue Is Display Rule",
+        "body": "Blue text is always display size: mastheads, page titles, the issue number, the open menu's current page. Running text is never blue. At reading sizes blue appears only as a 2px rule, as a small icon tint or as a field behind white text.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ring Flips Rule",
+        "body": "The focus ring is 3px, offset 3px. It is yellow in the night issue and blue in the day issue. On a yellow plate it turns to constant ink, on a blue field it turns white.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Archivo variable only, voiced by width: 125% for the masthead and the logo word, 100% for reading, condensed for everything loud or small (62% for cover lines, figures and the billing block, 75% for labels, buttons and controls). No second family, no italic.",
+        "section": "typography"
+      },
+      {
+        "name": "The Fitted Masthead Rule",
+        "body": "The masthead is sized in container inline units from the length of the word, never in fixed pixels. The home word is 18.3cqi. A make is `min(18.3cqi, 106cqi / characters)`, so LOTUS and LAMBORGHINI both hold on one line. The closing sentence of the home is fitted the same way in the condensed voice (`205cqi / characters`), so every language holds on one line.",
+        "section": "typography"
+      },
+      {
+        "name": "The Caption Rule",
+        "body": "A label captions a value or names a field. Section titles stand alone with no small line above them.",
+        "section": "typography"
+      },
+      {
+        "name": "The Cover Rule",
+        "body": "A vehicle with a transparent cut-out opens with the car in front of the make: the roof bites 42% of the masthead height into the letters. Without a cut-out, the photo gallery covers only the foot of the letters (22%) and the make stays readable. The home picks the first vehicle that has a cut-out for its cover.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Cell Rule",
+        "body": "Cells, cards, plates and buttons never cast a shadow. Outlines are drawn inside the shape (`inset 0 0 0 2px`), so nothing changes size on hover.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Printed In Place Rule",
+        "body": "The outcome of a form is set as text where the form was: a condensed line, a sentence, a way back. Errors, empty lists and failed loads are printed the same way. There are no toasts, no banners and no modals for feedback.",
+        "section": "components"
+      },
+      {
+        "name": "The Current Band Rule",
+        "body": "In a sequence, only the step being read is inked. On the home the current step band floods blue as it crosses 60% of the screen. In the booking panel the current band takes the ink line and the others recede to muted.",
+        "section": "components"
+      },
+      {
+        "name": "The Issue Number Rule",
+        "body": "Every vehicle carries its number as N° and two digits, set in the figure voice: a tag on the card photo, a cell on the home cover, blue beside the name on its page. It is ornament and identity, never a rank.",
+        "section": "components"
+      },
+      {
+        "name": "The Billing Block Rule",
+        "body": "Full specifications are never a table on the public site. They are set as a billing block, with the source of the data printed under it.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "**Do** put the price and the primary action on the yellow plate, with an ink button.",
+      "**Do** keep one plate in view at a time. Hide a secondary plate when the main one enters the screen, as the mobile price bar does.",
+      "**Do** size a masthead in cqi from the number of characters, on one line.",
+      "**Do** let a cut-out car overlap the masthead and give it a ground contact shadow.",
+      "**Do** set every number in the figure voice with tabular numerals, and roll it when it changes.",
+      "**Do** caption figures with a small tracked label in muted.",
+      "**Do** draw outlines as 2px inset lines and answer hover with a tone change or the 2px lift.",
+      "**Do** use `expo.out` or `--ease` for entrances and 0.2s for colour changes, and skip all of it under reduced motion.",
+      "**Do** check both issues. A new colour needs a night and a day value.",
+      "**Do** write visible text and code comments without semicolons and without em dashes."
+    ],
+    "donts": [
+      "**Don't** put two yellow plates in the same screen, or a yellow button next to a plate.",
+      "**Don't** set running text in blue, or use yellow as a text colour.",
+      "**Don't** add a second typeface or an italic.",
+      "**Don't** add a shadow or a border to a cell.",
+      "**Don't** report a form outcome in a toast, a banner or a modal.",
+      "**Don't** set public specifications as a table.",
+      "**Don't** let a photo without a cut-out cover more than the foot of the masthead.",
+      "**Don't** invent figures, ratings or testimonials to fill a cell. Cells carry real specs and live prices."
+    ]
+  }
+}

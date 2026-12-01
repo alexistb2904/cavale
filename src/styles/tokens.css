@@ -1,0 +1,64 @@
+/* Night issue (default). The day issue overrides the same tokens below. */
+:root {
+  color-scheme: dark;
+  --ground: #0e0f12;
+  --cell: #191b21;
+  --cell-raised: #23262e;
+  --ink: #f4f5f7;
+  --muted: #a3a9b8;
+  --line: #2e313a;
+  --blue: #3360ff;
+  --on-blue: #ffffff;
+  --yellow: #ffd100;
+  --on-yellow: #0e0f12;
+  --danger: #ff6b5e;
+  --ok: #4fd08a;
+  --focus: #ffd100;
+  --shadow: 0 24px 48px -24px rgb(0 0 0 / 0.7);
+
+  --font: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --radius: 22px;
+  --radius-s: 12px;
+  --gap: 14px;
+  --gutter: clamp(16px, 2.8vw, 40px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --step--1: clamp(0.78rem, 0.76rem + 0.1vw, 0.84rem);
+  --step-0: clamp(0.97rem, 0.94rem + 0.14vw, 1.06rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+  --step-2: clamp(1.6rem, 1.3rem + 1.4vw, 2.5rem);
+  --step-3: clamp(2.2rem, 1.5rem + 3.2vw, 4.25rem);
+  --step-4: clamp(2.9rem, 1.6rem + 6vw, 6rem);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    color-scheme: light;
+    --ground: #f4f5f7;
+    --cell: #ffffff;
+    --cell-raised: #e9ebf0;
+    --ink: #0e0f12;
+    --muted: #555b6b;
+    --line: #d5d8df;
+    --blue: #1f4bff;
+    --danger: #c4281c;
+    --ok: #0f7a43;
+    --focus: #1f4bff;
+    --shadow: 0 24px 48px -28px rgb(14 15 18 / 0.28);
+  }
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --ground: #f4f5f7;
+  --cell: #ffffff;
+  --cell-raised: #e9ebf0;
+  --ink: #0e0f12;
+  --muted: #555b6b;
+  --line: #d5d8df;
+  --blue: #1f4bff;
+  --danger: #c4281c;
+  --ok: #0f7a43;
+  --focus: #1f4bff;
+  --shadow: 0 24px 48px -28px rgb(14 15 18 / 0.28);
+}

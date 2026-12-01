@@ -1,0 +1,1494 @@
+/* Admin: an Operate surface. Same tokens and type voices as the site, on a fixed rem scale, denser and quieter. */
+
+.adm {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  min-height: 100dvh;
+}
+
+.adm fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+/* Shell */
+.adm-shell {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.adm-skip {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 30;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--yellow);
+  color: var(--on-yellow);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.adm-skip:focus-visible {
+  transform: none;
+}
+
+.adm-rail {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 20px 12px 16px;
+  background: var(--cell);
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+}
+
+.adm-rail__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: 8px;
+}
+
+.adm-rail__top a {
+  display: inline-flex;
+  border-radius: 10px;
+}
+
+.adm .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.adm .logo__word {
+  font-stretch: 125%;
+  font-weight: 900;
+  font-size: 1.125rem;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.adm-rail .adm-rail__menu {
+  display: none;
+}
+
+.adm-rail__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.adm-rail__body ul,
+.adm-rail__foot {
+  display: grid;
+  gap: 2px;
+}
+
+.adm-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  color: var(--muted);
+  font-weight: 600;
+  text-align: left;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.adm-nav svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+
+.adm-nav:hover {
+  color: var(--ink);
+  background: var(--cell-raised);
+}
+
+.adm-nav[aria-current='page'] {
+  color: var(--ink);
+  background: var(--cell-raised);
+}
+
+.adm-nav[aria-current='page'] svg {
+  color: var(--blue);
+}
+
+.adm-rail__prefs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0 8px 12px;
+}
+
+.adm-rail__who {
+  padding: 8px 12px 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.adm-main {
+  width: 100%;
+  max-width: 1320px;
+  padding: 28px clamp(16px, 3vw, 40px) 72px;
+}
+
+.adm-main:focus {
+  outline: none;
+}
+
+@media (max-width: 899px) {
+  .adm-shell {
+    display: block;
+  }
+
+  .adm-rail {
+    z-index: 20;
+    height: auto;
+    max-height: 100dvh;
+    gap: 0;
+    padding: 8px 8px 8px 8px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .adm-rail .adm-rail__menu {
+    display: inline-grid;
+  }
+
+  .adm-rail__body {
+    padding-top: 8px;
+  }
+
+  .adm-rail__body[data-open='false'] {
+    display: none;
+  }
+
+  .adm-main {
+    padding-top: 20px;
+  }
+}
+
+/* Type */
+.adm-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-bottom: 20px;
+}
+
+.adm-head h1,
+.adm-login h1 {
+  font-size: 2rem;
+}
+
+.adm-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.adm-h2 {
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.adm .cell > * + *,
+.adm-dialog__body > * + * {
+  margin-top: 12px;
+}
+
+.adm .cell > :empty {
+  margin-top: 0;
+}
+
+.adm-inline-icon {
+  display: inline;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.12em;
+  margin-right: 4px;
+}
+
+/* Controls, tightened for dense screens. 44px keeps every target comfortable under a thumb. */
+.adm .btn {
+  min-height: 44px;
+  padding: 0 1.1em;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition:
+    background-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.adm .btn:hover,
+.adm .btn:active {
+  transform: none;
+}
+
+.adm .btn--yellow:hover {
+  background: color-mix(in srgb, var(--yellow) 86%, var(--on-yellow));
+}
+
+.adm .btn--blue:hover {
+  background: color-mix(in srgb, var(--blue) 86%, var(--on-yellow));
+}
+
+.adm .btn--ink:hover {
+  background: color-mix(in srgb, var(--on-yellow) 82%, var(--yellow));
+}
+
+.adm-btn-danger {
+  background: var(--danger);
+  color: var(--ground);
+}
+
+.adm-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  color: var(--muted);
+  vertical-align: middle;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.adm-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.adm-icon:hover {
+  color: var(--ink);
+  background: var(--cell-raised);
+}
+
+.adm-icon--danger:hover {
+  color: var(--danger);
+}
+
+.adm-icon[disabled] {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.adm .input {
+  min-height: 44px;
+  padding: 8px 12px;
+}
+
+.adm textarea.input {
+  min-height: 120px;
+}
+
+.adm .field > label {
+  font-stretch: 75%;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.adm .field > span:not(.field-error):not(.adm-hex) {
+  font-size: 0.8125rem;
+}
+
+.adm .field-error,
+.adm-ok,
+.adm-savebar__note {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.adm-ok {
+  color: var(--ok);
+}
+
+.adm .chip {
+  min-height: 44px;
+}
+
+.adm-seg {
+  display: inline-flex;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--ground);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.adm-seg button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  font-weight: 700;
+  color: var(--muted);
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.adm-seg button:hover {
+  color: var(--ink);
+}
+
+.adm-seg button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.adm-seg button:focus-visible,
+.adm-tabs a:focus-visible,
+.adm-picks button:focus-visible,
+.adm-rowbtn:focus-visible,
+.adm-latest a:focus-visible {
+  outline-offset: -3px;
+}
+
+/* Status, in place */
+.adm-note {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.adm-callout {
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px;
+  margin-bottom: var(--gap);
+  border-radius: var(--radius-s);
+  background: var(--cell-raised);
+  max-width: 90ch;
+}
+
+.adm-callout svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  color: var(--blue);
+}
+
+.adm-confirm {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  font-weight: 600;
+  white-space: normal;
+}
+
+.adm-confirm .field-error {
+  flex-basis: 100%;
+}
+
+.adm-dot {
+  display: inline-block;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.adm-dot--new {
+  background: var(--yellow);
+  box-shadow: 0 0 0 1px var(--on-yellow);
+}
+
+.adm-dot--confirmed {
+  background: var(--blue);
+}
+
+.adm-dot--done,
+.adm-dot--published,
+.adm-dot--sent {
+  background: var(--ok);
+}
+
+.adm-dot--failed {
+  background: var(--danger);
+}
+
+.adm-dot--draft,
+.adm-dot--skipped {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--muted);
+}
+
+.adm-state,
+.adm-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.adm-bad {
+  color: var(--danger);
+}
+
+.adm-skel {
+  display: grid;
+  gap: 10px;
+}
+
+.adm-skel span {
+  height: 44px;
+  border-radius: var(--radius-s);
+  background: var(--cell);
+  animation: adm-pulse 0.9s ease-in-out infinite alternate;
+}
+
+.adm-dialog .adm-skel span {
+  background: var(--cell-raised);
+}
+
+@keyframes adm-pulse {
+  to {
+    opacity: 0.45;
+  }
+}
+
+.adm-empty {
+  display: grid;
+  justify-items: start;
+  padding: clamp(24px, 4vw, 44px);
+}
+
+.adm-empty .btn {
+  margin-top: 20px;
+}
+
+.adm-stack {
+  display: grid;
+  gap: var(--gap);
+  max-width: 760px;
+}
+
+/* Login */
+.adm-login {
+  display: grid;
+  align-content: center;
+  gap: 16px;
+  width: min(100%, 420px);
+  min-height: 100dvh;
+  margin-inline: auto;
+  padding: 32px 16px;
+}
+
+.adm-login h1 {
+  margin-bottom: 4px;
+}
+
+.adm-login__form {
+  display: grid;
+  gap: 14px;
+}
+
+.adm-login__form .btn {
+  margin-top: 4px;
+}
+
+.adm-login > .link {
+  justify-self: start;
+}
+
+/* Dashboard */
+.adm-dash__new {
+  grid-column: span 4;
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(18px, 2vw, 28px);
+}
+
+.adm-dash__new .btn {
+  margin-top: auto;
+}
+
+.adm-dash__new p:not(.figure) {
+  margin-bottom: 20px;
+}
+
+.adm-dash__revenue {
+  grid-column: span 8;
+}
+
+.adm-dash__fleet {
+  grid-column: span 3;
+}
+
+.adm-dash__counts {
+  grid-column: span 5;
+}
+
+.adm-dash__latest {
+  grid-column: span 12;
+}
+
+.adm-figure--xl {
+  font-size: 6rem;
+}
+
+.adm-figure--l {
+  font-size: 3.25rem;
+}
+
+.adm .cell > .adm-figure + * {
+  margin-top: 6px;
+}
+
+.adm-counts > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+
+.adm-counts dd {
+  font-weight: 800;
+}
+
+.adm-latest a {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.6fr) minmax(0, 0.8fr) auto;
+  align-items: center;
+  gap: 4px 16px;
+  min-height: 48px;
+  padding: 8px 10px;
+  margin-inline: -10px;
+  border-top: 1px solid var(--line);
+  transition: background-color 0.15s;
+}
+
+.adm-latest a:hover {
+  background: var(--cell-raised);
+}
+
+.adm-latest__name {
+  font-weight: 700;
+}
+
+.adm-latest__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 1180px) {
+  .adm-dash__new,
+  .adm-dash__revenue {
+    grid-column: span 12;
+  }
+
+  .adm-dash__new .btn {
+    margin-top: 0;
+  }
+
+  .adm-dash__fleet {
+    grid-column: span 5;
+  }
+
+  .adm-dash__counts {
+    grid-column: span 7;
+  }
+}
+
+@media (max-width: 640px) {
+  .adm-dash__fleet,
+  .adm-dash__counts {
+    grid-column: span 12;
+  }
+
+  .adm-figure--xl {
+    font-size: 4.5rem;
+  }
+
+  .adm-figure--l {
+    font-size: 2.75rem;
+  }
+
+  .adm-latest a {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .adm-latest a > :nth-child(-n + 2) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Tables. Below 720px of their own width each row stacks and every value carries its column name. */
+.adm .adm-tablecell {
+  padding: 0;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.adm-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.adm-table thead th {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  white-space: nowrap;
+  font-stretch: 75%;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.adm-table tbody th,
+.adm-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+  font-weight: 400;
+}
+
+.adm-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.adm-table tbody tr {
+  transition: background-color 0.15s;
+}
+
+.adm-table tbody tr:hover,
+.adm-table tr[data-selected='true'] {
+  background: color-mix(in srgb, var(--cell-raised) 55%, var(--cell));
+}
+
+.adm-table .adm-num {
+  text-align: right;
+}
+
+.adm-nowrap {
+  white-space: nowrap;
+}
+
+.adm-break {
+  overflow-wrap: anywhere;
+}
+
+.adm-table .adm-actions {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* In a table the question takes its own line under the other actions, so it never pushes past the cell. */
+.adm-table .adm-confirm {
+  display: flex;
+  min-width: 13.5rem;
+}
+
+.adm-table .adm-confirm > span:first-child {
+  flex-basis: 100%;
+  text-align: right;
+}
+
+.adm-table--requests td,
+.adm-table--requests tbody th {
+  vertical-align: top;
+}
+
+.adm-vehicle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.adm-vehicle img,
+.adm-vehicle__nophoto {
+  flex: none;
+  width: 72px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--cell-raised);
+}
+
+.adm-vehicle__name {
+  display: block;
+  font-weight: 700;
+}
+
+.adm-vehicle__name:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.adm-vehicle__meta {
+  display: block;
+  font-size: 0.8125rem;
+}
+
+.adm-star svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--yellow);
+}
+
+.adm-client {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  min-width: 12rem;
+}
+
+.adm-client > span {
+  font-weight: 700;
+}
+
+.adm-client a {
+  overflow-wrap: break-word;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.adm-detail {
+  min-width: 220px;
+}
+
+.adm-table--requests td:nth-child(3) {
+  min-width: 9rem;
+}
+
+.adm-detail > * + * {
+  margin-top: 4px;
+}
+
+.adm-message {
+  max-width: 60ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.adm-status .input {
+  width: auto;
+  min-width: 130px;
+}
+
+.adm-rowbtn {
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  font-weight: 700;
+}
+
+.adm-rowbtn:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.adm-table--mails .field-error {
+  display: block;
+}
+
+@container (width < 720px) {
+  .adm-table,
+  .adm-table tbody,
+  .adm-table tbody th,
+  .adm-table td {
+    display: block;
+  }
+
+  .adm-table thead {
+    display: none;
+  }
+
+  .adm-table tbody tr {
+    display: grid;
+    gap: 10px 16px;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .adm-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .adm-table tbody th,
+  .adm-table td {
+    padding: 0;
+    border: 0;
+  }
+
+  .adm-table td[data-label]::before,
+  .adm-table th[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-stretch: 75%;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .adm-table .adm-num,
+  .adm-table .adm-actions {
+    text-align: left;
+  }
+
+  .adm-table .adm-actions {
+    white-space: normal;
+    margin-left: -12px;
+  }
+
+  .adm-confirm {
+    justify-content: flex-start;
+    margin-left: 12px;
+  }
+
+  .adm-table .adm-confirm > span:first-child {
+    text-align: left;
+  }
+
+  .adm-table--vehicles tbody tr {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .adm-table--vehicles tbody th,
+  .adm-table--vehicles .adm-actions {
+    grid-column: 1 / -1;
+  }
+
+  .adm-detail,
+  .adm-client,
+  .adm-table--requests td:nth-child(3) {
+    min-width: 0;
+  }
+
+  .adm-table--mails tbody tr {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+  }
+
+  .adm-table--mails tbody th {
+    grid-column: 1 / -1;
+  }
+
+  /* An address, a date and a status explain themselves, so the mail log drops the repeated column names. */
+  .adm-table--mails td[data-label]::before {
+    content: none;
+  }
+
+  .adm-table--mails tbody tr {
+    gap: 0 16px;
+    padding-block: 6px 12px;
+  }
+
+  .adm-table--mails td {
+    color: var(--muted);
+  }
+}
+
+@container (width < 460px) {
+  .adm-table--mails tbody tr {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .adm-table--mails td:nth-child(2) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Tabs */
+.adm-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.adm-tabs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  font-weight: 700;
+  color: var(--muted);
+  transition: color 0.15s;
+}
+
+.adm-tabs a:hover {
+  color: var(--ink);
+}
+
+.adm-tabs a[aria-current='page'] {
+  color: var(--ink);
+  box-shadow: inset 0 -3px 0 var(--blue);
+}
+
+.adm-tabs__count {
+  min-width: 24px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--cell-raised);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+/* Vehicle form */
+.adm-form {
+  display: grid;
+  gap: var(--gap);
+}
+
+.adm-prefill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+
+.adm .adm-prefill > * + * {
+  margin-top: 0;
+}
+
+.adm-prefill p {
+  margin-top: 4px;
+  max-width: 60ch;
+}
+
+.adm-form__hint {
+  font-size: 0.875rem;
+}
+
+.adm .cell > .adm-h2 + .adm-form__hint {
+  margin-top: 4px;
+}
+
+.adm-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+  align-items: start;
+  gap: 14px;
+}
+
+.adm .cell > .adm-fields {
+  margin-top: 16px;
+}
+
+.adm-fields--wide {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+}
+
+/* A field the catalogue just filled. The tint fades out when the mark is lifted. */
+.adm .field .input {
+  transition:
+    border-color 0.2s,
+    background-color 0.6s;
+}
+
+.adm .field.is-filled .input {
+  border-color: var(--blue);
+  background: color-mix(in srgb, var(--blue) 16%, var(--ground));
+}
+
+.adm-hex {
+  display: flex;
+  gap: 8px;
+}
+
+.adm-hex input[type='color'] {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 3px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--ground);
+  cursor: pointer;
+}
+
+.adm-chips,
+.adm-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.adm .cell > .adm-chips {
+  margin-top: 18px;
+}
+
+.adm-chips legend,
+.adm-swatches legend {
+  margin-bottom: 8px;
+  font-stretch: 75%;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.adm-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--muted);
+}
+
+.adm-publish {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+.adm-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 44px;
+  padding-top: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.adm-check input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--blue);
+}
+
+.adm-check .muted {
+  display: block;
+  font-weight: 400;
+}
+
+.adm-savebar {
+  position: sticky;
+  bottom: 12px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  width: fit-content;
+  max-width: 100%;
+  margin-left: auto;
+  padding: 10px 10px 10px 18px;
+  border-radius: 16px;
+  background: var(--cell-raised);
+  box-shadow: var(--shadow);
+}
+
+.adm-savebar .btn {
+  margin-left: auto;
+}
+
+.adm-savebar p:empty {
+  display: none;
+}
+
+.adm-after {
+  margin-top: var(--gap);
+}
+
+/* Photos */
+.adm-drop {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 28px 16px;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius-s);
+  text-align: center;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    color 0.15s,
+    background-color 0.15s;
+}
+
+.adm-drop:hover,
+.adm-drop[data-over='true'] {
+  border-color: var(--blue);
+  color: var(--ink);
+}
+
+.adm-drop[data-over='true'] {
+  background: color-mix(in srgb, var(--blue) 12%, var(--cell));
+}
+
+.adm-drop:focus-within,
+.adm-filebtn:focus-within {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.adm-drop[aria-busy='true'] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.adm-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 170px), 1fr));
+  gap: 12px;
+}
+
+.adm-photos li {
+  position: relative;
+  border-radius: var(--radius-s);
+  overflow: hidden;
+  background: var(--ground);
+}
+
+.adm-photos img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.adm-photos__cover {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--yellow);
+  color: var(--on-yellow);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.adm-photos__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+}
+
+.adm-photos__tools .adm-confirm {
+  justify-content: center;
+  padding: 6px;
+  margin: 0;
+}
+
+.adm-cutout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.adm .adm-cutout > * + * {
+  margin-top: 0;
+}
+
+.adm-cutout > div > * + * {
+  margin-top: 12px;
+}
+
+.adm-cutout > div > :empty {
+  margin-top: 0;
+}
+
+.adm-cutout p {
+  max-width: 60ch;
+}
+
+.adm-cutout__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.adm-filebtn {
+  cursor: pointer;
+}
+
+.adm-cutout__preview {
+  width: min(100%, 300px);
+  padding: 8px;
+  border-radius: var(--radius-s);
+  background: var(--cell-raised);
+}
+
+/* Catalogue dialog. A fixed height keeps it still while the steps change. */
+.adm-dialog {
+  width: min(640px, calc(100% - 24px));
+  max-width: none;
+  height: min(720px, calc(100dvh - 24px));
+  max-height: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--cell);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.adm-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.adm-dialog::backdrop {
+  background: color-mix(in srgb, var(--on-yellow) 62%, transparent);
+}
+
+.adm-dialog__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 12px 4px 20px;
+}
+
+.adm-crumbs {
+  padding: 0 20px 8px;
+}
+
+.adm-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+}
+
+.adm-crumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.adm-crumbs svg {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+
+.adm-crumbs button {
+  min-height: 44px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.adm-dialog__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px 20px 20px;
+}
+
+.adm-dialog__search {
+  display: flex;
+  gap: 12px;
+}
+
+.adm-dialog__search .field {
+  flex: 1;
+}
+
+.adm-dialog__year {
+  max-width: 200px;
+}
+
+.adm-dialog__body > .adm-dialog__count {
+  min-height: 1.5em;
+  margin-top: 8px;
+  font-size: 0.8125rem;
+}
+
+.adm-dialog__body > .adm-dialog__count + * {
+  margin-top: 4px;
+}
+
+.adm-picks li + li {
+  border-top: 1px solid var(--line);
+}
+
+.adm-picks[aria-busy='true'] {
+  opacity: 0.5;
+}
+
+.adm-picks button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  text-align: left;
+  transition: background-color 0.15s;
+}
+
+.adm-picks button:hover {
+  background: var(--cell-raised);
+}
+
+.adm-picks button > svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+}
+
+.adm-picks__name {
+  display: block;
+  font-weight: 700;
+}
+
+.adm-picks__meta {
+  display: block;
+  font-size: 0.8125rem;
+}
+
+.adm-sheet {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 0 24px;
+}
+
+.adm-sheet > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.adm-sheet dt {
+  color: var(--muted);
+}
+
+.adm-sheet dd {
+  font-weight: 700;
+  text-align: right;
+}
+
+.adm-dialog__foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 20px;
+  border-top: 1px solid var(--line);
+}
+
+/* Mails */
+.adm-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--gap);
+}
+
+.adm-preview {
+  position: sticky;
+  top: 16px;
+}
+
+.adm-mailframe {
+  display: block;
+  width: 100%;
+  height: min(70vh, 720px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+}
+
+@media (max-width: 1180px) {
+  .adm-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .adm-preview {
+    position: static;
+    scroll-margin-top: 72px;
+  }
+}
+
+/* Security */
+.adm-passkeys li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+}
+
+.adm-passkeys li > svg {
+  width: 18px;
+  height: 18px;
+  color: var(--muted);
+}
+
+.adm-passkeys__name {
+  display: block;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.adm-passkeys__empty {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.adm-passkey-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.adm-passkey-form .field {
+  flex: 1 1 240px;
+}

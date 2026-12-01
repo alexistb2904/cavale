@@ -1,0 +1,620 @@
+/* Header, footer and the small controls shared by every public page. */
+.skip {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--yellow);
+  color: var(--on-yellow);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skip:focus-visible {
+  transform: none;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo__word {
+  font-stretch: 125%;
+  font-weight: 900;
+  font-size: 1.2rem;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--ground);
+}
+
+.site-header__in {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 28px);
+  min-height: 68px;
+}
+
+.site-header__logo {
+  margin-right: auto;
+}
+
+.site-nav {
+  display: flex;
+  gap: clamp(14px, 2vw, 30px);
+  font-weight: 600;
+}
+
+.site-nav a {
+  padding: 10px 2px;
+  background: linear-gradient(var(--blue), var(--blue)) left bottom 6px / 0 2px no-repeat;
+  transition: background-size 0.5s var(--ease);
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+  background-size: 100% 2px;
+}
+
+.prefs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+.seg > * {
+  min-width: 36px;
+  min-height: 34px;
+  padding: 0 10px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: var(--step--1);
+  color: var(--muted);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.seg > *:hover {
+  color: var(--ink);
+}
+
+.seg > [aria-current='true'],
+.seg > [aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--ground);
+}
+
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 2px var(--line);
+  transition: box-shadow 0.2s;
+}
+
+.icon-btn:hover {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.menu-btn {
+  display: none;
+}
+
+.menu {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 12px var(--gutter) 32px;
+  background: var(--ground);
+  color: var(--ink);
+}
+
+.menu[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  animation: menu-in 0.5s var(--ease);
+}
+
+@keyframes menu-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+.menu__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 56px;
+}
+
+.menu__nav {
+  display: grid;
+  gap: 8px;
+  font-size: var(--step-4);
+  margin-block: auto;
+}
+
+.menu__nav a.active {
+  color: var(--blue);
+}
+
+@media (max-width: 860px) {
+  /* The home cover already says CAVALE across the screen, the mark alone is enough above it. */
+  .site-header--home .logo__word {
+    display: none;
+  }
+
+  .site-nav,
+  .site-header__prefs,
+  .site-header__cta {
+    display: none;
+  }
+
+  .menu-btn {
+    display: grid;
+  }
+}
+
+/* Footer */
+.site-footer {
+  margin-top: clamp(72px, 10vw, 160px);
+  padding-bottom: 24px;
+  overflow: clip;
+}
+
+.site-footer__brand {
+  grid-column: span 5;
+  display: grid;
+  gap: 14px;
+  align-content: start;
+}
+
+.site-footer__col {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.site-footer__col:nth-child(3) {
+  grid-column: span 3;
+}
+
+.site-footer__col .label {
+  margin-bottom: 6px;
+}
+
+.site-footer > .wrap {
+  container-type: inline-size;
+}
+
+.site-footer__mast {
+  font-size: 18.3cqi;
+  margin: 0.14em 0 0 -0.04em;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.site-footer__legal {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: var(--step--1);
+}
+
+.credits summary {
+  cursor: pointer;
+  list-style: none;
+  display: inline-block;
+}
+
+.credits summary::-webkit-details-marker {
+  display: none;
+}
+
+.credits[open] {
+  flex-basis: 100%;
+}
+
+.credits ul {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.credits li a + a {
+  margin-left: 0.5em;
+}
+
+@media (max-width: 960px) {
+  .site-footer__brand,
+  .site-footer__col:nth-child(n) {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-footer__brand,
+  .site-footer__col:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Page level states */
+.page-state {
+  min-height: 60vh;
+  display: grid;
+  place-content: center;
+  justify-items: start;
+  gap: 18px;
+}
+
+.section {
+  margin-top: clamp(72px, 10vw, 150px);
+}
+
+.section__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(20px, 3vw, 36px);
+}
+
+.section__title {
+  font-size: var(--step-4);
+  max-width: 16ch;
+}
+
+/* Cross page transition: a quick fade, the shared cover photo morphs on its own. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
+/* Booking bar. Sits on a yellow plate, so everything here is ink on yellow. */
+.datebar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: stretch;
+}
+
+.datebar__field {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 2px;
+  padding: 6px clamp(12px, 2vw, 28px);
+  border-right: 2px solid var(--on-yellow);
+  cursor: pointer;
+}
+
+.datebar__value,
+.datebar__field select {
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  font-stretch: 75%;
+  font-weight: 800;
+  font-size: var(--step-1);
+  color: var(--on-yellow);
+}
+
+.datebar__value::first-letter {
+  text-transform: uppercase;
+}
+
+/* The real date input covers the field, invisible. It keeps the picker, the keyboard and the validation. */
+.datebar__native {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  color-scheme: light;
+}
+
+.datebar__field:has(.datebar__native:focus-visible) {
+  outline: 3px solid var(--on-yellow);
+  outline-offset: -3px;
+  border-radius: 10px;
+}
+
+.datebar__field select {
+  width: 100%;
+  padding: 0 28px 0 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  appearance: none;
+  color-scheme: light;
+  cursor: pointer;
+}
+
+.datebar__chevron {
+  position: absolute;
+  right: clamp(12px, 2vw, 28px);
+  bottom: 14px;
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+.datebar .btn {
+  min-height: 68px;
+  margin-left: 12px;
+}
+
+@media (max-width: 860px) {
+  .datebar {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 0;
+  }
+
+  .datebar__field:nth-child(2) {
+    border-right: 0;
+  }
+
+  .datebar__field:nth-child(3) {
+    grid-column: 1 / -1;
+    border-right: 0;
+    border-top: 2px solid var(--on-yellow);
+    padding-top: 12px;
+  }
+
+  .datebar .btn {
+    grid-column: 1 / -1;
+    margin-left: 0;
+    min-height: 56px;
+  }
+}
+
+/* Vehicle card: one car, one cover. */
+.vcard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 10px 10px 18px;
+  transition: background-color 0.3s;
+}
+
+.vcard:hover {
+  background: var(--cell-raised);
+}
+
+.vcard__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 14px;
+  background: var(--ground);
+}
+
+.vcard__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: scale 1.2s var(--ease);
+}
+
+.vcard:hover .vcard__media img {
+  scale: 1.05;
+}
+
+.vcard__empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.vcard__no {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 7px 10px 5px;
+  border-radius: 8px;
+  background: var(--cell);
+  font-size: var(--step-1);
+}
+
+.vcard__go {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--on-yellow);
+  translate: 0 64px;
+  transition: translate 0.6s var(--ease);
+}
+
+.vcard__go svg {
+  width: 20px;
+  height: 20px;
+}
+
+.vcard:hover .vcard__go,
+.vcard:focus-visible .vcard__go {
+  translate: 0 0;
+}
+
+/* The name sits under the photo, facts and price are pinned to the foot so a row of cards lines up. */
+.vcard__body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  gap: 10px 12px;
+  padding-inline: 8px;
+}
+
+.vcard__name {
+  grid-column: 1 / -1;
+  align-self: start;
+  font-size: var(--step-2);
+}
+
+.vcard__facts {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.45em;
+  font-size: var(--step--1);
+}
+
+.vcard__facts span {
+  white-space: nowrap;
+}
+
+.vcard__facts span:not(:last-child)::after {
+  content: ' ·';
+}
+
+.vcard__price {
+  display: grid;
+  justify-items: end;
+  white-space: nowrap;
+  font-size: var(--step--1);
+}
+
+.vcard__price .figure {
+  font-size: var(--step-2);
+}
+
+/* Billing block: specs set like film credits. */
+.billing {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55em 1.7em;
+  font-stretch: 62%;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.billing div {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5em;
+}
+
+.billing dt {
+  font-size: 0.6em;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+.billing dd {
+  font-weight: 800;
+}
+
+.billing--mini {
+  justify-content: flex-start;
+  font-size: var(--step-1);
+}
+
+/* Minus, value, plus. */
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.stepper .figure {
+  min-width: 1.4ch;
+  text-align: center;
+  font-size: var(--step-2);
+}
+
+.stepper button[disabled] {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.icon-btn[disabled] {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* Form bits shared by the booking panel, the fleet filters and the contact page. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.extra {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.extra input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--blue);
+}
+
+.panel__check {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--blue);
+  color: var(--on-blue);
+}

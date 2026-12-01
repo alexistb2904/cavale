@@ -1,0 +1,547 @@
+/* Vehicle page: the make as masthead, the photos in front of it. */
+.vpage {
+  overflow-x: clip;
+}
+
+.vcover {
+  container-type: inline-size;
+  padding-top: 14px;
+}
+
+/* Masthead size: the make spans the page whatever its length, capped at the home masthead size.
+   Set on the children because cqi resolves against .vcover itself. */
+.vcover > * {
+  --mast: min(18.3cqi, calc(106cqi / var(--chars, 7)));
+}
+
+.vcover__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.vcover__back svg {
+  width: 18px;
+  height: 18px;
+}
+
+.vcover__mast {
+  font-size: var(--mast);
+  white-space: nowrap;
+  margin: 6px 0 0 -0.035em;
+  user-select: none;
+}
+
+.vpage__grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr);
+  gap: var(--gap);
+  align-items: start;
+  /* The photos cover the foot of the letters and leave most of them readable. */
+  margin-top: calc(var(--mast) * -0.22);
+}
+
+/* minmax(0, 1fr) keeps the swiper from stretching its grid column. */
+.vpage__main,
+.vpage__side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+  min-width: 0;
+}
+
+.vpage__side {
+  margin-top: calc(var(--mast) * 0.22 + var(--gap));
+}
+
+/* With a cut-out the page opens like the home cover: the car in front of the make. */
+.vcover__car {
+  width: 100%;
+  max-height: 27cqi;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 26px 20px rgb(0 0 0 / 0.4));
+}
+
+/* The roof bites into the letters, the title cell beside it starts under them. */
+.vcover--cut .vpage__grid {
+  margin-top: calc(var(--mast) * -0.42);
+}
+
+.vcover--cut .vpage__side {
+  margin-top: calc(var(--mast) * 0.42 + var(--gap));
+}
+
+/* Gallery */
+.gallery__stage {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--cell);
+  box-shadow: var(--shadow);
+}
+
+.gallery__stage .swiper-slide img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.gallery__bar {
+  position: absolute;
+  inset: auto 12px 12px;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.gallery__bar > * {
+  pointer-events: auto;
+}
+
+.gallery__controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--cell);
+}
+
+.gallery__bar .icon-btn {
+  background: var(--cell);
+  box-shadow: none;
+}
+
+.gallery__bar .icon-btn:hover {
+  background: var(--cell-raised);
+}
+
+.gallery__count {
+  min-width: 4.6ch;
+  text-align: center;
+  font-size: var(--step-1);
+}
+
+.gallery__count small {
+  font-size: 0.7em;
+  color: var(--muted);
+}
+
+.gallery__thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.gallery__thumbs button {
+  flex: 0 0 clamp(72px, 9cqi, 124px);
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border-radius: 10px;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+}
+
+.gallery__thumbs button:hover {
+  opacity: 0.8;
+}
+
+.gallery__thumbs button[aria-current] {
+  opacity: 1;
+  outline: 2px solid var(--ink);
+  outline-offset: 1px;
+}
+
+.gallery__thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery--empty {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 2;
+}
+
+.lightbox {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #0e0f12;
+  color: #f4f5f7;
+}
+
+.lightbox .swiper {
+  height: 100%;
+}
+
+.lightbox .swiper-zoom-container img {
+  max-width: 100%;
+  max-height: 100dvh;
+  object-fit: contain;
+}
+
+.lightbox__bar {
+  position: absolute;
+  inset: auto 0 20px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.lightbox .icon-btn {
+  background: #191b21;
+  box-shadow: none;
+}
+
+.lightbox__close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+}
+
+.lightbox :focus-visible {
+  outline-color: #ffd100;
+}
+
+/* Key figures */
+.vfacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px clamp(18px, 3cqi, 44px);
+}
+
+.vfacts > div {
+  display: grid;
+  gap: 4px;
+}
+
+.vfacts .figure {
+  font-size: var(--step-3);
+  white-space: nowrap;
+}
+
+/* Title cell */
+.vtitle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px 16px;
+  align-items: start;
+}
+
+.vtitle h1 {
+  font-size: var(--step-3);
+  margin-bottom: 6px;
+}
+
+.vtitle__no {
+  font-size: var(--step-2);
+  color: var(--blue);
+}
+
+.vtitle__color {
+  grid-column: 1 / -1;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.vtitle__color span {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--muted);
+}
+
+/* Booking panel */
+.panel {
+  display: grid;
+  gap: 18px;
+  scroll-margin-top: 84px;
+}
+
+.panel__prices {
+  display: flex;
+  gap: clamp(20px, 3vw, 36px);
+}
+
+.panel__prices p {
+  display: grid;
+}
+
+.panel__prices .figure {
+  font-size: var(--step-3);
+}
+
+.panel__tabs {
+  justify-self: start;
+}
+
+.panel__tabs > * {
+  padding-inline: 16px;
+}
+
+.band {
+  padding-block: 14px;
+  border-top: 2px solid var(--line);
+}
+
+.band.is-current {
+  border-top-color: var(--ink);
+}
+
+.band__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.band__n,
+.band__title {
+  font-size: var(--step-1);
+  color: var(--muted);
+}
+
+.band.is-current :is(.band__n, .band__title) {
+  color: var(--ink);
+}
+
+.band__summary {
+  margin-left: auto;
+  text-align: right;
+  font-size: var(--step--1);
+}
+
+.band__edit {
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.band__body {
+  display: grid;
+  gap: 16px;
+  padding-top: 16px;
+}
+
+.band__body > .field-error:empty {
+  display: none;
+}
+
+.panel__dates {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.panel__extras,
+.panel__slots {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.panel__extras legend,
+.panel__slots legend {
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+.lines {
+  display: grid;
+  gap: 8px;
+}
+
+.lines > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lines dd {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.lines__saving dd {
+  color: var(--ok);
+}
+
+.panel__split {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.panel__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 16px 16px 16px 20px;
+}
+
+.panel__total > div {
+  display: grid;
+}
+
+.panel__sum {
+  font-size: var(--step-3);
+}
+
+.panel__each {
+  font-size: var(--step--1);
+  font-weight: 600;
+}
+
+.demo-pay {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius-s);
+}
+
+.panel__visit {
+  display: grid;
+  gap: 16px;
+}
+
+.panel__visit > .field-error:empty {
+  display: none;
+}
+
+/* Description and equipment */
+.vabout h2,
+.vequip h2 {
+  font-size: var(--step-2);
+  margin-bottom: 16px;
+}
+
+.vabout .prose {
+  display: grid;
+  gap: 0.9em;
+}
+
+.vequip ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px 20px;
+}
+
+.vequip li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.vequip svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--blue);
+}
+
+/* Spec sheet as closing credits */
+.sheet {
+  text-align: center;
+}
+
+.sheet__title {
+  margin-bottom: clamp(24px, 4vw, 48px);
+  font-size: var(--step-4);
+  color: var(--blue);
+}
+
+.sheet__billing {
+  max-width: 1180px;
+  margin-inline: auto;
+  font-size: clamp(1.25rem, 2.5vw, 2.3rem);
+}
+
+.sheet__source {
+  margin-top: 28px;
+  font-size: var(--step--1);
+}
+
+/* Phone shortcut to the booking panel */
+.vsticky {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .vpage__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* One column: the two wrappers dissolve so title and booking can sit right after the photos. */
+  .vpage__main,
+  .vpage__side {
+    display: contents;
+  }
+
+  .vtitle {
+    order: 1;
+  }
+
+  .vfacts {
+    order: 2;
+  }
+
+  .panel {
+    order: 3;
+  }
+
+  .vabout,
+  .vequip {
+    order: 4;
+  }
+
+  .vsticky:not([hidden]) {
+    position: fixed;
+    inset: auto 12px 12px;
+    z-index: 40;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 10px 10px 18px;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .vsticky .figure {
+    font-size: var(--step-2);
+  }
+}
+
+@media (max-width: 760px) {
+  .vcover__car {
+    max-height: 62cqi;
+  }
+}
