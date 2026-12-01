@@ -54,8 +54,8 @@
   grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr);
   gap: var(--gap);
   align-items: start;
-  /* The photos cover the foot of the letters and leave most of them readable. */
-  margin-top: calc(var(--mast) * -0.22);
+  /* The make reads at full height, the photos start just under its baseline. */
+  margin-top: clamp(14px, 1.6vw, 24px);
 }
 
 /* minmax(0, 1fr) keeps the swiper from stretching its grid column. */
@@ -67,9 +67,7 @@
   min-width: 0;
 }
 
-.vpage__side {
-  margin-top: calc(var(--mast) * 0.22 + var(--gap));
-}
+
 
 /* Gallery */
 .gallery__stage {
@@ -253,8 +251,10 @@
   white-space: nowrap;
 }
 
-/* Title cell */
+/* Title: on the ground, closed by a hairline. */
 .vtitle {
+  padding-bottom: clamp(16px, 2vw, 24px);
+  border-bottom: 1px solid var(--line);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 10px 16px;
@@ -450,7 +450,13 @@
   font-weight: 600;
 }
 
-/* Description and equipment */
+/* Description and equipment: on the ground, each opened by a hairline. */
+.vabout,
+.vequip {
+  padding-top: clamp(22px, 2.6vw, 34px);
+  border-top: 1px solid var(--line);
+}
+
 .vabout h2,
 .vequip h2 {
   font-size: var(--step-2);
@@ -551,5 +557,19 @@
 
   .vsticky .figure {
     font-size: var(--step-1);
+  }
+}
+
+/* On a phone the key figures sit two by two. */
+@media (max-width: 560px) {
+  .vfacts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 0;
+  }
+
+  .vfacts > div:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
   }
 }

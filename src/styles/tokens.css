@@ -24,9 +24,9 @@
   --chosen: #ece7dc;
   --on-chosen: #0b0d12;
   /* Glass: floating layers (navigation, pickers, controls over photos). */
-  --glass: rgb(18 21 29 / 0.74);
-  --glass-strong: rgb(18 21 29 / 0.86);
-  --glass-line: rgb(255 255 255 / 0.14);
+  --glass: rgb(16 23 48 / 0.58);
+  --glass-strong: rgb(15 21 44 / 0.9);
+  --glass-line: rgb(168 187 255 / 0.16);
   --blur: blur(24px) saturate(170%);
 
   --danger: #ff7366;

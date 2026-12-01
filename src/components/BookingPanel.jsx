@@ -157,7 +157,7 @@ export default function BookingPanel({ vehicle }) {
 
   if (done) {
     return (
-      <div className="panel cell" id="book" ref={root} aria-live="polite">
+      <div className="panel cell on-field" id="book" ref={root} aria-live="polite">
         <div className="panel__done">
           <span className="panel__check">
             <Check />
@@ -189,7 +189,7 @@ export default function BookingPanel({ vehicle }) {
   const cardField = (key) => ({ value: card[key], error: errors[key] && t(errors[key]) });
 
   return (
-    <div className="panel cell" id="book" ref={root}>
+    <div className="panel cell on-field" id="book" ref={root}>
       <div className="panel__prices">
         <p>
           <Roll className="figure" value={vehicle.price_day} format={money} />

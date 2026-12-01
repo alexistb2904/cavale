@@ -99,7 +99,28 @@
     "close": {
       "title": "On part quand ?"
     },
-    "fromPrice": "Dès {{amount}} par jour."
+    "fromPrice": "Dès {{amount}} par jour.",
+    "moods": {
+      "title": "Choisir selon l’envie.",
+      "electric": "Électrique",
+      "suv": "SUV",
+      "coupe": "Coupés",
+      "manual": "Boîte manuelle",
+      "count_one": "{{count}} voiture",
+      "count_other": "{{count}} voitures",
+      "from": "dès {{amount}} par jour"
+    },
+    "parade": {
+      "title": "Toute la flotte, d’un seul passage."
+    },
+    "numbers": {
+      "title": "La flotte en chiffres",
+      "cars_one": "voiture prête à partir",
+      "cars_other": "voitures prêtes à partir",
+      "from": "par jour pour commencer",
+      "power": "chevaux pour la plus puissante",
+      "makes": "marques au garage"
+    }
   },
   "fleet": {
     "title": "La flotte",

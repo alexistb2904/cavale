@@ -99,7 +99,28 @@
     "close": {
       "title": "When do we leave?"
     },
-    "fromPrice": "From {{amount}} a day."
+    "fromPrice": "From {{amount}} a day.",
+    "moods": {
+      "title": "Pick by mood.",
+      "electric": "Electric",
+      "suv": "SUV",
+      "coupe": "Coupés",
+      "manual": "Manual gearbox",
+      "count_one": "{{count}} car",
+      "count_other": "{{count}} cars",
+      "from": "from {{amount}} a day"
+    },
+    "parade": {
+      "title": "The whole fleet, in one pass."
+    },
+    "numbers": {
+      "title": "The fleet in numbers",
+      "cars_one": "car ready to go",
+      "cars_other": "cars ready to go",
+      "from": "a day to start with",
+      "power": "bhp in the most powerful one",
+      "makes": "makes in the garage"
+    }
   },
   "fleet": {
     "title": "The fleet",

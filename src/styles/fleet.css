@@ -40,10 +40,12 @@
   align-items: start;
 }
 
-/* Below the floating navigation. */
-.fleet__aside {
-  position: sticky;
-  top: 92px;
+/* Below the floating navigation, and only on screens tall enough to hold the whole panel. */
+@media (min-height: 1040px) {
+  .fleet__aside {
+    position: sticky;
+    top: 92px;
+  }
 }
 
 .fleet__toggle {
@@ -54,9 +56,6 @@
 .filters {
   display: grid;
   gap: 22px;
-  max-height: calc(100dvh - 108px);
-  overflow-y: auto;
-  scrollbar-width: thin;
 }
 
 .filters fieldset {

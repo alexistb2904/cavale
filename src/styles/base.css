@@ -172,6 +172,38 @@ button {
   color: color-mix(in srgb, var(--on-field) 66%, var(--field-flat));
 }
 
+.on-field,
+.plate,
+.blue-field {
+  color-scheme: dark;
+  --ink: #f2f3f6;
+  --muted: #a9b4cf;
+  --line: rgb(255 255 255 / 0.1);
+  --line-strong: rgb(255 255 255 / 0.24);
+  --cell: rgb(255 255 255 / 0.04);
+  --cell-raised: rgb(255 255 255 / 0.08);
+  --glass: rgb(16 23 48 / 0.7);
+  --glass-strong: rgb(15 21 44 / 0.94);
+  --glass-line: rgb(168 187 255 / 0.18);
+  --blue-soft: #a8bbff;
+  --focus: #f6c544;
+  --chosen: #ece7dc;
+  --on-chosen: #0b0d12;
+  --danger: #ff8a7f;
+  --ok: #5fdc98;
+  color: var(--ink);
+}
+
+.on-field {
+  background: var(--field);
+  border-color: rgb(255 255 255 / 0.1);
+}
+
+/* Inside a field, a nested plate is a lighter pane rather than a second field. */
+.on-field .plate {
+  background: rgb(255 255 255 / 0.06);
+}
+
 /* Glass: floating layers only (navigation, pickers, controls over photos). */
 .glass {
   background: var(--glass);

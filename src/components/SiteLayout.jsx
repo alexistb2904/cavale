@@ -149,15 +149,17 @@ export default function SiteLayout() {
           <nav className="site-nav" aria-label={t('nav.main')}>
             {links}
           </nav>
-          <div className="site-header__prefs">
-            <Prefs />
+          <div className="site-header__end">
+            <div className="site-header__prefs">
+              <Prefs />
+            </div>
+            <Link className="btn btn--yellow btn--s site-header__cta" to={to('/fleet')} viewTransition>
+              {t('nav.book')}
+            </Link>
+            <button type="button" className="icon-btn menu-btn" aria-label={t('nav.menu')} onClick={() => menu.current.showModal()}>
+              <Menu />
+            </button>
           </div>
-          <Link className="btn btn--yellow btn--s site-header__cta" to={to('/fleet')} viewTransition>
-            {t('nav.book')}
-          </Link>
-          <button type="button" className="icon-btn menu-btn" aria-label={t('nav.menu')} onClick={() => menu.current.showModal()}>
-            <Menu />
-          </button>
         </div>
         <dialog ref={menu} className="menu" aria-label={t('nav.menu')}>
           <div className="menu__top">
@@ -169,6 +171,9 @@ export default function SiteLayout() {
           <nav className="menu__nav coverline" aria-label={t('nav.main')}>
             {links}
           </nav>
+          <Link className="btn btn--yellow" to={to('/fleet')} viewTransition>
+            {t('nav.book')}
+          </Link>
           <Prefs />
         </dialog>
       </header>

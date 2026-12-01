@@ -238,7 +238,7 @@ export default function Vehicle() {
 
 
             {description && (
-              <section className="cell vabout">
+              <section className="vabout">
                 <h2 className="coverline">{t('vehicle.about')}</h2>
                 <div className="prose">
                   {description.split(/\n+/).map((paragraph, i) => (
@@ -249,7 +249,7 @@ export default function Vehicle() {
             )}
   
             {vehicle.features.length > 0 && (
-              <section className="cell vequip">
+              <section className="vequip">
                 <h2 className="coverline">{t('vehicle.equipment')}</h2>
                 <ul>
                   {vehicle.features.map((key) => {
@@ -267,7 +267,7 @@ export default function Vehicle() {
           </div>
 
           <aside className="vpage__side">
-            <div className="cell vtitle">
+            <div className="vtitle">
               <div>
                 <h1 className="coverline">{name}</h1>
                 <p className="muted">{[vehicle.year, vehicle.seats && `${vehicle.seats} ${t('vehicle.seats').toLowerCase()}`, vehicle.body_type && t(`enums.body.${vehicle.body_type}`), vehicle.gearbox && t(`enums.gearbox.${vehicle.gearbox}`), vehicle.fuel_type && t(`enums.fuel.${vehicle.fuel_type}`)].filter(Boolean).join(' · ')}</p>
